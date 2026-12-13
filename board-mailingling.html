@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>麦玲玲师傅 · 全域经营三环四力诊断</title>
+<style>
+/* ============ 设计令牌（常量区）============ */
+:root{
+  --bg:#F4F6FA; --card:#FFFFFF; --ink:#1B2A41; --sub:#6B7A90; --line:#E7ECF3;
+  --navy:#16345C; --navy2:#1F4E79; --blue:#2E75B6; --blue-l:#8FAADC; --blue-xl:#D7E4F2;
+  --good:#16A34A; --good-bg:#E8F6EE; --warn:#D97706; --warn-bg:#FDF3E3; --bad:#DC2626; --bad-bg:#FDECEC;
+  --shadow:0 2px 14px rgba(22,52,92,.07); --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px 80px}
+
+/* Header */
+.hero{background:linear-gradient(135deg,#16345C 0%,#1F4E79 55%,#2E75B6 100%);color:#fff;padding:38px 0 30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:12px}
+.hero h1 .dot{width:10px;height:26px;border-radius:5px;background:#7FC4FF;display:inline-block}
+.hero .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:#CFE0F2}
+.hero .meta b{color:#fff;font-weight:600}
+.hero .ver{margin-top:14px;display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:20px;font-size:13px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.nav a{white-space:nowrap;font-size:13px;color:var(--sub);text-decoration:none;padding:7px 13px;border-radius:8px;font-weight:600;transition:.2s}
+.nav a:hover{background:var(--blue-xl);color:var(--navy2)}
+
+/* Section */
+section{margin-top:34px;scroll-margin-top:64px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 16px}
+.sec-h .no{font-size:13px;font-weight:800;color:#fff;background:var(--navy2);border-radius:6px;padding:2px 9px}
+.sec-h h2{font-size:20px;font-weight:800;color:var(--navy)}
+.sec-h .desc{font-size:12px;color:var(--sub);margin-left:auto}
+
+/* Main thread banner */
+.thread{background:linear-gradient(90deg,#EAF2FB,#F5F9FE);border:1px solid var(--blue-xl);border-left:5px solid var(--blue);border-radius:var(--radius);padding:16px 20px;font-size:15px;color:var(--navy)}
+.thread b{color:var(--blue);font-weight:800}
+.thread .arrow{color:var(--sub);margin:0 6px}
+
+/* Cards grid */
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:1fr 1fr}
+.g23{grid-template-columns:1.1fr 1fr}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+.card h3{font-size:14px;font-weight:700;color:var(--navy2);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card .cap{font-size:12px;color:var(--sub);margin-bottom:12px}
+
+/* Ring / force status cards */
+.ring{position:relative;overflow:hidden;border-top:4px solid var(--blue)}
+.ring .tag{float:right;font-size:11px;font-weight:800;padding:3px 9px;border-radius:12px}
+.t-good{background:var(--good-bg);color:var(--good)} .t-warn{background:var(--warn-bg);color:var(--warn)} .t-bad{background:var(--bad-bg);color:var(--bad)}
+.ring .ttl{font-size:16px;font-weight:800;color:var(--navy);margin:2px 0 8px}
+.ring .verdict{font-size:13px;font-weight:700;color:var(--navy2)}
+.ring .body{font-size:12.5px;color:var(--sub);margin-top:6px}
+.ring .to{font-size:12px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);color:var(--blue)}
+.ring .to b{color:var(--navy2)}
+
+.force .p{font-size:11px;font-weight:800;color:#fff;background:var(--navy2);border-radius:6px;padding:2px 8px}
+.force .name{font-size:15px;font-weight:800;margin:8px 0 4px}
+.force .line{font-size:12.5px;color:var(--sub)}
+.force .kv{margin-top:10px;font-size:12px;display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding-top:8px}
+.force .kv b{color:var(--navy2)}
+
+/* KPI */
+.kpi{text-align:center;padding:16px 10px}
+.kpi .v{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.5px}
+.kpi .l{font-size:12px;color:var(--sub);margin-top:4px}
+.kpi .c{font-size:11.5px;margin-top:6px;display:inline-block;padding:2px 8px;border-radius:10px;background:#F0F4F9;color:var(--sub)}
+.up{color:var(--good)!important;background:var(--good-bg)!important} .down{color:var(--bad)!important;background:var(--bad-bg)!important}
+.kpi .bn{font-size:11px;color:#9AA7B8;margin-top:5px}
+
+/* charts */
+svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);margin-top:8px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;color:var(--sub);font-weight:700;background:#F7F9FC;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:#F9FBFE}
+td.good{color:var(--good);font-weight:700} td.bad{color:var(--bad);font-weight:700}
+.pill{font-size:10.5px;padding:2px 7px;border-radius:9px;font-weight:700}
+
+/* action table */
+.act td:first-child{white-space:nowrap;font-weight:700;color:var(--navy2)}
+.act .prio{font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px;color:#fff}
+.p1{background:#DC2626}.p2{background:#D97706}.p3{background:#2E75B6}.p4{background:#6B7A90}
+
+/* insight callout */
+.insight{background:#F7FAFE;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:12.5px;color:var(--navy2);margin-top:12px}
+.insight b{color:var(--blue)}
+.insight .em{color:var(--bad);font-weight:700}
+
+/* progress bar */
+.pb{height:8px;border-radius:5px;background:#EDF1F6;overflow:hidden;margin-top:6px}
+.pb i{display:block;height:100%;border-radius:5px}
+
+/* ===== ⑨ 四力行动 · 落地 TODO ===== */
+.todo-tbl td{vertical-align:top;text-align:left;font-size:12.5px;line-height:1.5}
+.todo-tbl th{white-space:normal;text-align:left}
+.todo-tbl tbody tr:hover{background:#F9FBFE}
+.todo-tbl .fn{font-size:13.5px;font-weight:800;color:var(--navy2)}
+.todo-tbl .fissue{font-size:11px;color:var(--sub);margin-top:2px}
+.todo-tbl .todo-issue{background:#FBFCFE;border-right:1px solid var(--line);color:var(--ink);font-size:12px;line-height:1.7}
+.todo-tbl .todo-issue b{color:var(--bad);font-weight:700}
+.todo-tbl .todo-shots{background:#FCFDFE;border-left:1px solid var(--line)}
+.shot-wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.shot{flex:1 1 104px;max-width:126px;margin:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.shot img{display:block;width:100%;height:auto;object-fit:contain;border-radius:4px;cursor:zoom-in;background:#F7F9FC}
+.shot-data{flex:1 1 100%;max-width:none}
+.shot-data img{object-fit:contain;object-position:left center}
+.shot b{display:block;font-size:10px;color:var(--navy2);font-weight:700;margin-top:4px;line-height:1.25}
+.shot i{display:block;font-style:normal;font-size:9px;color:var(--sub);line-height:1.25;margin-top:1px}
+.shot-none{color:#B9C6D6;font-size:13px}
+.todo-tbl ul{padding-left:16px;color:var(--sub)}
+.todo-tbl li{margin-bottom:3px}
+.todo-tbl li b{color:var(--ink);font-weight:700}
+.todo-tbl li em{font-style:normal;color:var(--blue);font-weight:700}
+/* 逐品素材诊断卡 */
+.skugrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.skucard{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:var(--shadow)}
+.skuimg{flex:0 0 104px;height:104px;border-radius:9px;overflow:hidden;background:#F0F4F9;border:1px solid var(--line)}
+.skuimg img{width:100%;height:100%;object-fit:cover;display:block}
+.skubody{flex:1;min-width:0}
+.skutop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.skuname{font-size:12.5px;font-weight:800;color:var(--navy)}
+.skurefund{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:9px}
+.rl-bad{background:var(--bad-bg);color:var(--bad)} .rl-mid{background:var(--warn-bg);color:var(--warn)} .rl-good{background:var(--good-bg);color:var(--good)}
+.skumeta{font-size:10.5px;color:#9AA7B8;margin:2px 0 7px}
+.skurow{display:flex;gap:6px;font-size:11px;line-height:1.55;margin-bottom:5px;align-items:flex-start}
+.skulab{flex:0 0 62px;font-size:9.5px;font-weight:800;color:#fff;border-radius:5px;padding:1px 4px;text-align:center;margin-top:1px}
+.lab-bad{background:#B9C6D6} .lab-good{background:var(--good)} .lab-img{background:var(--blue)}
+.skuold{color:var(--sub);text-decoration:line-through;text-decoration-color:#C9D3E0}
+.skunew{color:var(--good);font-weight:700}
+.skurow .txt{color:var(--sub);flex:1}
+.foot{text-align:center;color:var(--sub);font-size:11.5px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:980px){.g3,.g4,.g2,.g23{grid-template-columns:1fr}.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <h1><span class="dot"></span>麦玲玲师傅 · 全域经营三环四力诊断</h1>
+    <div class="meta">
+      <span>数据周期 <b>2026-06-01 ~ 12-10</b></span>
+      <span>对比期 <b>2025-11-20 ~ 2026-05-31</b></span>
+      <span>数据源 <b>全域洞察</b></span>
+      <span>类目 <b>珠宝首饰 / 时尚饰品</b></span>
+    </div>
+    <div class="ver">📊 诊断主线：三环找欠缺 → 四力补齐 → 先稳 ROI 与内容质量，再放大达播与加投</div>
+  </div>
+</div>
+
+<div class="nav"><div class="wrap">
+  <a href="#overview">⓪ 一页导览</a>
+  <a href="#todo">① 落地 TODO</a>
+  <a href="#dapan">② 类目大盘</a>
+  <a href="#huan">③ 经营三环</a>
+  <a href="#goal">④ 目标对齐</a>
+  <a href="#force">⑤ 四力诊断</a>
+  <a href="#action">⑥ 行动一览</a>
+  <a href="#bigsale">⑦ 大场对比</a>
+  <a href="#cross">⑧ 跨域对比</a>
+  <a href="#subsidy">⑨ 券补贴撬动</a>
+</div></div>
+
+<div class="wrap">
+
+  <!-- ⓪ 一页导览 -->
+  <section id="overview">
+    <div class="sec-h"><span class="no">⓪</span><h2>一页导览</h2><span class="desc">三环定状态 · 四力定动作</span></div>
+    <div class="thread">
+      诊断主线：<b>三环找欠缺</b><span class="arrow">→</span><b>四力补齐</b><span class="arrow">→</span>先修<b>内容时长与短视频供给</b>、稳<b>投放 ROI</b>，再放大<b>达播</b>与<b>加投</b>。
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card ring">
+        <span class="tag t-bad">⚠ 增长不健康</span>
+        <div class="ttl">一环 · 经营底盘</div>
+        <div class="verdict">规模翻倍，但退款侵蚀、增量集中大促窗口</div>
+        <div class="body">成交 943.8 万（环比 +206.9%），但退款率 27.4%、退款额环比 +293.5%；11 月单月贡献 267 万（占 28%），增长高度依赖大促。</div>
+        <div class="to">→ 指向 <b>产品力（退款·货盘）</b> · <b>品牌力（拉新）</b></div>
+      </div>
+      <div class="card ring">
+        <span class="tag t-warn">⚠ 结构切换期</span>
+        <div class="ttl">二环 · 经营触点</div>
+        <div class="verdict">达播 11 月启动即放量，自播时长腰斩、短视频缺位</div>
+        <div class="body">自播:达播 = 71.6:28.4（标杆 31:69）；达播 11 月才启动、12 月占比已达 94%；短视频 GMV 占比仅 0.09%（标杆 5.9%）。</div>
+        <div class="to">→ 指向 <b>内容力</b> · <b>品牌力（达人合作面）</b></div>
+      </div>
+      <div class="card ring">
+        <span class="tag t-good">✓ 效率健康</span>
+        <div class="ttl">三环 · 商流放大</div>
+        <div class="verdict">投放效率超标杆、加投有空间，约束在 ROI 结构</div>
+        <div class="body">广告流量 GMV 占比 86.2%（标杆 7.9%），GPM 25,826 高于标杆 21,000；但 ROI 2.10 低于标杆 2.7、花费为标杆 2.9 倍，加热流量几乎为 0。</div>
+        <div class="to">→ 指向 <b>投放力（结构优化）</b></div>
+      </div>
+    </div>
+    <div class="grid g4" style="margin-top:14px">
+      <div class="card force">
+        <span class="p">优先级 1 · 主矛盾</span>
+        <div class="name">① 品牌力 🚫</div>
+        <div class="line">拉新与沉淀乏力：达播仅 1 个达人账号、私域 GMV 占比 2.5%（标杆 6.8%）、转粉率约 2.1%。</div>
+        <div class="kv"><span>合作达人账号</span><b>1 个</b></div>
+      </div>
+      <div class="card force">
+        <span class="p">优先级 2</span>
+        <div class="name">② 产品力 🚫</div>
+        <div class="line">退款侵蚀净成交、货盘老化：退款率 27.4%，手链/脚链退款 29.6%、水晶玛瑙手链高达 39.0%。</div>
+        <div class="kv"><span>退款额</span><b>258.7 万</b></div>
+      </div>
+      <div class="card force">
+        <span class="p">优先级 3</span>
+        <div class="name">③ 内容力 ⚠</div>
+        <div class="line">自播效率是长板（千人看播成交 1.68 万远超标杆），但观看时长仅 1.98 分（标杆 4.2）、短视频供给缺位。</div>
+        <div class="kv"><span>观看时长</span><b>1.98 分</b></div>
+      </div>
+      <div class="card force">
+        <span class="p">优先级 4 · 横切</span>
+        <div class="name">④ 投放力 ⚠</div>
+        <div class="line">投放基建勤奋但结构失衡：过度依赖硬广、加热工具缺位、ROI 承压，需承接新客定向召回与加投。</div>
+        <div class="kv"><span>广告 ROI</span><b>2.10</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ① 落地 TODO -->
+  <section id="todo">
+    <div class="sec-h"><span class="no">①</span><h2>落地 TODO · 四力行动清单（经营 × 推广双视角）</h2><span class="desc">问题诊断 · 经营调整 · 推广调整（两张视角对照）</span></div>
+    <div class="thread" style="margin-bottom:14px">每条先给<b>问题诊断</b>，再拆两列动作：<b>经营调整</b>（客户侧：商品 / 内容 / 机制 / 组织）<span class="arrow">｜</span><b>推广调整</b>（投放侧：客户投手 + 腾讯 AMS 配合）。内嵌截图可点击放大。</div>
+
+    <div class="card" style="margin-bottom:14px;padding:0;overflow:hidden">
+      <table class="todo-tbl" id="tbl_todo"></table>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:14px">
+      <div class="card">
+        <h3>🎯 优先级与排期建议</h3>
+        <div class="cap">P0 立即启动 · P1 12 月完成测试</div>
+        <ul style="font-size:13px;padding-left:18px;color:var(--sub)">
+          <li><b style="color:var(--bad)">P0 立即：</b>① 退货 OG 计划 + 爆款日历（治退货率 27.4%）　② 新客券 + 低价引流装　③ 新客定向 + 低客单链接　④ 对标普陀山小帅铺麦玲玲矩阵号　⑤ 如翼召回 + 短视频挂车多次转化。</li>
+          <li><b style="color:var(--warn)">P1 12 月测试：</b>⑥ IP 人麦玲玲组织视频号大场 + 主页视频储备　⑦ 头部素材"提炼—翻拍—放量"　⑧ 银发视角重做卖点（视频号 45+ 占七成）　⑨ 横版/九图宫格多规格内容填充。</li>
+        </ul>
+        <div class="insight"><b>两条主线：</b>① <b>商品力治本</b>——退货率 27.4% 是最大问题、根源在货盘老化卖大通货，用爆款日历布局明年确定性新品 + 退货 OG 从流量侧过滤；② <b>投放力提效</b>——广告依赖重、转化率偏低，用如翼召回直播观看人群 + 短视频挂车多次转化，把直播流量沉淀为货架复访。</div>
+      </div>
+      <div class="card">
+        <h3>📊 投放力评分对标（参考站点 32 分框架）</h3>
+        <div class="cap">产品力 12 + 基建力 10 + 素材力 10 = 32；大盘基准值来自饰品类目 TOP 客户报告</div>
+        <div id="ch_scores"></div>
+        <div class="insight">短板集中在<b>素材力</b>：CTR 2.0%（大盘 4.05%）、进播率 1.0%（大盘 2.8%）双 0 分；基建力（账户数 1.70×、曝光创意 2.46×）为长板，保持即可。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🖼️ 商品标题 · 主图 · 详情页 具体改法（按 GMV 影响排序）</h3>
+      <div class="cap">主图实拍取自全域洞察商品数据；标题/卖点为建议改写方向。同款外部售价 ¥214–268，我方主力款定价 ¥368，需靠材质与寓意可视化支撑溢价。</div>
+      <div class="skugrid" id="sku_cards"></div>
+      <div class="insight" style="margin-top:12px">
+        <b>共性规律：</b>低退款标杆（文昌塔 12.5%）主图把"魁星点斗·独占鳌头"寓意 + 纳米投影工艺细节讲清楚；高退款款（貔貅 38.7%、金发晶 44.3%）主图/标题只堆砌"招米/三合/升级款"等词，缺材质特写、尺寸参照、佩戴场景与鉴定凭证。<b>详情页首屏统一补四件事：</b>材质溯源实拍 → 尺寸/克重参照 → 寓意场景说明 → 鉴定证书/售后承诺。
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 类目大盘 -->
+  <section id="dapan">
+    <div class="sec-h"><span class="no">②</span><h2>类目大盘与机会</h2><span class="desc">规模 · 结构 · 商品</span></div>
+    <div class="grid g4">
+      <div class="card kpi"><div class="v">943.8<span style="font-size:14px">万</span></div><div class="l">成交金额</div><div class="c up">+206.9% 环比</div><div class="bn">标杆 1400 万 · 达成 67%</div></div>
+      <div class="card kpi"><div class="v">3.77<span style="font-size:14px">万</span></div><div class="l">成交人数</div><div class="c up">+213.0% 环比</div><div class="bn">标杆 3.3 万 · 达成 114%</div></div>
+      <div class="card kpi"><div class="v">4.50<span style="font-size:14px">万</span></div><div class="l">成交订单</div><div class="c up">+231.6% 环比</div><div class="bn">标杆 8.7 万 · 达成 52%</div></div>
+      <div class="card kpi"><div class="v">27.4<span style="font-size:14px">%</span></div><div class="l">退款率</div><div class="c down">退款额 +293.5%</div><div class="bn">标杆 52% · 低于标杆 24.6pp</div></div>
+    </div>
+    <div class="grid g23" style="margin-top:14px">
+      <div class="card">
+        <h3>月度成交趋势与直播占比<span class="cap" style="margin:0 0 0 auto">本期 6–12 月（12 月截至 10 日）</span></h3>
+        <div id="ch_month"></div>
+        <div class="legend"><span><i style="background:#2E75B6"></i>成交金额(万)</span><span><i style="background:#D97706"></i>退款率(%)</span><span><i style="background:#8FAADC"></i>直播GMV占比(%)</span></div>
+      </div>
+      <div class="card">
+        <h3>成交场景结构</h3>
+        <div class="cap">我方占比 vs 二级标杆占比</div>
+        <div id="ch_scene"></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h3>类目结构（一级 / 二级 / 三级）</h3>
+        <div class="cap">珠宝首饰占 99.9% — 手链/脚链为绝对主力</div>
+        <div id="ch_cat"></div>
+      </div>
+      <div class="card">
+        <h3>分小店成交</h3>
+        <div class="cap">吉品生活馆为主阵地（75.3%）</div>
+        <div id="ch_shop"></div>
+        <div class="insight">TOP 商品为「麦玲玲设计」红绳/貔貅生肖系列，单品最高 <b>78.9 万</b>（占比 8.36%）；爆品集中，需警惕货盘老化与高退款（红绳款退款约 25–28%）。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 经营三环 -->
+  <section id="huan">
+    <div class="sec-h"><span class="no">③</span><h2>经营三环 · 诊断总结</h2><span class="desc">底盘 → 触点 → 商流放大</span></div>
+    <div class="grid g3">
+      <div class="card">
+        <h3>❶ 一环 · 经营底盘 <span class="pill t-bad" style="margin-left:auto">⚠ 不健康</span></h3>
+        <div class="cap">判定：规模高增但增长质量偏弱</div>
+        <div id="ch_h1"></div>
+        <div class="insight">成交环比 <b>+206.9%</b>、订单 <b>+231.6%</b>，但退款额增速 <span class="em">+293.5%</span> 快于成交；增量集中在 11 月大促窗口。→ 下钻<b>产品力</b>（退款·货盘）与<b>品牌力</b>（拉新）。</div>
+      </div>
+      <div class="card">
+        <h3>❷ 二环 · 经营触点 <span class="pill t-warn" style="margin-left:auto">⚠ 切换期</span></h3>
+        <div class="cap">直播自播/达播结构（月度 GMV 万）</div>
+        <div id="ch_h2"></div>
+        <div class="insight">6–10 月 <b>100% 自播</b>，达播 11 月启动即占 54%、12 月达 94%——触点结构快速切换；但达人仅 1 个账号、短视频 GMV 占比 <span class="em">0.09%</span>（标杆 5.9%）。</div>
+      </div>
+      <div class="card">
+        <h3>❸ 三环 · 商流放大 <span class="pill t-good" style="margin-left:auto">✓ 健康</span></h3>
+        <div class="cap">流量 GMV 占比：我方 vs 标杆</div>
+        <div id="ch_h3"></div>
+        <div class="insight">广告投流贡献 <b>86.2%</b> GMV（标杆 7.9%）、GPM <b>25,826</b> 高于标杆；但 ROI 2.10 低于 2.7、加热流量 <span class="em">≈0</span>（标杆 9.4%）——约束在结构与 ROI 而非预算。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 目标对齐 -->
+  <section id="goal">
+    <div class="sec-h"><span class="no">④</span><h2>生意目标对齐</h2><span class="desc">本期 vs 二级标杆</span></div>
+    <div class="card">
+      <div class="cap">以整体口径对齐标杆（达成率 = 本期 / 标杆）；退款率为逆向指标（越低越好）。</div>
+      <table id="tbl_goal"></table>
+    </div>
+  </section>
+
+  <!-- ⑤ 四力 -->
+  <section id="force">
+    <div class="sec-h"><span class="no">⑤</span><h2>四力 · 业务诊断与关键行动</h2><span class="desc">按优先级排序</span></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>① 品牌力 <span class="pill t-bad" style="margin-left:auto">主矛盾</span></h3>
+        <div class="cap">拉新乏力 · 达人/私域沉淀弱</div>
+        <ul style="font-size:13px;padding-left:18px;color:var(--sub)">
+          <li>达播仅 <b style="color:var(--ink)">1 个</b>达人账号（wx61be…），达人合作面窄，抗风险能力弱；</li>
+          <li>私域 GMV 占比 <b style="color:var(--bad)">2.51%</b>，低于标杆 6.8%，用户沉淀不足；</li>
+          <li>新增关注 5,389 / 观看 25.4 万，转粉率约 <b style="color:var(--ink)">2.1%</b>，拉新质量待提升。</li>
+        </ul>
+        <div class="insight"><b>关键行动：</b>拓展 3–5 个达播账号矩阵；把私域占比从 2.5% 提升至标杆 5%+；优化开播引导关注与粉丝团运营。</div>
+      </div>
+      <div class="card">
+        <h3>② 产品力 <span class="pill t-bad" style="margin-left:auto">质量治理</span></h3>
+        <div class="cap">退款侵蚀 · 货盘老化</div>
+        <ul style="font-size:13px;padding-left:18px;color:var(--sub)">
+          <li>整体退款率 <b style="color:var(--bad)">27.4%</b>，退款额 258.7 万（环比 +293.5%），吃掉净成交；</li>
+          <li>手链/脚链退款 29.6%、水晶玛瑙手链/脚链高达 <b style="color:var(--bad)">39.0%</b>；</li>
+          <li>类目高度集中：珠宝首饰 99.9%、手链/脚链 74.2%，爆品依赖红绳/貔貅生肖系列。</li>
+        </ul>
+        <div class="insight"><b>关键行动：</b>对高退款 SKU 做详情页/尺码/材质校准；扶持水晶玛瑙吊坠等低退款品（退款仅 9.4%）；建立爆品梯队，降低单一系列依赖。</div>
+      </div>
+      <div class="card">
+        <h3>③ 内容力 <span class="pill t-warn" style="margin-left:auto">承接放大</span></h3>
+        <div class="cap">自播效率长板 · 短视频短板</div>
+        <ul style="font-size:13px;padding-left:18px;color:var(--sub)">
+          <li>千人看播成交 <b style="color:var(--good)">16,807</b>（标杆 2,600）——流量精准、转化效率是长板；</li>
+          <li>平均观看时长仅 <b style="color:var(--bad)">1.98 分</b>（标杆 4.2），商品曝光点击率 30.1%（标杆 38%）；</li>
+          <li>短视频 GMV 占比 <b style="color:var(--bad)">0.09%</b>，原生内容供给几乎空白。</li>
+        </ul>
+        <div class="insight"><b>关键行动：</b>复制头部直播间话术/脚本提升停留时长；补足短视频供给、把头部素材规模化；用达播承接新客做内容放大。</div>
+      </div>
+      <div class="card">
+        <h3>④ 投放力 <span class="pill t-warn" style="margin-left:auto">结构优化</span></h3>
+        <div class="cap">横切工具层 · 效率健康但结构失衡</div>
+        <ul style="font-size:13px;padding-left:18px;color:var(--sub)">
+          <li>广告流量 GPM <b style="color:var(--good)">25,826</b> > 标杆 21,000，投放效率健康；</li>
+          <li>广告 ROI <b style="color:var(--bad)">2.10</b> < 标杆 2.7，花费 206.7 万为标杆 71 万的 2.9 倍；</li>
+          <li>加热流量 GMV 占比 <b style="color:var(--bad)">≈0</b>（标杆 9.4%），工具未启用。</li>
+        </ul>
+        <div class="insight"><b>关键行动：</b>启用直播加热并测试；把广告结构从硬广向短视频引流/ natives 内容倾斜；以 ROI 2.7 为锚点做加投，承接新客定向召回。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ 行动一览 -->
+  <section id="action">
+    <div class="sec-h"><span class="no">⑥</span><h2>统一打法总结 · 四力行动一览表</h2><span class="desc">先修质量与内容，再放大投流</span></div>
+    <div class="thread" style="margin-bottom:14px">统一打法：<b>修退款 → 补内容 → 拓达播 → 优投放</b><span class="arrow">｜</span>用产品力稳住底盘，用内容力/品牌力打开触点，用投放力放大商流。</div>
+    <div class="card">
+      <table class="act" id="tbl_act"></table>
+    </div>
+  </section>
+
+  <!-- ⑦ 大场对比 -->
+  <section id="bigsale">
+    <div class="sec-h"><span class="no">⑦</span><h2>活动大场对比分析</h2><span class="desc">618 基准 vs 2025 双11 vs 2026 双11（活动期累计）</span></div>
+    <div class="grid g4">
+      <div class="card kpi"><div class="v">229.2<span style="font-size:14px">万</span></div><div class="l">2026 双11 成交</div><div class="c down">较 618 −18.7%</div><div class="bn">618 基准 282.0 万</div></div>
+      <div class="card kpi"><div class="v">7,593</div><div class="l">2026 双11 成交人数</div><div class="c down">较 618 −47.9%</div><div class="bn">618 基准 14,570</div></div>
+      <div class="card kpi"><div class="v">27.7<span style="font-size:14px">%</span></div><div class="l">退款率</div><div class="c down">较 618 +3.8pp</div><div class="bn">618 基准 24.0%</div></div>
+      <div class="card kpi"><div class="v">68.9<span style="font-size:14px">%</span></div><div class="l">直播 GMV 占比</div><div class="c up">较 618 +40.0pp</div><div class="bn">618 基准 28.9%</div></div>
+    </div>
+    <div class="insight" style="margin-top:14px;font-size:13px">
+      <b>核心变化：</b>2026 双11 较 618 规模缩量（成交 −18.7%、人数 −47.9%），但实现<b>「货架→直播」的结构切换</b>——直播间占比 28.9%→68.9%、其他场景 67.9%→29.1%，直播成交 81.5 万→158.0 万（近乎翻倍）；同时退款率恶化 +3.8pp。注意 2025 双11 仅 288 元（当时店未起量），无可比性。
+    </div>
+    <div class="grid g23" style="margin-top:14px">
+      <div class="card">
+        <h3>三场大促 · 场景结构对比</h3>
+        <div class="cap">直播间 vs 其他场景 成交金额（万元）</div>
+        <div id="ch_bigsale"></div>
+        <div class="legend"><span><i style="background:#1F4E79"></i>直播间</span><span><i style="background:#8FAADC"></i>其他场景</span></div>
+      </div>
+      <div class="card">
+        <h3>大场效率与结构指标</h3>
+        <div class="cap">618 基准 → 2026 双11</div>
+        <div id="ch_bigeff"></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h3>2026 双11 · 自播与流量结构</h3>
+        <div class="cap">活动期口径</div>
+        <table id="tbl_bigsale"></table>
+      </div>
+      <div class="card">
+        <h3>大场爆品与小店切换</h3>
+        <div class="cap">主阵地与主力单品均发生切换</div>
+        <ul style="font-size:13px;padding-left:18px;color:var(--sub)">
+          <li>小店主阵地反转：618 以<b style="color:var(--ink)">玲动九运</b>为主（51.4%），双11 切到<b style="color:var(--ink)">吉品生活馆</b>（92.7%）；</li>
+          <li>爆品迭代：618 主力为「三合貔貅琉璃手串」228 元（TOP1 占 14.3%），双11 换为「2027 红绳生肖款」368 元（TOP1 占 <b style="color:var(--good)">29.2%</b>）；</li>
+          <li>自播场次 <b style="color:var(--ink)">136</b> 场、观看 9.5 万、千人看播成交 1.68 万、最高在线 66；</li>
+          <li>流量结构：广告投流 59.0% / 公域 39.7% / 私域 1.24% / 加热 0，广告 ROI <b style="color:var(--ink)">2.16</b>、花费 77.6 万。</li>
+        </ul>
+        <div class="insight"><b>结论：</b>大场靠「直播化 + 广告投流」拉动，但规模未超 618、退款抬升；爆品高度集中（TOP1 占近 3 成），需关注红绳单品依赖与退款治理。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ 跨域对比 -->
+  <section id="cross">
+    <div class="sec-h"><span class="no">⑧</span><h2>跨域对比 · 新客 / 老客 × 广告 / 非广告</h2><span class="desc">全域战场拆解（2026-11 活动期口径）</span></div>
+    <div class="grid g4">
+      <div class="card kpi"><div class="v">267.0<span style="font-size:14px">万</span></div><div class="l">跨域成交额</div><div class="c up">环比 +45.8%</div><div class="bn">新客 + 老客</div></div>
+      <div class="card kpi"><div class="v">246.4<span style="font-size:14px">万</span></div><div class="l">新客成交额</div><div class="c up">环比 +47.6%</div><div class="bn">占比 92.1%</div></div>
+      <div class="card kpi"><div class="v">20.6<span style="font-size:14px">万</span></div><div class="l">老客成交额</div><div class="c down">占比 7.9%</div><div class="bn">复购贡献偏低</div></div>
+      <div class="card kpi"><div class="v">7,311</div><div class="l">新客人数</div><div class="c up">环比 +29.7%</div><div class="bn">新客客单 ¥337.1</div></div>
+    </div>
+    <div class="grid g23" style="margin-top:14px">
+      <div class="card">
+        <h3>广告 / 非广告 · 新客成交拆解</h3>
+        <div class="cap">成交金额占比与客单价</div>
+        <div id="ch_cross"></div>
+        <div class="insight">广告成交占比 <b>95.1%</b>（¥234.4 万），非广告仅 4.9%（¥12.0 万）；广告 New 客单 ¥328.5、非广告 ¥315.5。新客获取<b>高度依赖广告投放</b>，自然流量池待培育。</div>
+      </div>
+      <div class="card">
+        <h3>投放目标进度</h3>
+        <div class="cap">达成率（各自目标口径）</div>
+        <div id="ch_crossgoal"></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h3>新客 / 老客 关键指标</h3>
+        <table id="tbl_cross"></table>
+      </div>
+      <div class="card">
+        <h3>诊断小结</h3>
+        <ul style="font-size:13px;padding-left:18px;color:var(--sub)">
+          <li><b style="color:var(--ink)">拉新结构失衡：</b>新客贡献 92.1% 成交，老客仅 7.9%，且其中 95% 新客来自广告——一旦投放收缩，成交基本盘承压（呼应一环"拉新不健康"、品牌力主矛盾）。</li>
+          <li><b style="color:var(--ink)">复购/连带偏弱：</b>复购率仅 <b style="color:var(--bad)">4.1%</b>、复购间隔 19.4 天、复购客单 ¥279.7、连带率 ¥288.1，老客资产沉淀不足。</li>
+          <li><b style="color:var(--ink)">目标达成不均：</b>GMV 进度约六成、广告 GMV 进度过半，新客目标已超 4 倍达成——新客非瓶颈，<b>质量与留存</b>才是。</li>
+        </ul>
+        <div class="insight"><b>行动指向：</b>把"拉新量"优势转为"留存量"——用复购券/会员运营抬复购率，降低对广告新客的单一依赖。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑨ 券补贴撬动 -->
+  <section id="subsidy">
+    <div class="sec-h"><span class="no">⑨</span><h2>平台券补贴撬动分析</h2><span class="desc">优惠力度 · 撬动效率 · 趋势（本期 06-01~12-10）</span></div>
+    <div class="grid g4">
+      <div class="card kpi"><div class="v">17.52<span style="font-size:14px">万</span></div><div class="l">平台券优惠金额</div><div class="c up">环比 +1158.2%</div><div class="bn">用户实付 926.23 万</div></div>
+      <div class="card kpi"><div class="v">235.8<span style="font-size:14px">万</span></div><div class="l">券撬动的成交金额</div><div class="c">约占 GMV 25%</div><div class="bn">活动订单成交占比 24.98%</div></div>
+      <div class="card kpi"><div class="v">13.46<span style="font-size:14px">倍</span></div><div class="l">平台补贴撬动成交比</div><div class="c down">环比 −35.7%</div><div class="bn">每 1 元券撬动约 13.5 元成交</div></div>
+      <div class="card kpi"><div class="v">24.98<span style="font-size:14px">%</span></div><div class="l">活动订单成交占比</div><div class="c up">环比 +15.5pp</div><div class="bn">券覆盖的成交盘子</div></div>
+    </div>
+    <div class="insight" style="margin-top:14px;font-size:13px">
+      <b>口径说明：</b>「平台补贴撬动成交比」= 活动订单成交金额 ÷ 平台券优惠金额。本期活动订单成交 ≈ 943.76 万 × 24.98% ≈ <b>235.8 万</b>，除以券优惠 17.52 万 ≈ <b>13.46 倍</b>，与原始表一致。券优惠金额只用 1.86% 的 GMV 让利，撬动了约 25% 的成交。
+    </div>
+    <div class="grid g23" style="margin-top:14px">
+      <div class="card">
+        <h3>撬动效率：逐场下滑</h3>
+        <div class="cap">平台补贴撬动成交比（倍）</div>
+        <div id="ch_subsidy"></div>
+        <div class="insight">618 基准 <b>15.06 倍</b> → 2026 双11 <b>12.48 倍</b> → 本期 <b>13.46 倍</b>（环比 −35.7%）：券的单元撬动效率较 618 明显下降，靠加大券投入换规模。</div>
+      </div>
+      <div class="card">
+        <h3>券优惠金额 · 逐场对比</h3>
+        <div class="cap">平台券优惠金额（万元）</div>
+        <div id="ch_subsidy_amt"></div>
+        <div class="insight">本期券投入 <b>17.52 万</b>远高于单场大场（618 为 7.23 万、双11 为 3.68 万），因本期为 6 个多月累计口径；双11 单场券投入反而低于 618。</div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h3>补贴优惠明细与环比</h3>
+        <table id="tbl_subsidy"></table>
+      </div>
+      <div class="card">
+        <h3>诊断小结</h3>
+        <ul style="font-size:13px;padding-left:18px;color:var(--sub)">
+          <li><b style="color:var(--ink)">让利杠杆仍在：</b>券优惠仅占 GMV 1.86%，却撬动 24.98% 的成交，绝对撬动量约 235.8 万，说明补贴是有效转化抓手。</li>
+          <li><b style="color:var(--ink)">效率在走低：</b>撬动比环比 −35.7%、较 618 的 15.06 倍降至 13.46 倍，单位券产出下降，需警惕"越补越贵"。</li>
+          <li><b style="color:var(--ink)">结构信号：</b>平台券投放加大（+1158%）但撬动效率下降，与"广告依赖重、ROI 承压"一致——补贴与投放需协同提效，而非单纯加码。</li>
+        </ul>
+        <div class="insight"><b>行动指向：</b>把券从"广撒"转向"精准人群 + 高转化场景"，目标把撬动比拉回 15 倍档位，同时控制券成本占 GMV 比例。</div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="foot">数据源：全域洞察（2026-06-01 至 2026-12-10） · 活动大场对比分析（618 / 2025双11 / 2026双11） · 跨域对比（2026-11 活动期） · 环比对比期 2025-11-20 至 2026-05-31 · 标杆为二级标杆口径 · 落地 TODO 参考《叮叮懒人菜 · 三环四力经营诊断》v4 两列行动框架与视频号标品客户投放诊断报告（产品/基建/素材 32 分口径） · 仅供经营诊断参考</div>
+</div>
+
+<script>
+/* 行动清单佐证截图：点击放大 */
+function thumb(file,cap){const data=file.indexOf('ruyi')===0||file.indexOf('case')>=0||file.indexOf('sku')>=0;return `<div class="shot${data?' shot-data':''}"><img src="todo_imgs/${file}" alt="${cap}" onclick="window.open(this.src,'_blank')"></div>`;}
+/* ================= 数据常量区（集中于顶部，便于一键修改）================= */
+const D = {
+  monthly:[ // 本期 6-12月
+    {m:'06月',gmv:243.72,refund:23.07,live:25.35},
+    {m:'07月',gmv:64.14, refund:29.42,live:42.38},
+    {m:'08月',gmv:109.01,refund:35.84,live:54.69},
+    {m:'09月',gmv:50.71, refund:33.91,live:21.91},
+    {m:'10月',gmv:161.01,refund:28.29,live:60.55},
+    {m:'11月',gmv:267.04,refund:26.51,live:74.72},
+    {m:'12月',gmv:48.13, refund:22.92,live:70.11}
+  ],
+  scene:[ // 名称, 我方成交万, 我方占比%, 标杆占比%
+    ['直播间',490.46,51.97,67],
+    ['其他场景',431.72,45.74,26],
+    ['店铺主页及达人橱窗',20.57,2.18,1.4],
+    ['短视频',0.83,0.09,5.9],
+    ['商品分享',0.17,0.02,0.0055]
+  ],
+  category:[
+    ['时尚饰品·手链/脚链',698.84,74.21,'#1F4E79'],
+    ['水晶玛瑙',233.34,24.78,'#2E75B6'],
+    ['时尚饰品·饰品配件',8.23,0.87,'#8FAADC'],
+    ['其他',3.36,0.14,'#C7D8EE']
+  ],
+  shops:[
+    ['吉品生活馆',710.42,75.28,29.49],
+    ['玲动九运麦玲玲师傅',233.34,24.72,21.09]
+  ],
+  liveStruct:[ // 月, 自播万, 达播万
+    ['06月',61.78,0],['07月',27.18,0],['08月',59.61,0],['09月',11.11,0],
+    ['10月',97.50,0],['11月',91.82,107.70],['12月',1.90,31.85]
+  ],
+  flow:[ // 流量类型, 我方GMV占比%, 标杆%
+    ['广告投流',86.23,7.9],['公域流量',11.26,76],['私域流量',2.51,6.8],['直播加热',0.00,9.4]
+  ],
+  goals:[ // 指标,本期,标杆,单位,方向(high/low)
+    ['成交金额',943.76,1400,'万','high'],
+    ['成交人数',3.77,3.3,'万','high'],
+    ['成交订单',4.50,8.7,'万','high'],
+    ['退款率',27.41,52,'%','low'],
+    ['直播GMV占比',51.97,67,'%','high'],
+    ['直播成交金额',490.46,960,'万','high'],
+    ['达播占比',28.45,69,'%','high'],
+    ['观看人数',25.41,94,'万','high'],
+    ['观看时长',1.98,4.2,'分','high'],
+    ['千人看播成交',16806,2600,'元','high'],
+    ['商品曝光点击率',30.10,38,'%','high'],
+    ['广告流量ROI',2.10,2.7,'','high'],
+    ['广告GMV占比',86.23,7.9,'%','low'],
+    ['广告流量花费',206.71,71,'万','low']
+  ],
+  actions:[
+    ['① 品牌力','p1','拉新与沉淀乏力','拓展 3–5 个达播达人账号矩阵；私域 GMV 占比 2.5%→5%+；优化关注引导与粉丝团运营','观看→转粉率 2.1%→提升；达播账号 1→3+'],
+    ['② 产品力','p2','退款侵蚀、货盘老化','高退款 SKU 详情页/材质校准；扶持低退款品（吊坠 9.4%）；建爆品梯队降低单一系列依赖','退款率 27.4%→<25%；水晶玛瑙手链退款 39%→改善'],
+    ['③ 内容力','p3','时长短、短视频缺位','复制头部直播间话术提升停留；补足短视频供给、头部素材规模化；达播承接新客','观看时长 1.98→3.5分+；短视频 GMV 占比 0.09%→2%+'],
+    ['④ 投放力','p4','结构失衡、ROI 承压','启用直播加热并测试；广告结构向短视频引流倾斜；以 ROI 2.7 为锚点加投与新客召回','ROI 2.10→2.5+；加热 GMV 占比 0→5%+']
+  ],
+  /* ① 四力行动清单：[力, 优先级, 问题, 经营调整(客户侧)条目[], 推广调整(投放侧)条目[], 佐证截图[[文件,标注,脚注]...]] */
+  todo:[
+    ['① 品牌力','P0 立即','作为 IP 号新客下单占比过高（新客成交占 <b>92.1%</b>），但总下单新客数不及行业标杆，老客复购仅 <b>4.1%</b>',[
+      '<b>新客券 + 尾货拉新：</b>通过经营号观察到客户新客客单低于老客 40 元，上架 <b>98 元小规格红绳 + 新客券</b>承接首单',
+      '<b>低价引流装：</b>上架 68–98 元小规格红绳/试戴装，做低门槛拉新入口并向高客单升单',
+      '<b>私域沉淀：</b>新客券把 92.1% 的新客成交沉淀为可二次触达资产'
+    ],[
+      '<b>新客定向 + 低客单链接拉新：</b>人群包排除老客 + 新客出价，直投低客单引流款承接首单',
+      '<b>复购提升 · 如翼小店召回：</b>召回下单客户进入直播间购买，目前消耗 <em>200 元</em>、ROI <em>3.88</em>'
+    ],[
+      ['ruyi_repurchase_roi388.png','如翼召回 · 复购提升','消耗 200 元 ｜ ROI 3.88 ｜ CVR 4.71%']
+    ]],
+    ['② 商品力','P0 贯穿','退货率 <b>27%</b> 持续提升，根源是货盘老化、卖大通货（高退款单品 <b>30–44%</b>）',[
+      '<b>爆款日历：</b>制作 27 年爆款日历，帮客户提前布局确定性强的新品（按节令/生肖流年排期），替换老化通货货盘；例如八宝罗盘，就是按朱炳仁的爆品衍生的',
+      '<b>商品主图 + 详情优化：</b>根据客户差评和咨询的问题优化详情图和标题——标题话术按"品牌 + 流年/生肖 + 材质 + 寓意场景"改写；原料差异可视化：商详页 + 素材首屏做材质溯源；高退款 SKU 专项：详情页补材质鉴定、尺寸克重、佩戴场景'
+    ],[
+      '<b>退货 OG 计划搭建：</b>新增以退货为优化目标的投放计划，把退货率纳入投放考核，从流量侧过滤高退货人群',
+      '<b>素材首屏可视化：</b>加材质/寓意可视化，降低"图货不符"退款'
+    ],[
+      ['zhubiren_title.png','参考 · 朱炳仁爆品','向阳花开丝版 ｜ 活动价 ¥303 ｜ 已售 1502'],
+      ['mailingling_title.png','衍生 · 麦玲玲八宝罗盘','天财三合挂件 ｜ 朋友价 ¥184.14 ｜ 已售 1890'],
+      ['sku_title_main_rewrite.png','商品标题 · 主图调整（逐品改法）','现标题→建议改 → 主图/详情改法']
+    ]],
+    ['③ 内容力','P1 建设','直播观看时长短（<b>1.98 分</b>），且麦玲玲人群资产小（不足 <b>1 万</b>）',[
+      '<b>铺设麦玲玲矩阵号：</b>对标普陀山小帅，搭建麦玲玲 IP 矩阵号打拉新，扩大达人/账号合作面（现仅 1 个账号）',
+      '<b>麦玲玲大场活动准备：</b>找 IP 人麦玲玲组织视频号大场，同步沉淀直播切片分发矩阵号主页视频'
+    ],[
+      '<b>素材内容调整：</b>头部素材复制机制，"提炼—翻拍—放量"，把 TOP 红绳/貔貅脚本框架批量翻拍'
+    ],[
+      ['putuoshan_xiaoshuai_case.jpg','对标案例 · 普陀山小帅 IP 矩阵','7 个视频号 ｜ 29 个在投品 ｜ 190 条素材 ｜ 第二周消耗 +122%']
+    ]],
+    ['④ 投放力','P0 横切','广告依赖重（成交 <b>95.1%</b> 来自广告）但转化率偏低（ROI 2.10、进房率 1.0%）',[
+      '<b>推进客户双十二混资报名：</b>双 11 平台券的撬动比 13 倍，大促订单占比 28%，能有效提升转化率'
+    ],[
+      '<b>如翼小店召回：</b>客户小店消耗占比低，通过如翼小店召回下单客户进入直播间购买，目前累计消耗 <em>8,141 元</em>、ROI <em>2.13</em>'
+    ],[
+      ['ruyi_recall_roi213.png','如翼召回 · 小店投放','消耗 8,141 元 ｜ ROI 2.13 ｜ CVR 6.05%']
+    ]]
+  ],
+  /* ① 投放力对标：大盘基准参考值（饰品类目 TOP 客户报告口径，非本店实测分） */
+  scores:[
+    ['CTR',4.05,'%'],['平均播放时长',11.97,'s'],['直播漏斗进播率',2.80,'%'],['日均新广告占比',22.54,'%'],['一键起量占比',12.00,'%']
+  ],
+  /* ① 逐品素材诊断：[缩略图序号, 品名, 退款率, 等级, 价格/GMV, 现标题, 建议标题, 主图/详情改法] */
+  skuFix:[
+    [1,'TOP1 · 2027 三合生肖红绳','退款 27.7%','mid','¥368 ｜ GMV 78.9 万(8.36%)',
+      '【麦玲玲设计】2027年红绳 十二生肖流年三合生肖红绳 琉璃铜合金手串配饰',
+      '【麦玲玲设计】2027三合生肖红绳｜兔·猪三合 琉璃转运珠手串 附鉴定证书',
+      '现主图仅"值岁·生肖羊 + 组合搭档"，缺材质特写/尺寸佩戴/鉴定凭证 → 首屏补琉璃微距 + 寓意场景 + 证书角标'],
+    [3,'TOP3 · 升级款招米貔貅','退款 38.7%','bad','¥268 ｜ GMV 45.7 万(4.85%)',
+      '【麦玲玲设计】升级款-招米三合金箔琉璃貔貅男女同款饰品琉璃手串',
+      '【麦玲玲设计】招米三合貔貅手串｜金箔琉璃·貔貅吸金·虎马狗三合 附材质鉴定',
+      '主图只有品名、没讲清"升级款"差异 → 加金箔微距、尺寸克重、佩戴场景，并标注与 228 元基础款差异（退款率差 8.4pp）'],
+    [5,'文昌塔 · 低退款标杆','退款 12.5%','good','¥198 ｜ GMV 20.1 万(2.13%)',
+      '【麦玲玲设计】金榜题名 新文昌塔文昌笔三合生肖吊逢考过男女生石英质玉定制',
+      '保留并前置"魁星点斗·独占鳌头"寓意 + 纳米投影工艺（已验证低退款模板）',
+      '已是标杆：寓意书法 + 工艺细节 + 山水意境齐全 → 作为其余 SKU 主图改版范本，补鉴定证书角标'],
+    [4,'TOP4 · 招米貔貅基础款','退款 30.3%','mid','¥228 ｜ GMV 45.2 万(4.78%)',
+      '[麦玲玲设计] 招米三合貔貅男女同款铜合金饰品琉璃手串',
+      '【麦玲玲设计】招米三合貔貅基础款｜黄爆花琉璃·虎马狗三合 佩戴参考 + 尺寸说明',
+      '主图有"虎|马|狗"与英文标语但无材质特写/尺寸 → 补黄爆花琉璃微距 + 佩戴场景 + 与 268 元升级款对比说明']
+  ],
+  bigsale:[ // 大场场景结构: 活动, 直播间万, 其他场景万, 直播占比%
+    ['618基准',81.51,191.55,28.9],
+    ['25双11',0,0.03,null],
+    ['26双11',157.98,66.76,68.9]
+  ],
+  bigEff:[ // 指标, 618基准, 26双11, 单位, 方向
+    ['成交金额(万)',282.02,229.21,'万','low'],
+    ['成交人数',14570,7593,'','low'],
+    ['退款率(%)',23.98,27.74,'%','low'],
+    ['直播GMV占比(%)',28.90,68.90,'%','high'],
+    ['活动订单占比(%)',38.63,20.03,'%','low'],
+    ['补贴撬动比(倍)',15.06,12.48,'','low']
+  ],
+  bigRows:[ // 2026双11 活动期自播/流量指标
+    ['直播成交金额','159.6 万','自播占比 100%、达播 0'],
+    ['观看人数','9.50 万','直播间进房率 19.7%'],
+    ['平均观看时长','2.01 分','千人看播成交 1.68 万'],
+    ['直播场次 / 时长','136 场 / 413.7h','最高在线 66'],
+    ['商品曝光 / 点击','8.15万 / 2.56万','点击成交率 21.1%'],
+    ['流量观看占比','广告59.0%/公域39.7%','私域1.24%/加热0'],
+    ['广告流量 ROI / 花费','2.16 / 77.6万','平台补贴撬动 12.48倍']
+  ],
+  crossAd:[ // 新客来源, 人数, 目标完成%, 人数占比%, 成交万, 成交占比%, 对比上周pp, 客单价
+    ['广告',6921,92.2,94.8,234.4,95.1,-1.3,328.5],
+    ['非广告',360,98.0,5.2,12.0,4.9,1.3,315.5],
+    ['合计',7311,92.1,100.0,246.4,100.0,0,327.1]
+  ],
+  crossGoal:[ // 目标, 达成率%, 备注
+    ['GMV 进度',61.2,'目标 ¥212.1万'],
+    ['广告 GMV 进度',56.5,'目标 ¥117.29万'],
+    ['新客数进度',436.0,'目标 4.36万人']
+  ],
+  crossRows:[ // 新客/老客指标
+    ['指标','新客','老客'],
+    ['成交金额','246.4 万','20.6 万'],
+    ['成交占比','92.1%','7.9%'],
+    ['人数','7,311','450'],
+    ['客单价','¥337.1','—'],
+    ['环比变化','+47.6%','+48.2%'],
+    ['复购率','4.1%','—']
+  ],
+  subsidyBoost:[ // 撬动效率(倍): 618基准, 26双11, 本期(本期取环比基准反推)
+    ['618基准',15.06],['26双11',12.48],['本期',13.46]
+  ],
+  subsidyAmt:[ // 券优惠金额(万)
+    ['618基准',7.23],['26双11',3.68],['本期(累计)',17.52]
+  ],
+  subsidyRows:[
+    ['成交金额','943.76 万','+206.9%'],
+    ['用户实付金额','926.23 万','+202.6%'],
+    ['平台券优惠金额','17.52 万','+1158.2%'],
+    ['达人优惠金额','0.00','—'],
+    ['小店金币抵扣','44.25 元','—'],
+    ['平台补贴撬动成交比','13.46 倍','−35.7%'],
+    ['活动订单成交占比','24.98%','+15.5pp']
+  ]
+};
+const C={navy:'#16345C',navy2:'#1F4E79',blue:'#2E75B6',blueL:'#8FAADC',blueXL:'#D7E4F2',sub:'#6B7A90',line:'#E7ECF3',good:'#16A34A',warn:'#D97706',bad:'#DC2626'};
+const svg=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+/* ---- 折线+双轴 ---- */
+function lineChart(el,data){
+  const W=520,H=210,L=42,R=40,T=16,B=28,iw=W-L-R,ih=H-T-B;
+  const maxG=300, maxP=100;
+  const x=i=>L+i*(iw/(data.length-1));
+  const yg=v=>T+ih-(v/maxG)*ih, yp=v=>T+ih-(v/maxP)*ih;
+  let g='';
+  for(let i=0;i<=4;i++){const y=T+ih-i*ih/4;g+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="${C.line}"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="9" fill="${C.sub}">${(maxG/4*i)}</text>`;}
+  data.forEach((d,i)=>{g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="${C.sub}">${d.m}</text>`;});
+  const pathG=data.map((d,i)=>`${i?'L':'M'}${x(i)},${yg(d.gmv)}`).join(' ');
+  const pathR=data.map((d,i)=>`${i?'L':'M'}${x(i)},${yp(d.refund)}`).join(' ');
+  const pathL=data.map((d,i)=>`${i?'L':'M'}${x(i)},${yp(d.live)}`).join(' ');
+  g+=`<path d="${pathG}" fill="none" stroke="${C.blue}" stroke-width="2.6"/>`;
+  g+=`<path d="${pathR}" fill="none" stroke="${C.warn}" stroke-width="2" stroke-dasharray="4 3"/>`;
+  g+=`<path d="${pathL}" fill="none" stroke="${C.blueL}" stroke-width="2"/>`;
+  data.forEach((d,i)=>{g+=`<circle cx="${x(i)}" cy="${yg(d.gmv)}" r="3.6" fill="#fff" stroke="${C.blue}" stroke-width="2"><title>${d.m} 成交 ${d.gmv}万 · 退款率${d.refund}% · 直播占比${d.live}%</title></circle>`;});
+  g+=`<text x="${W-R+4}" y="${T+8}" font-size="8.5" fill="${C.sub}">%</text>`;
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+
+/* ---- 场景：我方 vs 标杆 分组横条 ---- */
+function sceneChart(el){
+  const rows=D.scene,W=520,rowH=42,H=rows.length*rowH+10,L=118,R=54,iw=W-L-R;
+  let g='';
+  rows.forEach((r,i)=>{
+    const y=i*rowH+8;
+    const w1=Math.min(iw,r[2]/67*iw), w2=Math.min(iw,r[3]/67*iw);
+    g+=`<text x="${L-8}" y="${y+13}" text-anchor="end" font-size="10.5" fill="${C.ink}">${r[0]}</text>`;
+    g+=`<rect x="${L}" y="${y}" width="${w1}" height="11" rx="3" fill="${C.blue}"><title>我方 ${r[2]}%</title></rect>`;
+    g+=`<rect x="${L}" y="${y+14}" width="${w2}" height="11" rx="3" fill="${C.blueL}" opacity=".75"><title>标杆 ${r[3]}%</title></rect>`;
+    g+=`<text x="${L+w1+5}" y="${y+9}" font-size="9" fill="${C.blue}">${r[2]}%</text>`;
+    g+=`<text x="${L+w2+5}" y="${y+23}" font-size="9" fill="${C.sub}">${r[3]}%</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+
+/* ---- 类目：横向占比条 ---- */
+function catChart(el){
+  const rows=D.category,W=520,rowH=44,H=rows.length*rowH+6,L=132,R=60,iw=W-L-R;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+10,w=r[2]/75.08*iw;
+    g+=`<text x="${L-8}" y="${y+13}" text-anchor="end" font-size="11" fill="${C.ink}">${r[0]}</text>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${iw}" height="16" rx="4" fill="#EEF3F9"/>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${w}" height="16" rx="4" fill="${r[3]}"/>`;
+    g+=`<text x="${L+w+6}" y="${y+14}" font-size="10.5" fill="${C.navy2}" font-weight="700">${r[2]}%</text>`;
+    g+=`<text x="${L+w+6}" y="${y+26}" font-size="9" fill="${C.sub}">${r[1]}万</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+
+/* ---- 小店：双指标 ---- */
+function shopChart(el){
+  const rows=D.shops,W=520,H=150,L=118,R=60,iw=W-L-R;let g='';
+  rows.forEach((r,i)=>{const y=i*62+14,w=r[2]/75.28*iw;
+    g+=`<text x="${L-8}" y="${y+14}" text-anchor="end" font-size="10.5" fill="${C.ink}">${r[0]}</text>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${iw}" height="18" rx="4" fill="#EEF3F9"/>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${w}" height="18" rx="4" fill="${i?C.blueL:C.navy2}"/>`;
+    g+=`<text x="${L+w+5}" y="${y+15}" font-size="10" fill="${C.navy2}" font-weight="700">${r[1]}万 · ${r[2]}%</text>`;
+    g+=`<text x="${L}" y="${y+38}" font-size="9.5" fill="${C.sub}">退款率</text><rect x="${L+46}" y="${y+29}" width="${r[3]/40*200}" height="9" rx="3" fill="${C.bad}" opacity=".7"/><text x="${L+252}" y="${y+38}" font-size="9.5" fill="${C.bad}">${r[3]}%</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+
+/* ---- 一环：环比变化横向条 ---- */
+function h1Chart(el){
+  const rows=[['成交金额',206.9],['成交人数',213.0],['成交订单',231.6],['退款金额',293.5],['退款率',28.2],['直播GMV占比',-3.4]];
+  const W=400,rowH=34,H=rows.length*rowH+6,L=88,R=48,zero=L+90,max=300,scale=(W-R-zero)/max;let g='';
+  g+=`<line x1="${zero}" y1="4" x2="${zero}" y2="${H-6}" stroke="${C.sub}" stroke-width="1"/>`;
+  rows.forEach((r,i)=>{const y=i*rowH+8,w=Math.abs(r[1])*scale;const neg=r[1]<0;
+    g+=`<text x="${L-6}" y="${y+12}" text-anchor="end" font-size="10" fill="${C.ink}">${r[0]}</text>`;
+    g+=`<rect x="${neg?zero-w:zero}" y="${y+2}" width="${w}" height="14" rx="3" fill="${neg?C.good:(r[0].indexOf('退款')>=0?C.bad:C.blue)}" opacity=".85"/>`;
+    g+=`<text x="${neg?zero-w-4:zero+w+4}" y="${y+13}" text-anchor="${neg?'end':'start'}" font-size="9.5" fill="${neg?C.good:(r[0].indexOf('退款')>=0?C.bad:C.blue)}">${r[1]>0?'+':''}${r[1]}%</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+
+/* ---- 二环：自播/达播堆叠条 ---- */
+function h2Chart(el){
+  const rows=D.liveStruct,W=400,H=200,L=34,B=26,T=14,ih=H-T-B,iw=W-L-14;const max=280;
+  const bw=iw/rows.length*0.56,gap=iw/rows.length;let g='';
+  for(let i=0;i<=2;i++){const y=T+ih-i*ih/2;g+=`<line x1="${L}" y1="${y}" x2="${W-10}" y2="${y}" stroke="${C.line}"/><text x="${L-4}" y="${y+3}" text-anchor="end" font-size="8" fill="${C.sub}">${max/2*i}</text>`;}
+  rows.forEach((r,i)=>{const x=L+i*gap+(gap-bw)/2,h1=r[1]/max*ih,h2=r[2]/max*ih;
+    g+=`<rect x="${x}" y="${T+ih-h1}" width="${bw}" height="${h1}" fill="${C.navy2}"><title>${r[0]} 自播 ${r[1]}万</title></rect>`;
+    g+=`<rect x="${x}" y="${T+ih-h1-h2}" width="${bw}" height="${h2}" fill="${C.blueL}"><title>${r[0]} 达播 ${r[2]}万</title></rect>`;
+    g+=`<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" font-size="9" fill="${C.sub}">${r[0]}</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+
+/* ---- 三环：流量占比 我方vs标杆 ---- */
+function h3Chart(el){
+  const rows=D.flow,W=400,rowH=40,H=rows.length*rowH+6,L=64,R=40,iw=W-L-R;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+8;
+    g+=`<text x="${L-6}" y="${y+13}" text-anchor="end" font-size="10" fill="${C.ink}">${r[0]}</text>`;
+    const w1=r[1]/90*iw,w2=r[2]/90*iw;
+    g+=`<rect x="${L}" y="${y+1}" width="${iw}" height="12" rx="3" fill="#EEF3F9"/><rect x="${L}" y="${y+1}" width="${w1}" height="12" rx="3" fill="${i===0?C.blue:(i===3?C.bad:C.blueL)}"/>`;
+    g+=`<rect x="${L}" y="${y+15}" width="${iw}" height="12" rx="3" fill="#F3F5F8"/><rect x="${L}" y="${y+15}" width="${w2}" height="12" rx="3" fill="#B9C6D6"/>`;
+    g+=`<text x="${L+w1+4}" y="${y+11}" font-size="9" fill="${C.navy2}">${r[1]}%</text>`;
+    g+=`<text x="${L+w2+4}" y="${y+25}" font-size="9" fill="${C.sub}">${r[2]}%</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+
+/* ---- 目标对齐表 ---- */
+function goalTable(){
+  const rows=D.goals.map(r=>{
+    const [n,v,b,u,dir]=r;const rate=dir==='low'?(b/v*100):(v/b*100);
+    const good=dir==='low'?(v<=b):(v>=b);
+    const cls=good?'good':'bad';
+    const fmt=x=>Number.isInteger(x)?x:x.toFixed(2);
+    return `<tr><td>${n}</td><td>${fmt(v)}${u}</td><td>${fmt(b)}${u}</td><td class="${cls}">${rate.toFixed(0)}%</td><td style="width:150px"><div class="pb"><i style="width:${Math.min(100,rate)}%;background:${good?C.good:C.bad}"></i></div></td></tr>`;
+  }).join('');
+  document.getElementById('tbl_goal').innerHTML=`<thead><tr><th>指标</th><th>本期</th><th>二级标杆</th><th>达成率</th><th style="text-align:left">对比</th></tr></thead><tbody>${rows}</tbody>`;
+}
+
+/* ---- 行动表 ---- */
+function actTable(){
+  const rows=D.actions.map(a=>`<tr><td><span class="prio ${a[1]}">${a[0]}</span></td><td>${a[2]}</td><td>${a[3]}</td><td>${a[4]}</td></tr>`).join('');
+  document.getElementById('tbl_act').innerHTML=`<thead><tr><th style="text-align:left">力</th><th style="text-align:left">核心问题</th><th style="text-align:left">关键行动</th><th style="text-align:left">目标锚点</th></tr></thead><tbody class="act">${rows}</tbody>`;
+}
+
+/* ---- ⑥ 大场：场景结构分组柱 ---- */
+function bigsaleChart(el){
+  const rows=D.bigsale,W=520,H=210,L=38,R=12,T=14,B=30,iw=W-L-R,ih=H-T-B,max=200;
+  const gap=iw/rows.length,bw=gap*0.3;let g='';
+  for(let i=0;i<=4;i++){const y=T+ih-i*ih/4;g+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="${C.line}"/><text x="${L-5}" y="${y+4}" text-anchor="end" font-size="8.5" fill="${C.sub}">${max/4*i}</text>`;}
+  rows.forEach((r,i)=>{const cx=L+i*gap+gap/2,h1=r[1]/max*ih,h2=r[2]/max*ih;
+    g+=`<rect x="${cx-bw-2}" y="${T+ih-h1}" width="${bw}" height="${h1}" fill="${C.navy2}"><title>${r[0]} 直播 ${r[1]}万</title></rect>`;
+    g+=`<rect x="${cx+2}" y="${T+ih-h2}" width="${bw}" height="${h2}" fill="${C.blueL}"><title>${r[0]} 其他 ${r[2]}万</title></rect>`;
+    g+=`<text x="${cx-bw/2-2}" y="${T+ih-h1-3}" text-anchor="middle" font-size="8.5" fill="${C.navy2}">${r[1]}</text>`;
+    if(r[2]>=1)g+=`<text x="${cx+bw/2+2}" y="${T+ih-h2-3}" text-anchor="middle" font-size="8.5" fill="${C.sub}">${r[2]}</text>`;
+    g+=`<text x="${cx}" y="${H-9}" text-anchor="middle" font-size="9.5" fill="${C.sub}">${r[0]}</text>`;
+    if(r[3]!=null)g+=`<text x="${cx}" y="${H-1}" text-anchor="middle" font-size="8" fill="${C.blue}">直播 ${r[3]}%</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+
+/* ---- ⑥ 大场：效率指标 618→双11 对比条 ---- */
+function bigEffChart(el){
+  const rows=D.bigEff,W=520,rowH=32,H=rows.length*rowH+6,L=104,R=92,iw=W-L-R;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+8;
+    g+=`<text x="${L-6}" y="${y+13}" text-anchor="end" font-size="10" fill="${C.ink}">${r[0]}</text>`;
+    const max=Math.max(r[1],r[2])||1,w1=r[1]/max*iw*0.92,w2=r[2]/max*iw*0.92;
+    const good=r[4]==='high'?(r[2]>=r[1]):(r[2]<=r[1]);
+    g+=`<rect x="${L}" y="${y+1}" width="${w1}" height="10" rx="3" fill="#B9C6D6"><title>618基准 ${r[1]}${r[3]}</title></rect>`;
+    g+=`<rect x="${L}" y="${y+13}" width="${w2}" height="10" rx="3" fill="${good?C.good:C.bad}"><title>26双11 ${r[2]}${r[3]}</title></rect>`;
+    g+=`<text x="${L+w1+4}" y="${y+10}" font-size="8.5" fill="${C.sub}">${r[1]}${r[3]}</text>`;
+    g+=`<text x="${L+w2+4}" y="${y+22}" font-size="8.5" fill="${good?C.good:C.bad}">${r[2]}${r[3]}</text>`;
+  });
+  g+=`<text x="${L}" y="${H-1}" font-size="8.5" fill="${C.sub}">■ 灰=618基准　■ 彩=2026双11（绿=改善/红=恶化）</text>`;
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+
+/* ---- ⑦ 跨域：广告/非广告 新客成交 ---- */
+function crossChart(el){
+  const rows=D.crossAd,W=520,rowH=52,H=rows.length*rowH+6,L=54,R=20,iw=W-L-R;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+8,w=r[5]/100*iw*0.78;
+    const col=i===0?C.blue:(i===1?C.blueL:'#B9C6D6');
+    g+=`<text x="${L-8}" y="${y+14}" text-anchor="end" font-size="11" fill="${C.ink}" font-weight="700">${r[0]}</text>`;
+    g+=`<rect x="${L}" y="${y+1}" width="${w}" height="20" rx="4" fill="${col}"/>`;
+    g+=`<text x="${L+w+6}" y="${y+15}" font-size="10.5" fill="${C.navy2}" font-weight="700">¥${r[4]}万 · ${r[5]}%</text>`;
+    g+=`<text x="${L}" y="${y+34}" font-size="9.5" fill="${C.sub}">人数 ${r[1]} ｜ 人数占比 ${r[3]}% ｜ 客单价 ¥${r[7]}</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+
+/* ---- ⑦ 跨域：投放目标进度 ---- */
+function crossGoalChart(el){
+  const rows=D.crossGoal,W=430,rowH=48,H=rows.length*rowH+10,L=88,R=48,iw=W-L-R;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+10,w=Math.min(r[1]/500,1)*iw;
+    const col=r[1]>=100?C.good:(r[1]>=50?C.blue:C.warn);
+    g+=`<text x="${L-6}" y="${y+14}" text-anchor="end" font-size="10.5" fill="${C.ink}">${r[0]}</text>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${iw}" height="14" rx="4" fill="#EEF3F9"/>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${w}" height="14" rx="4" fill="${col}"/>`;
+    g+=`<text x="${L+w+5}" y="${y+14}" font-size="10" fill="${col}" font-weight="700">${r[1].toFixed(0)}%</text>`;
+    g+=`<text x="${L}" y="${y+32}" font-size="9" fill="${C.sub}">${r[2]}</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+
+/* ---- 表格通用 ---- */
+function table(el,headers,rows,cls){
+  const h=headers.map(x=>`<th style="text-align:left">${x}</th>`).join('');
+  const b=rows.map(r=>`<tr>`+r.map((c,i)=>`<td${i===0?' style="text-align:left;font-weight:700;color:#1F4E79"':''}>${c}</td>`).join('')+`</tr>`).join('');
+  document.getElementById(el).innerHTML=`<thead><tr>${h}</tr></thead><tbody${cls?` class="${cls}"`:''}>${b}</tbody>`;
+}
+
+/* ---- ⑧ 券：撬动效率 / 券金额 柱图 ---- */
+function subsidyChart(el,rows,unit,colorFn){
+  const W=520,H=190,L=44,R=16,T=16,B=30,iw=W-L-R,ih=H-T-B;
+  const max=Math.max(...rows.map(r=>r[1]))*1.25||1;
+  let g='';
+  for(let i=0;i<=3;i++){const y=T+ih-i*ih/3;g+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="${C.line}"/><text x="${L-5}" y="${y+4}" text-anchor="end" font-size="8.5" fill="${C.sub}">${(max/3*i).toFixed(0)}</text>`;}
+  const gap=iw/rows.length,bw=gap*0.46;
+  rows.forEach((r,i)=>{const cx=L+i*gap+gap/2,h=r[1]/max*ih;const col=colorFn?colorFn(i):C.blue;
+    g+=`<rect x="${cx-bw/2}" y="${T+ih-h}" width="${bw}" height="${h}" rx="4" fill="${col}"><title>${r[0]} ${r[1]}${unit}</title></rect>`;
+    g+=`<text x="${cx}" y="${T+ih-h-4}" text-anchor="middle" font-size="11" font-weight="700" fill="${col}">${r[1]}${unit}</text>`;
+    g+=`<text x="${cx}" y="${H-9}" text-anchor="middle" font-size="9.5" fill="${C.sub}">${r[0]}</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+
+/* ---- ⑨ 四力行动清单表 ---- */
+function todoTable(){
+  const rows=D.todo.map(t=>{
+    const biz=t[3].map(x=>`<li>${x}</li>`).join('');
+    const pro=t[4].map(x=>`<li>${x}</li>`).join('');
+    const shots=(t[5]&&t[5].length)?'<div class="shot-wrap">'+t[5].map(s=>thumb(s[0],s[1],s[2])).join('')+'</div>':'<span class="shot-none">—</span>';
+    const pc=t[1].startsWith('P0')?'p1':(t[1].startsWith('P1')?'p3':'p4');
+    return `<tr><td><span class="prio ${pc}">${t[1]}</span><div class="fn">${t[0]}</div></td>`+
+      `<td class="todo-issue">${t[2]}</td>`+
+      `<td><ul>${biz}</ul></td><td><ul>${pro}</ul></td>`+
+      `<td class="todo-shots">${shots}</td></tr>`;
+  }).join('');
+  document.getElementById('tbl_todo').innerHTML=`<thead><tr><th style="text-align:left;width:96px">四力 / 优先级</th><th style="text-align:left;width:16%">问题</th><th style="text-align:left;width:27%">经营调整（客户侧）</th><th style="text-align:left;width:29%">推广调整（投放侧）</th><th style="text-align:left;width:230px">📎 佐证截图（点击放大）</th></tr></thead><tbody>${rows}</tbody>`;
+}
+
+/* ---- ⑨ 投放力对标：大盘基准条形 ---- */
+function scoreChart(el){
+  const rows=D.scores,W=520,rowH=34,H=rows.length*rowH+10,L=112,R=64,iw=W-L-R;let g='';
+  const max=Math.max(...rows.map(r=>r[1]))*1.15;
+  rows.forEach((r,i)=>{const y=i*rowH+8,w=r[1]/max*iw;
+    g+=`<text x="${L-6}" y="${y+14}" text-anchor="end" font-size="10" fill="${C.navy}">${r[0]}</text>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${iw}" height="13" rx="3" fill="#EEF3F9"/>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${w}" height="13" rx="3" fill="${C.blueL}"/>`;
+    g+=`<text x="${L+w+5}" y="${y+13}" font-size="9.5" fill="${C.navy2}" font-weight="700">${r[1]}${r[2]}</text>`;
+  });
+  g+=`<text x="${L}" y="${H-1}" font-size="8.5" fill="${C.sub}">■ 灰色为大盘基准参考值，需以本店实测评分复核</text>`;
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+
+/* ---- ⑨ 逐品素材诊断卡 ---- */
+function skuCards(){
+  const html=D.skuFix.map(s=>{
+    const cls=s[3]==='bad'?'rl-bad':(s[3]==='good'?'rl-good':'rl-mid');
+    return `<div class="skucard"><div class="skuimg"><img src="prod_imgs/th${s[0]}.jpg" alt="${s[1]}"></div>`+
+      `<div class="skubody"><div class="skutop"><span class="skuname">${s[1]}</span><span class="skurefund ${cls}">${s[2]}</span></div>`+
+      `<div class="skumeta">${s[4]}</div>`+
+      `<div class="skurow"><span class="skulab lab-bad">现标题</span><span class="skuold">${s[5]}</span></div>`+
+      `<div class="skurow"><span class="skulab lab-good">建议改</span><span class="skunew">${s[6]}</span></div>`+
+      `<div class="skurow"><span class="skulab lab-img">主图/详情</span><span class="txt">${s[7]}</span></div>`+
+      `</div></div>`;
+  }).join('');
+  document.getElementById('sku_cards').innerHTML=html;
+}
+
+/* ---- init ---- */
+lineChart('ch_month',D.monthly);
+sceneChart('ch_scene');
+catChart('ch_cat');
+shopChart('ch_shop');
+h1Chart('ch_h1');h2Chart('ch_h2');h3Chart('ch_h3');
+goalTable();actTable();
+bigsaleChart('ch_bigsale');bigEffChart('ch_bigeff');
+crossChart('ch_cross');crossGoalChart('ch_crossgoal');
+table('tbl_bigsale',['指标','数值','备注'],D.bigRows);
+table('tbl_cross',D.crossRows[0],D.crossRows.slice(1));
+subsidyChart('ch_subsidy',D.subsidyBoost,'倍',i=>[C.blue,C.warn,C.blue][i]);
+subsidyChart('ch_subsidy_amt',D.subsidyAmt,'万',i=>[C.blueL,C.blueL,C.navy2][i]);
+table('tbl_subsidy',['指标','本期数值','环比变化'],D.subsidyRows);
+todoTable();scoreChart('ch_scores');skuCards();
+
+/* nav 平滑滚动 */
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});}));
+</script>
+</body>
+</html>
