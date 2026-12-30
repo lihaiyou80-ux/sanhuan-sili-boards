@@ -147,219 +147,430 @@ td.good{color:var(--good);font-weight:700} td.bad{color:var(--bad);font-weight:7
 .skurow .txt{color:var(--sub);flex:1}
 .foot{text-align:center;color:var(--sub);font-size:11.5px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
 @media(max-width:980px){.g3,.g4,.g2,.g23{grid-template-columns:1fr}.hero h1{font-size:22px}}
+
+.miss{display:inline-block;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;border-radius:6px;padding:1px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+.gap-tbl td{font-size:12px;padding:7px 10px}
+.dual-legend{display:flex;gap:16px;font-size:11px;color:var(--sub);margin-top:6px}
+.concl{margin:0 0 14px;padding:12px 16px;background:linear-gradient(90deg,#EEF4FB,#F8FAFD);border:1px solid #D7E4F2;border-left:4px solid #1F4E79;border-radius:8px}
+.concl .ct{font-size:13px;font-weight:800;color:#16345C;margin-bottom:6px}
+.concl ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.65;color:#334155}
+.concl li+li{margin-top:3px}
+.probe-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.probe-grid .card{padding:14px 16px}
+.probe-grid h3{font-size:13.5px;color:var(--navy2);margin-bottom:8px}
+.probe-grid p{margin:5px 0;font-size:12px;line-height:1.55;color:var(--sub)}
+.probe-grid b{color:var(--ink)}
+.lab{display:inline-block;font-weight:800;color:var(--navy);margin-right:4px}
+.lab-infer{color:#B45309}.lab-act{color:#15803D}.lab-check{color:#64748B}
+.pty{display:inline-block;background:#FEE2E2;color:#991B1B;border-radius:5px;padding:1px 7px;font-size:10px;font-weight:700;margin-left:6px}
+.pty-m{background:#FEF3C7;color:#92400E}.pty-l{background:#DBEAFE;color:#1E40AF}
+.kpi .c.down{background:#FEE2E2;color:#991B1B}.kpi .c.up{background:#DCFCE7;color:#166534}
+.grid>*{min-width:0}
+.card{overflow-x:auto}
+.strip3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.strip2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.strip3 .card,.strip2 .card{padding:12px 14px;min-width:0}
+.strip3 .card h3,.strip2 .card h3{font-size:13px}
+.strip3 .cap,.strip2 .cap{font-size:11px;line-height:1.45;margin-bottom:6px}
+.funnel-wrap{display:flex;flex-direction:column;align-items:center;gap:0}
+.funnel-stage{position:relative;display:flex;align-items:center;justify-content:center;height:46px;color:#fff;font-size:12px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.strip3 .funnel-stage{font-size:10.5px;white-space:nowrap}.strip3 .funnel-arrow{font-size:10px}
+.funnel-arrow{font-size:10.5px;font-weight:800;color:#B45309;height:20px;line-height:20px;text-align:center}
+.conv-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #E7ECF3;font-size:11.5px}
+.conv-row:last-child{border-bottom:0}
+.conv-row .cl{width:130px;color:var(--sub)}
+.conv-row .cb{flex:1;height:12px;background:#EEF3F9;border-radius:4px;overflow:hidden}
+.conv-row .cv{width:72px;text-align:right;font-weight:800;color:var(--navy2);font-size:13px}
+.eff-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #E7ECF3}
+.eff-row:last-child{border-bottom:0}
+.subconcl{padding:10px 14px;margin:0 0 12px;background:#F8FAFD;border:1px solid #DCE7F3;border-left:3px solid #2E75B6;border-radius:7px;font-size:12.5px;line-height:1.65;color:#334155}
+.subconcl b{color:#16345C}
+.mini-kpi{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px dashed #E7ECF3;font-size:10.5px;color:var(--sub)}
+.mini-kpi:last-child{border-bottom:0}
+.mini-kpi b{font-size:13px;color:var(--navy2)}
+.flow-card{border:1px solid #E7ECF3;border-radius:8px;padding:10px 12px;margin-bottom:9px;background:#FCFDFF}
+.flow-card .fh{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:var(--navy2);margin-bottom:6px}
+.flow-card .fm{font-size:10.5px;color:var(--sub);display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+#product th,#product td,#product .kpi{text-align:left}
+#product table th,#product table td{padding:6px 8px;font-size:11.5px}
+#product th{white-space:normal}
+#product .kpi .v{font-size:26px}
+#product td img{vertical-align:middle}
 </style>
+
 </head>
 <body>
 <div class="hero"><div class="wrap">
   <h1><span class="dot"></span>朱炳仁铜文创 · 全域经营三环四力诊断</h1>
   <div class="meta">
-    <span>数据周期 <b>2026-08-01 ~ 12-27</b></span>
-    <span>主体 <b>国学铜文创 · 茶器 / 饰品 / 摆件（3 小店）</b></span>
-    <span>成交 <b>2910.57万</b></span><span>退款率 <b>50.93%</b></span><span>直播占比 <b>87.25%</b></span>
+    <span>本期主口径 <b>2026-12（12-01~12-27，27 天；环比按日均）</b></span>
+    <span>辅助口径 <b>2026-08-01~12-27 / 经营户近30天 / 营销决策 2026-11 / 标品诊断 11-29~12-05</b></span>
+    <span>12月日均成交 <b>20.12万/天</b>（日均环比 -35.4%）</span><span>12月退款率 <b>53.94%</b></span><span>12月直播占比 <b>81.18%</b></span>
   </div>
-  <div class="ver">📊 核心矛盾：退款率 50.93%（行业均值 28%）为首要矛盾，货盘与退款治理决定净成交与放量空间</div>
+  <div class="ver">📊 核心矛盾：退款率 53.94%（当月）远超行业 28%；新客复购率 6.3% 仅为行业 1/4；短视频/店铺主页成交占比合计不足 1%；广告效率健康但覆盖与加热不足</div>
 </div></div>
 <div class="nav"><div class="wrap">
-  <a href="#overview">⓪ 一页导览</a><a href="#todo">① 落地 TODO</a><a href="#dapan">② 类目大盘</a>
-  <a href="#huan">③ 经营三环</a><a href="#goal">④ 目标对齐</a><a href="#force">⑤ 四力诊断</a>
-  <a href="#action">⑥ 行动一览</a><a href="#bigsale">⑦ 活动大场对比</a>
-  <a href="#product">⑧ 商品力专项</a><a href="#subsidy">⑨ 券补贴撬动</a>
+  <a href="#overview">⓪ 一页导览</a><a href="#todo">① 落地 TODO</a>
+  <a href="#ring1">② 一环 · 经营底盘</a><a href="#ring2">③ 二环 · 经营触点</a><a href="#ring3">④ 三环 · 商流放大</a>
+  <a href="#brand">⑤ 品牌力</a><a href="#product">⑥ 商品力</a><a href="#content">⑦ 内容力与投放力</a>
+  <a href="#bigsale">⑧ 大场与券补贴</a><a href="#gaps">⑨ 数据缺口</a><a href="#probe">⑩ 发散分析</a>
 </div></div>
 <div class="wrap">
 
+  <!-- ⓪ 一页导览 -->
   <section id="overview">
-    <div class="sec-h"><span class="no">⓪</span><h2>一页导览</h2><span class="desc">三环定状态 · 四力定动作</span></div>
-    <div class="thread">诊断主线：<b>三环找欠缺</b><span class="arrow">→</span><b>四力补齐</b><span class="arrow">→</span>优先级 1 解决 <b>退款率 50.93% 远超行业均值 28%，货盘老化与「不想要了」占退款 81%</b>。</div>
-    <div class="grid g3" style="margin-top:14px">
-      <div class="card ring"><span class="tag t-bad">⚠ 重点</span><div class="ttl">一环 · 经营底盘</div><div class="verdict">规模达标（2910.57万 / 标杆 1200万），但退款 50.93% 吞噬净成交</div><div class="body">环比 −11.48%，退款率环比 +3.75pp；增量集中 11 月大场（934.6 万）</div></div>
-      <div class="card ring"><span class="tag t-warn">⚠ 关注</span><div class="ttl">二环 · 经营触点</div><div class="verdict">自播 99.99% / 达播 0.01%，短视频 0.01%</div><div class="body">5 个自播号矩阵，直播 GMV 占比 87.25%（标杆 82%），达播与短视频近乎空白</div></div>
-      <div class="card ring"><span class="tag t-good">✓ 健康</span><div class="ttl">三环 · 商流放大</div><div class="verdict">广告 ROI 3.10 健康、GMV 占比 12.30%，加热仅 1.56%</div><div class="body">广告花费 144.36 万、GPM 9,849 超标杆；加热进房率 4.28% 远低于标杆 22%</div></div>
+    <div class="sec-h"><span class="no">⓪</span><h2>一页导览</h2><span class="desc">GMV 底盘 · 触点构成 · 商流放大</span></div>
+    <div class="grid g3">
+      <div class="card ring"><span class="tag t-bad">⚠ 重点</span><div class="ttl">一环 · 经营底盘（GMV 底盘与增量）</div>
+        <div class="verdict">底盘：12月 GMV 543.15 万（日均环比 -35.4%），直播间 87.25%、自营 99.99%、文运非遗店 56.28% 撑起基本盘</div>
+        <div class="body"><b>增量在哪儿：</b>短视频 0.01%、店铺主页及达人橱窗 0.96% 几乎空白，是主页视频挂车 + 关注/粉丝沉淀的增量入口；平台券优惠 99.07 万撬动 11.82 倍、活动订单占比 40.22%，大场补贴仍是短期增量杠杆；但退款率 53.94% 需先治理，否则增量难沉淀。</div></div>
+      <div class="card ring"><span class="tag t-warn">⚠ 关注</span><div class="ttl">二环 · 经营触点（GMV 由谁构成）</div>
+        <div class="verdict">12月直播 GMV <b>99.93% 来自自播</b>（440.61 万、退款 57.30%），达播仅 0.07%（0.30 万、1 单）—— 达播生意尚未布局</div>
+        <div class="body"><b>漏斗与场次：</b>12月自播 418.1 万曝光 → 51.3 万进房（进房率 12.28%）→ 10.0 万商品点击 → 9,653 成交（点击成交率 9.62%）；108 场中 ≥10 万 15 场（13.9%）贡献 41.8% GMV，茶器号 214.16 万（37.65%）居首。</div></div>
+      <div class="card ring"><span class="tag t-good">✓ 健康</span><div class="ttl">三环 · 商流放大（产出与效率）</div>
+        <div class="verdict">GMV 产出：公域 83.76% ＞ 广告 12.30% ＞ 私域 2.38% ＞ 加热 1.56%；千人看播成交私域 32,477 最高、加热 4,070 最低</div>
+        <div class="body"><b>放大杠杆：</b>私域高效但仅 0.82% 观看（企微授权 0）→ 扩规模；广告 ROI 12月升至 3.50 → 守 ROI 回补花费；加热产出与效率双低 → 先做人群/素材 A/B 再放量。</div></div>
+    </div>
+  </section>
+
+  <!-- ① 落地 TODO -->
+  <section id="todo">
+    <div class="sec-h"><span class="no">①</span><h2>落地 TODO · 四力行动清单（经营 × 推广双视角）</h2><span class="desc">基于一环 / 二环 / 三环分析与结论 · 佐证截图待补</span></div>
+    <div class="card" style="padding:0;overflow:hidden"><table class="todo-tbl" id="tbl_todo"></table></div>
+    <div class="card" style="margin-top:14px"><h3>🖼️ TOP 商品标题 · 主图 · 详情改法</h3><div class="cap">商品与退款取自商品力报表 TOP20</div><div class="skugrid" id="sku_cards"></div></div>
+  </section>
+
+  <!-- ② 一环 -->
+  <section id="ring1">
+    <div class="sec-h"><span class="no">②</span><h2>一环 · 经营底盘（最近 1 个月为主）</h2><span class="desc">第一层整体情况（表 + 图一行）→ 第二层 GMV 构成（结论 + 两行图）</span></div>
+    <div class="concl"><div class="ct">一环结论速览</div><ul>
+      <li><b>从月度节奏看：</b>11 月大场拉动后 12 月规模明显回落（日均 −35.4%），退款率却继续抬升至 53.94%（行业 28%） —— <b>规模与质量同时承压，核心矛盾是高客单直播冲动单</b>，退款吞掉过半成交额。</li>
+      <li><b>从成交承接看：</b>87.25% GMV 集中在直播间，短视频（0.01%）与店铺主页及达人橱窗（0.96%）合计不足 1%，货找人链路与粉丝资产沉淀近乎空白 —— <b>增长完全暴露在直播推荐的波动下</b>，需先把主页视频挂车与关注/粉丝承接建起来。</li>
+      <li><b>从补贴与小店看：</b>平台券优惠 99.07 万撬动 2,910.57 万（11.82 倍）、活动订单占比已到 40.22% —— <b>补贴对 GMV 拉动显著，但撬动比在走弱（−16.23%）</b>，且过度依赖大场节点，小店侧文运非遗一家占 56.28% 集中度偏高。</li>
+      <li><b>从投放强度看：</b>12 月广告消耗收缩使投放 take rate 由 11 月 9.11% 降至 5.85%，ROI 反而从 2.87 升到 3.50 —— <b>降本增效已验证，但覆盖不足是下一阶段的主要瓶颈</b>，应在守住 ROI 的前提下恢复放量。</li>
+    </ul></div>
+
+    <h3 style="margin:0 0 8px;font-size:14px;color:var(--navy2)">第一层 · 整体情况（本月 GMV / 环比 / 退款率 / 直播占比 / 消耗）</h3>
+    <div class="subconcl"><b>整体情况：</b>12月不是「没流量」，而是「收不住」——规模较11月明显回落，退款率却继续往上走，直播仍是绝对主力但依赖度开始松动；投放端主动降速后 ROI 反而改善、投放强度同步下降，说明当前瓶颈不在买量成本，而在成交后的承接与退款。平台补贴依旧是拉动大盘的重要杠杆，但边际回报在走弱，靠大场硬拉的路子越来越贵。</div>
+    <div class="grid g2">
+      <div class="card"><h3>整体情况指标表</h3><div class="cap">12月 27 天 vs 11月 30 天，环比按日均口径</div><table id="tbl_overview12"></table></div>
+      <div class="card"><h3>分月 GMV 与直播占比变化</h3><div class="cap">柱=当月 GMV（万元）｜橙线=直播GMV占比（%）</div><div id="ch_ring1"></div></div>
+    </div>
+
+    <h3 style="margin:16px 0 8px;font-size:14px;color:var(--navy2)">第二层 · GMV 构成拆解（用现有累计口径，分场景 / 渠道 / 补贴 / 小店 / 收藏）</h3>
+    <div class="subconcl">
+      <p style="margin:0 0 5px"><b>分场景 GMV 构成来看：</b>直播间 <b>2,539.47 万（87.25%）</b>独扛大盘，而短视频仅 <b>0.31 万（0.01%）</b>、店铺主页及达人橱窗 <b>28.02 万（0.96%）</b>——场景结构严重单腿，<b>需加强主页视频挂车建设补齐货找人入口，同时注意店铺关注和粉丝积累</b>，为自然回访与二次转化留资产。</p>
+      <p style="margin:0 0 5px"><b>分自播 / 达播（自营 / 合作渠道）来看：</b>12月 <b>99.93% 的直播 GMV 来自自播</b>（对应自营渠道 99.99%），达播/合作仅 1 单 0.30 万，<b>达播生意基本还未布局</b> —— 全链路自有可控，但增长完全受制于自有直播产能与主播排班。</p>
+      <p style="margin:0 0 5px"><b>从补贴优惠来看：</b>总 GMV 2,910.57 万中活动订单 GMV 占比 <b>40.22%</b>（约 1,170.6 万），平台券优惠金额 <b>99.07 万</b>、<b>补贴撬动成交比 11.82 倍</b> —— <b>活动对 GMV 提升收益很大</b>；但撬动环比降 16.23%，需盯补贴边际回报，避免大场依赖加深。</p>
+      <p style="margin:0"><b>分小店与收藏来看：</b>文运非遗店 1,638.1 万（56.28%）为绝对主力、退款 51.28%，文创饰品店退款 48.69% 相对健康；累计看收藏 2.99 万、期间新增 1,247（+31.30%），但<b>商品详情收藏为 0</b>，说明种草到资产沉淀的链路断档，收藏增长主要来自其他场景与店铺首页。</p>
+    </div>
+    <div class="strip3">
+      <div class="card"><h3>分场景成交占比</h3><div class="cap">08-01~12-27 累计 · 金额与占比标于图中</div><div id="ch_scene_s"></div></div>
+      <div class="card"><h3>分销售渠道成交</h3><div class="cap">自营 vs 合作 · 累计口径</div><div id="ch_channel_s"></div></div>
+      <div class="card"><h3>分补贴优惠</h3><div class="cap">累计 · GMV → 活动订单GMV → 平台券优惠 → 撬动比</div><div id="ch_subsidy_s"></div></div>
+    </div>
+    <div class="strip2" style="margin-top:12px">
+      <div class="card"><h3>分小店成交</h3><div class="cap">累计 · 3 家小店金额与占比</div><div id="ch_shops_s"></div></div>
+      <div class="card"><h3>收藏信息（1.7 收藏数据）</h3><div class="cap">08-01~12-27 累计 · 累计看收藏 2.99 万 / 期间新增 1,247</div><div id="ch_fav_s"></div></div>
+    </div>
+  </section>
+
+  <!-- ③ 二环 -->
+  <section id="ring2">
+    <div class="sec-h"><span class="no">③</span><h2>二环 · 经营触点（自播/达播构成 · 自播漏斗 · 分直播间）</h2><span class="desc">12月自播/达播构成 + 12月自播漏斗与大盘对标 + 12月高效场次</span></div>
+    <div class="concl"><div class="ct">二环结论速览</div><ul>
+      <li><b>从自播 / 达播结构看：</b>12月 99.93% 直播 GMV 由自播贡献，达播只有 1 单、生意尚未启动；而自播退款率 57.30% 高于整体 53.94% —— <b>规模与退货风险同源，先治理自播高退款比扩达播更紧迫</b>，达播仅适合做茶器/文玩垂类小额测品。</li>
+      <li><b>从自播漏斗看：</b>12月最大流失发生在<b>曝光 → 进房（进房率 12.28%，418 万曝光仅 51 万进房）</b>，其次是<b>点击 → 成交（点击成交率 9.62%）</b>；对标累计大盘，进房率 11.08% vs 14%、点击成交率 10.40% vs 14%，两处效率均落后 —— <b>优化直播封面、开场钩子和逼单话术，比单纯加大曝光更能提产出</b>。</li>
+      <li><b>从场次分布看：</b>12月共 <b>108 场</b>、成交 568.88 万（场均 5.27 万），其中 ≥10 万 <b>15 场（13.9%）</b>贡献 <b>41.8%</b> GMV、≥5 万 43 场（39.8%）贡献 73.8%，主要卖双十二大场 IP 下的高客单茶礼/摆件与「新品发布」茶器线；茶器号 214.16 万（<b>37.65%</b>）居首。</li>
+      <li><b>从高效场次看：</b>TOP1「朱大师空降」41.10 万由 GPM 49,263 驱动（大场 IP + 高客单），茶器「新品发布」两场靠点击成交率 14.54%–15.18% 拉动 —— <b>大场 IP 与头部脚本才是可复制的产出模型，不是靠拉长开播时长</b>。</li>
+    </ul></div>
+
+    <h3 style="margin:0 0 8px;font-size:14px;color:var(--navy2)">1️⃣ 自播 / 达播构成、自播漏斗与大盘对标</h3>
+    <div class="subconcl">
+      <p style="margin:0 0 5px"><b>从结构看：</b>12月直播成交几乎全部压在自播上，达播仅 1 单未形成渠道；自播退款率高于整体，意味着当前直播增长的质量风险大于渠道缺口，应先用详情与话术治理退款，再以垂类达人试水达播增量。</p>
+      <p style="margin:0"><b>从漏斗看：</b>12月 418.1 万曝光只换来 51.3 万进房（进房率 12.28%），是最大漏口；进房后商品曝光率 62.92%、曝光点击率 31.07% 均属正常，但商品点击到成交仅 9.62%，加上高客单属性放大了冷静期退款 —— <b>前端抓进房率、后端抓点击成交率，是 12月自播提效的两个抓手</b>；12月单月大盘对标值 <span class="miss">⚠ 缺数据</span>，以累计口径作效率对标。</p>
+    </div>
+    <div class="card"><h3>自播 / 达播 GMV 占比与退款率（12月）</h3><div class="cap">构成 + 退款 + 成交人数/订单</div><div id="ch_livesplit"></div></div>
+    <div class="strip2" style="margin-top:12px">
+      <div class="card"><h3>12月自播漏斗</h3><div class="cap">梯形逐级收窄 · 12月人数与相邻环节转化率</div><div id="ch_funnel"></div></div>
+      <div class="card"><h3>自播效率 · 我方 vs 大盘对标</h3><div class="cap">累计口径（08-01~12-27），与 12月漏斗互补</div><div id="ch_fundec"></div></div>
+    </div>
+
+    <h3 style="margin:16px 0 8px;font-size:14px;color:var(--navy2)">2️⃣ 分直播间直播数据 · 近期哪一场卖得好、由哪些指标带动</h3>
+    <div class="subconcl">
+      <p style="margin:0 0 5px"><b>先看出货结构：</b>12月共开播 <b>108 场</b>、直播成交 <b>568.88 万</b>、场均 5.27 万；其中 ≥10 万场次 <b>15 场（13.9%）</b>贡献 <b>41.8%</b> GMV，≥5 万 <b>43 场（39.8%）</b>贡献 <b>73.8%</b> GMV，头部场次是绝对产出来源。主要卖的是<b>双十二大场 IP 下的高客单茶礼/摆件（飞天莲华茶礼套装等）与「网红爆款 新品发布」茶器/首饰线</b>。</p>
+      <p style="margin:0 0 5px"><b>再看哪个直播间卖得好：</b>12月 <b>朱炳仁铜茶器</b> 24 场成交 <b>214.16 万、占 12月直播 GMV 37.65%</b> 居首；朱炳仁铜官方店 23 场 175.6 万（30.87%）次之，首饰官方店 117.15 万（20.59%）第三 —— 茶器与官方店两家合计超三分之二。</p>
+      <p style="margin:0"><b>最后看哪一场卖得好、为什么：</b>12-12 19:50 官方店<b>「钜惠双十二，朱大师空降直播间！！」41.10 万</b>为当月 TOP1，核心驱动是 <b>GPM 49,263</b>（当月整体 11,081 的 4.4 倍）与最高在线 160，但进房率仅 8.41%、点击成交率 5.54% —— 属<b>大场 IP + 高客单集中成交</b>；茶器「网红爆款 新品发布！」12-12 / 12-22 两场 23.28 万 / 20.71 万则靠<b>点击成交率 14.54% / 15.18%</b>（均值 9.62%）带动，是可日常复制的脚本模型；TOP8 中 5 场落在 12-05~12-14 双十二窗口。</p>
+    </div>
+    <h3 style="margin:16px 0 8px;font-size:14px;color:var(--navy2)">3️⃣ 分账户与场次结构（累计支撑 · 12月 TOP8 场次）</h3>
+    <div class="strip3">
+      <div class="card"><h3>分账户直播成交与 GMV 占比（自播账号）</h3><div class="cap">2.2 自播账号 · 累计成交与占比</div><div id="ch_accounts"></div></div>
+      <div class="card"><h3>12月 TOP8 场次成交与效率</h3><div class="cap">成交（万）标于条末 · 下方为 GPM 与进房率</div><div id="ch_decrooms"></div></div>
+      <div class="card"><h3>直播间场次效率分布（按单场成交分档）</h3><div class="cap">650 场明细 · 场次占比 vs 成交占比</div><div id="ch_roombucket"></div></div>
     </div>
     <div class="grid g4" style="margin-top:14px">
-      <div class="card force"><span class="p">优先级 1</span><div class="name">① 品牌力</div><div class="line">达播 0.01%、短视频 0.01%，新客触点单一</div></div>
-      <div class="card force"><span class="p">优先级 2</span><div class="name">② 商品力</div><div class="line">退款 50.93%（行业 28%），TOP20 集中度升至 47.4%</div></div>
-      <div class="card force"><span class="p">优先级 3</span><div class="name">③ 内容力</div><div class="line">观看时长 1.46 分偏短、短视频 GMV 0.01%</div></div>
-      <div class="card force"><span class="p">优先级 4</span><div class="name">④ 投放力</div><div class="line">广告 ROI 3.10 健康但占比仅 12.3%，加热待启</div></div>
+      <div class="card kpi"><div class="v">650</div><div class="l">直播场次（08-01~12-27）</div><div class="bn">总时长 2810.9h</div></div>
+      <div class="card kpi"><div class="v">4.24<span style="font-size:14px">万</span></div><div class="l">场均成交</div><div class="bn">合计 2754.4 万</div></div>
+      <div class="card kpi"><div class="v">11.08<span style="font-size:14px">%</span></div><div class="l">曝光→进房率</div><div class="bn">曝光 21,204,196 ｜ 进房 2,349,929</div></div>
+      <div class="card kpi"><div class="v">11,721</div><div class="l">加权 GPM / 千次观看成交</div><div class="bn">新增关注 40,612</div></div>
     </div>
   </section>
 
-  <section id="todo">
-    <div class="sec-h"><span class="no">①</span><h2>落地 TODO · 四力行动清单（经营 × 推广双视角）</h2><span class="desc">问题诊断 · 经营调整 · 推广调整 · 佐证截图</span></div>
-    <div class="thread" style="margin-bottom:14px">按优先级排序：先给<b>问题诊断</b>，再拆<b>经营调整</b>（客户侧）与<b>推广调整</b>（投放侧），末列附<b>佐证截图</b>（点击放大）。</div>
-    <div class="card" style="margin-bottom:14px;padding:0;overflow:hidden"><table class="todo-tbl" id="tbl_todo"></table></div>
-    <div class="grid g2" style="margin-bottom:14px">
-      <div class="card"><h3>🎯 优先级与排期建议</h3><div class="cap">P0 立即 · P1 建设</div>
-        <ul style="font-size:13px;padding-left:18px;color:var(--sub)">
-          <li><b style="color:var(--bad)">P0 立即：</b>高退款 SKU 专项 + 信息质量治理 + 退货 OG 计划 + 开启直播加热 + 追投高潜品。</li>
-          <li><b style="color:var(--warn)">P1 建设：</b>爆款日历 + 达播矩阵 + 大场切片二次分发 + 短视频挂车。</li>
-        </ul>
-        <div class="insight"><b>单一最大缺口：</b>退款率 50.93% 是行业均值 28% 的 1.82 倍，且「不想要了」占 80.98%，本质是预期管理与商品信息表达问题。</div>
-      </div>
-      <div class="card"><h3>📊 投放力关键指标（本店实测）</h3><div class="cap">取自全域洞察 1.2 / 2.2 / 3.1 与商品力报表 4.4.2</div>
-        <div id="ch_scores"></div>
-        <div class="insight">广告 ROI 3.10、GPM 9,849 已超二级标杆，瓶颈不在效率而在覆盖（加热 GMV 仅 1.56%、广告 GMV 12.30%）。</div>
-      </div>
-    </div>
-    <div class="card"><h3>🖼️ 商品标题 · 主图 · 详情页 具体改法（按 GMV 影响排序）</h3>
-      <div class="cap">商品与退款取自「朱炳仁铜_商品力报表」TOP20；标题/卖点为建议改写方向。</div>
-      <div class="skugrid" id="sku_cards"></div>
-      <div class="insight" style="margin-top:12px"><b>共性规律：</b>详情页首屏统一补四件事——非遗铜工艺材质溯源 → 尺寸/克重/礼盒参照 → 摆放/礼赠场景 → 鉴定证书与售后承诺；主图补齐 3:4 竖版（涉及 131 品）。</div>
-    </div>
-  </section>
-
-  <section id="dapan"><div class="sec-h"><span class="no">②</span><h2>类目大盘与机会</h2><span class="desc">规模 · 结构 · 商品</span></div>
+  <!-- ④ 三环 -->
+  <section id="ring3">
+    <div class="sec-h"><span class="no">④</span><h2>三环 · 商流放大（分流量结构效率 + ADQ 花费与 ROI）</h2><span class="desc">渠道 GMV 产出与效率对比 · 不对比标杆</span></div>
+    <div class="concl"><div class="ct">三环结论速览</div><ul>
+      <li><b>从 GMV 产出来看：</b>公域流量以 83.76% 贡献 2,231.85 万，是绝对基本盘；广告投流以 12.30% 居次，加热与私域合计不足 4% —— <b>规模增量只能来自「公域提效 + 广告扩量 + 加热解锁」三条路径</b>，单纯堆加热预算目前效率不成立。</li>
+      <li><b>从渠道效率来看：</b>私域千人看播成交 32,477、点击下单率 5.15% 双高，但观看仅 0.82%，<b>是最值得放大的高价值洼地</b>；广告投流商品曝光点击率 6.21% 四层最高、千人看播成交 9,849 接近公域 11,538，已具备扩量基础。</li>
+      <li><b>从效率短板来看：</b>直播加热千人看播成交仅 4,070、点击下单率 3.99% 双低，GMV 占比 1.56% —— <b>加热卡在人群与素材精度，不是预算不足</b>，应先只加热高转化场次与预热短视频，跑通进房率再放量。</li>
+      <li><b>从花费与 ROI 来看：</b>12月广告花费日均降 58.5%、ROI 从 2.87 升至 3.50 —— 当前处于<b>「效率优先、规模收缩」</b>阶段；ADQ 单独花费与 ROI 未拆分 <span class="miss">⚠ 缺数据</span>，现以广告流量合并口径替代。</li>
+    </ul></div>
+    <h3 style="margin:0 0 8px;font-size:14px;color:var(--navy2)">1️⃣ 分流量结构效率（哪些渠道产 GMV 高、效率高）</h3>
+    <div class="subconcl"><b>结论：</b>按 GMV 产出排序，公域 2,231.85 万（83.76%）＞ 广告 327.84 万（12.30%）＞ 私域 63.39 万（2.38%）＞ 加热 41.60 万（1.56%）；按千人看播成交效率排序则完全倒置，私域 32,477 ＞ 公域 11,538 ＞ 广告 9,849 ＞ 加热 4,070 —— <b>「大体量低弹性」的公域与「高效率小体量」的私域形成明显错配，而加热同时落在产出与效率双低区间</b>。动作指向：私域（企微/老客召回）扩规模、广告在 ROI 3.50 基础上适度回补、加热做人群素材 A/B 后再放量。本板块按要求不展示标杆值。</div>
+    <div class="card" id="ch_traffic"></div>
+    <h3 style="margin:16px 0 8px;font-size:14px;color:var(--navy2)">2️⃣ 分流量结构效率全字段明细</h3>
+    <div class="card" style="padding:0;overflow:hidden"><table id="tbl_ring3"></table>
+      <div class="cap" style="padding:8px 12px">全字段含观看人数 / 商品曝光次数 / 商品点击次数 / 创建订单次数 / 点击下单率 / 成交订单次数 / 下单成交率 / GMV / 千人看播成交；分月分流量层效率与 ADQ 单独拆分 <span class="miss">⚠ 缺数据</span>，已列入数据缺口清单。</div></div>
+    <h3 style="margin:16px 0 8px;font-size:14px;color:var(--navy2)">3️⃣ ADQ 花费与 ROI <span class="miss">ADQ 单独口径缺数据</span></h3>
     <div class="grid g4">
-      <div class="card kpi"><div class="v">2910.57万</div><div class="l">成交金额</div><div class="c down">环比 −11.48%</div><div class="bn">二级标杆 1200万</div></div>
-      <div class="card kpi"><div class="v">41,177</div><div class="l">成交人数</div><div class="c down">环比 −12.20%</div><div class="bn">二级标杆 28,000</div></div>
-      <div class="card kpi"><div class="v">50.93%</div><div class="l">退款率</div><div class="c down">环比 +3.75pp</div><div class="bn">二级标杆 44% / 行业 28%</div></div>
-      <div class="card kpi"><div class="v">87.25%</div><div class="l">直播GMV占比</div><div class="c up">超标杆 +5.25pp</div><div class="bn">二级标杆 82%</div></div>
-    </div>
-    <div class="grid g2" style="margin-top:14px">
-      <div class="card"><h3>月度成交 / 退款 / 直播占比</h3><div class="cap">2026-08 ~ 12</div><div id="ch_month"></div></div>
-      <div class="card"><h3>分场景成交占比（我方 vs 二级标杆）</h3><div id="ch_scene"></div></div>
-    </div>
-    <div class="grid g2" style="margin-top:14px">
-      <div class="card"><h3>一级类目结构（成交占比）</h3><div class="cap">家居日用 44.3% / 珠宝首饰 15.3% / 厨具 8.7% / 文玩文创 5.9%</div><div id="ch_cat"></div></div>
-      <div class="card"><h3>分小店成交与退款率</h3><div id="ch_shop"></div></div>
+      <div class="card kpi"><div class="v">31.76<span style="font-size:14px">万</span></div><div class="l">12月广告流量花费（含 ADQ）</div><div class="c down">日均环比 -58.5%</div><div class="bn">日均 1.18 万/天 ｜ 11月日均 2.84 万/天</div></div>
+      <div class="card kpi"><div class="v">3.50</div><div class="l">12月广告流量 ROI（含 ADQ）</div><div class="c up">较11月 +0.64</div><div class="bn">11月 2.87 ｜ 累计 3.10</div></div>
+      <div class="card kpi"><div class="v">85.14<span style="font-size:14px">万</span></div><div class="l">11月广告流量花费</div><div class="bn">累计 144.36 万（08-01~12-27）</div></div>
+      <div class="card kpi"><div class="v"><span class="miss">⚠ 缺数据</span></div><div class="l">ADQ 单独花费 / ROI</div><div class="bn">全域洞察 3.1 仅「广告流量」合并口径，未拆 ADQ / 全域通</div></div>
     </div>
   </section>
 
-  <section id="huan"><div class="sec-h"><span class="no">③</span><h2>经营三环 · 诊断总结</h2><span class="desc">底盘 → 触点 → 商流放大</span></div>
-    <div class="grid g2">
-      <div class="card"><h3>一环 · 环比变化</h3><div class="cap">本期 vs 上期（03-05~07-31）</div><div id="ch_h1"></div></div>
-      <div class="card"><h3>二环 · 自播 / 达播月度结构</h3><div class="cap">万元（2026-08~12）</div><div id="ch_h2"></div></div>
-    </div>
-    <div class="grid g2" style="margin-top:14px">
-      <div class="card"><h3>三环 · 流量结构 GMV 占比（我方 vs 标杆）</h3><div class="cap">公域 83.76% / 广告 12.30% / 加热 1.56% / 私域 2.38%</div><div id="ch_h3"></div></div>
-      <div class="card"><h3>三环诊断</h3>
-        <ul style="font-size:13px;padding-left:18px;color:var(--sub)">
-          <li><b style="color:var(--ink)">底盘：</b>成交 2910.57 万超二级标杆 142.5%，但退款 50.93% 超标杆 6.93pp，净成交被严重侵蚀；退款金额 1482.40 万。</li>
-          <li><b style="color:var(--ink)">触点：</b>自播 99.99%、达播仅 2,999 元；5 个自播号中「朱炳仁铜茶器」占直播 33.94%，账号矩阵发展不均。</li>
-          <li><b style="color:var(--ink)">商流：</b>广告 ROI 3.10、GPM 9,849 超标杆，加热进房率 4.28% vs 标杆 22%、加热 GMV 1.56% vs 标杆 11%，是最明确的增量杠杆。</li>
-        </ul>
-        <div class="insight"><b>结论：</b>不缺效率、缺覆盖与货盘质量——先治退款，再放大加热与追投。</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="goal"><div class="sec-h"><span class="no">④</span><h2>目标对齐 · 本期 vs 二级标杆</h2><span class="desc">取自全域洞察 1.1 / 2.2 / 3.1 标杆列</span></div>
-    <div class="card" style="padding:0;overflow:hidden"><table id="tbl_goal"></table></div>
-    <div class="insight" style="margin-top:12px">规模类指标均大幅超额完成；<b>唯一逆向指标「退款率」超标 6.93pp</b>（50.93% vs 44%），且加热 GMV 占比、观看时长、进房率、达播/短视频均显著低于标杆。</div>
-  </section>
-
-  <section id="force"><div class="sec-h"><span class="no">⑤</span><h2>四力诊断</h2><span class="desc">品牌力 · 商品力 · 内容力 · 投放力</span></div>
-    <div class="grid g2">
-      <div class="card"><h3>① 品牌力 · 达播/短视频空白</h3><ul style="font-size:13px;padding-left:18px;color:var(--sub)">
-        <li>达播 GMV 仅 <b>2,999 元（0.01%）</b>，自营占 99.99%，新客触点依赖自播自然流</li>
-        <li>大场 26 双11 新增收藏 <b>14,352 人</b>，私域沉淀有基础但缺复购机制</li>
-        <li>3 小店结构：朱炳仁铜文运非遗 56.28% / 朱炳仁国非遗 23.10% / 铜文创饰品 20.62%</li>
-      </ul></div>
-      <div class="card"><h3>② 商品力 · 退款治理是第一优先级</h3><ul style="font-size:13px;padding-left:18px;color:var(--sub)">
-        <li>退款率 <b>50.93%</b>（行业一级均值 28%），「不想要了」占退款 <b>80.98%</b>（18,646 单）</li>
-        <li>在架 934 品 / SKU 1,471，TOP20 集中度 42.19%→<b>47.41%</b>；≥1000 元品仅 25.9% 却占成交 50.62%</li>
-        <li>信息质量问题：1:1 主图 132 品、商品标题 109 品、参数 66 品、详情图 62 品</li>
-      </ul></div>
-      <div class="card"><h3>③ 内容力 · 观看时长与短视频短板</h3><ul style="font-size:13px;padding-left:18px;color:var(--sub)">
-        <li>平均观看时长 <b>1.46 分</b>（环比 +6.24%）、进房率 11.08%（环比 +50.88%）</li>
-        <li>直播场次 650 场 / 2,810.86h（环比 +38.76%），曝光 2,120.42 万（−45.02%）</li>
-        <li>短视频 GMV 仅 <b>¥3,147（0.01%）</b>，切片二次分发与挂车几乎空白</li>
-      </ul></div>
-      <div class="card"><h3>④ 投放力 · 效率健康、覆盖不足</h3><ul style="font-size:13px;padding-left:18px;color:var(--sub)">
-        <li>广告花费 <b>144.36 万</b>、ROI <b>3.10</b>、GPM 9,849（标杆 9,600）、GMV 占比 12.30%</li>
-        <li>加热进房率 4.28%（标杆 22%）、加热 GMV 占比 1.56%（标杆 11%）、GPM 4,070（标杆 4,800）</li>
-        <li>广告实收 276.01 万（全域占比 18.80%）、广告成交 149 品 / 全域 1,000 品（26.28%）</li>
-      </ul></div>
-    </div>
-  </section>
-
-  <section id="action"><div class="sec-h"><span class="no">⑥</span><h2>行动一览</h2><span class="desc">四力 · 核心问题 · 关键行动 · 目标锚点</span></div>
-    <div class="card" style="padding:0;overflow:hidden"><table id="tbl_act"></table></div>
-  </section>
-
-  <section id="bigsale">
-    <div class="sec-h"><span class="no">⑦</span><h2>活动大场对比分析</h2><span class="desc">618 基准 vs 2025 双11 vs 2026 双11（活动期累计）</span></div>
+  <!-- ⑤ 品牌力 新老客 -->
+  <section id="brand">
+    <div class="sec-h"><span class="no">⑤</span><h2>四力 · 品牌力（新老客与资产授权）</h2><span class="desc">营销决策建议 2026-11（经营户 95828277）</span></div>
+    <div class="concl"><div class="ct">品牌力结论速览</div><ul>
+      <li><b>客单结构：</b>新客占 66.4%（620.8 万、12,145 人、¥408.2），老客占 33.6%（313.6 万、2,460 人、¥1,274.7，为新客 3.12 倍）；广告渗透新客 51.5%、老客仅 <b>10.5%</b>。</li>
+      <li><b>复购是最大短板：</b>新客月复购率 <b>6.3%</b>（行业 25.8%，−19.6pp）；沉默老客池 94,457 人、回流 2,460 人（2.5%）。</li>
+      <li><b>投放建议：</b>新客出价上限由 ¥109.6 下调至 <b>¥93.6</b>，预计 12 个月 GMV +179.9 万；老客唤醒优先「交易周期 60–90 天」（ROI <b>8.81</b>、回流率 5.7%、回流客单 ¥2,167.4），预计新增投入 47.8 万、单次新增 GMV 54.1 万。</li>
+      <li><b>资产授权：</b>已授权视频号 5 个（消耗 9 万）、小店 3 个（近30天 GMV 644 万，消耗 8 万），未授权视频号/小店各 3 个（消耗 0）；已授权企微 0、主播数字分身未开白。</li>
+    </ul></div>
     <div class="grid g4">
-      <div class="card kpi"><div class="v">805.4<span style="font-size:14px">万</span></div><div class="l">2026 双11 成交</div><div class="c down">较 618 −25.9%</div><div class="bn">618 基准 1087.0 万</div></div>
-      <div class="card kpi"><div class="v">15,871</div><div class="l">2026 双11 成交人数</div><div class="c down">较 618 −12.9%</div><div class="bn">618 基准 18,217</div></div>
-      <div class="card kpi"><div class="v">48.75<span style="font-size:14px">%</span></div><div class="l">退款率</div><div class="c down">较 618 +0.05pp</div><div class="bn">618 基准 48.70%</div></div>
-      <div class="card kpi"><div class="v">83.5<span style="font-size:14px">%</span></div><div class="l">直播 GMV 占比</div><div class="c up">较 618 +0.7pp</div><div class="bn">618 基准 82.8%</div></div>
+      <div class="card kpi"><div class="v">66.4<span style="font-size:14px">%</span></div><div class="l">新客成交占比</div><div class="bn">620.8 万 ｜ 12,145 人 ｜ ¥408.2</div></div>
+      <div class="card kpi"><div class="v">33.6<span style="font-size:14px">%</span></div><div class="l">老客成交占比</div><div class="bn">313.6 万 ｜ 2,460 人 ｜ ¥1,274.7</div></div>
+      <div class="card kpi"><div class="v">6.3<span style="font-size:14px">%</span></div><div class="l">新客月复购率</div><div class="c down">行业 25.8%（−19.6pp）</div><div class="bn">复购客单 ¥672.6</div></div>
+      <div class="card kpi"><div class="v">94,457</div><div class="l">沉默老客池</div><div class="bn">回流 2,460 人（2.5%）</div></div>
     </div>
-    <div class="insight" style="margin-top:14px;font-size:13px"><b>核心变化：</b>2026 双11 成交 805.4 万较 618（1087.0 万）缩量 25.9%，但成交人数仅降 12.9%、客单由 ¥596 降至 ¥507；直播间占比 82.83%→83.51% 基本稳定，退款率 48.70%→48.75% 高位未改。2025 双11 仅 270.0 万（当时店未起量），主要作低基数参照。</div>
     <div class="grid g23" style="margin-top:14px">
-      <div class="card"><h3>三场大促 · 场景结构对比</h3><div class="cap">直播间 vs 其他场景 成交金额（万元）</div><div id="ch_bigsale"></div>
-        <div class="legend"><span><i style="background:#1F4E79"></i>直播间</span><span><i style="background:#8FAADC"></i>其他场景</span></div></div>
-      <div class="card"><h3>大场效率与结构指标</h3><div class="cap">618 基准 → 2026 双11</div><div id="ch_bigeff"></div></div>
+      <div class="card"><h3>新客 / 老客成交与客单价</h3><div class="cap">11月全渠道 · 单位万元</div><div id="ch_cust"></div>
+        </div>
+      <div class="card"><h3>客群概览明细</h3><div class="cap">成交 / 环比 / 人数 / 客单价</div><table id="tbl_cust"></table></div>
     </div>
     <div class="grid g2" style="margin-top:14px">
-      <div class="card"><h3>2026 双11 · 自播与流量结构</h3><div class="cap">活动期口径</div><table id="tbl_bigsale"></table></div>
-      <div class="card"><h3>大场爆品与小店切换</h3><div class="cap">主阵地与主力单品变化</div>
+      <div class="card"><h3>广告流 vs 非广告流新客质量</h3><div class="cap">广告流新客首单与复购均偏低</div>
         <ul style="font-size:13px;padding-left:18px;color:var(--sub)">
-          <li>618 小店 TOP1 <b style='color:var(--ink)'>朱炳仁国非遗</b>（56.3%），26双11 TOP1 <b style='color:var(--ink)'>朱炳仁铜文运非遗</b>（56.8%）</li>
-          <li>618 爆品 TOP1「朱炳仁铜[八宝罗盘-绿]铜镀金吊坠送人送礼精选618」¥968（占 6.6%）；26双11 换为「朱炳仁铜[马到功成]送人送礼精美定制装饰摆件」¥2,980（占 28.9%）</li>
-          <li>自播场次 <b>149</b> 场 / 692.7h，观看 64.2 万，进房率 14.38%（较 618 +6.84pp），千人看播成交 10,570 元，最高在线 747</li>
-          <li>流量结构：广告投流观看占比 <b>26.18%</b>（618 几乎为 0）、公域 70.15%、加热 2.96%；广告 ROI <b>2.93</b>、花费 74.0 万</li>
+          <li>首单客单：广告流 <b>¥325.0</b> vs 非广告 ¥496.6（−34.6%）；行业广告标杆 ¥798.5</li>
+          <li>次月复购率：<b>5.1%</b> vs 7.4%（−2.3pp）；行业广告标杆 29.3%</li>
+          <li>复购客单价：¥328.9 vs ¥864.3（−62.0%）；复购间隔 15.9 天 vs 21.6 天</li>
+          <li>新客 12 个月 LTV ¥351.3、LTV/CAC 3.07、12个月 LTV 差值 −39.4%</li>
         </ul>
-        <div class="insight"><b>结论：</b>26 双11 首次大规模引入广告投流（观看占比 0→26.2%）并显著抬升进房率，但规模与补贴撬动效率仍不及 618，退款率高位横盘；需以货盘信息质量治理承接投流放量。</div>
-      </div>
+        </div>
+      <div class="card"><h3>老客唤醒 · 分层召回性价比</h3><div class="cap">按交易周期 / 金额分层</div><table id="tbl_wake"></table>
+        </div>
     </div>
+    <div class="card" style="margin-top:14px"><h3>经营户资产授权现状（95828277）</h3>
+      <div class="cap">资产授权状态「已授权」，三级行业「珠宝文玩闭环」，所在平台「商品经营平台」</div></div>
   </section>
 
+  <!-- ⑥ 商品力 -->
   <section id="product">
-    <div class="sec-h"><span class="no">⑧</span><h2>商品力专项 · 供给 / 价格带 / 信息质量 / 广告渗透</h2><span class="desc">朱炳仁铜_商品力报表（2026-08-01~12-27）</span></div>
-    <div class="grid g4">
-      <div class="card kpi"><div class="v">934</div><div class="l">在架商品数</div><div class="bn">SKU 1,471 ｜ 本期新上架 101</div></div>
-      <div class="card kpi"><div class="v">1,000</div><div class="l">动销商品数</div><div class="c up">上期 915</div><div class="bn">近周动销率 23.76%~29.44%</div></div>
-      <div class="card kpi"><div class="v">47.41<span style="font-size:14px">%</span></div><div class="l">TOP20 成交集中度</div><div class="c down">上期 42.19%</div><div class="bn">TOP5 19.72% / TOP10 31.52%</div></div>
-      <div class="card kpi"><div class="v">18.80<span style="font-size:14px">%</span></div><div class="l">广告实收 / 全域实收</div><div class="bn">广告 276.01万 / 全域 2,910.57万</div></div>
+    <div class="sec-h"><span class="no">⑥</span><h2>四力 · 商品力（供给 / 结构 / 质量 / 投放 + 新品推荐）</h2><span class="desc">商品力报表 08-01~12-27 累计口径</span></div>
+    <div class="concl"><div class="ct">商品力结论速览</div><ul>
+      <li><b>供给与品类：</b>在架 934 品 / 1471 SKU，累计动销 1000 品，累计动销率 <span class="miss">⚠ 缺数据</span>（分母空），累计上新 101 品；GMV 高度集中在<b>家居日用 1,289.69 万（44.31%）</b>与<b>珠宝首饰 445.18 万（15.30%）</b>，其中装饰摆件单品 1,186.44 万（40.76%，493 在架 / 328 动销）；≥¥1000 仅 25.91% 商品却贡献 <b>50.62% 成交</b>，TOP20 集中度 <b>47.41%</b>。</li>
+      <li><b>卖得好的商品：</b>TOP20 靠「大场高价摆件/茶礼 + 中价茶器 + 节点首饰」三条线；¥198 喜乐果 3 条圣诞节点标题链接合计 <b>158.64 万 / 7,731 单</b>，证明节点词有效；但 ¥4,980 茶礼退款 56.6%、¥29,800 摆件退款 56.6–77.2%，而 ¥528 六君子 / ¥780 茶洗退款仅 35–37%，<b>低退款中价茶器才是可放量的健康承接</b>。</li>
+      <li><b>机会品：</b>对齐爆品日历，客户在 <b>¥100 档青铜文创引流礼（1月）、¥267–389 节点项链礼盒（2月）、¥500+ 首饰（4月）、¥298–498 中价礼盒（6月）、生肖流年款（9–12月）</b>均有明显空白，应按节令提前 2 个月排期。</li>
+      <li><b>质量与投放：</b>退款率 <b>50.93%</b>（行业 28%），「不想要了」占 80.98%；信息质量最高频 <b>1:1 主图 132 品</b>、<b>商品标题 109 品</b>；TOP20 中 <b>18/20 短视频成交占比为 0%</b>，投广商品 169 品（投广商品率 <b>18.09%</b>）。</li>
+    </ul></div>
+    <div class="grid" style="grid-template-columns:repeat(6,1fr)">
+      <div class="card kpi"><div class="v">934</div><div class="l">在架商品数</div><div class="bn">SKU 1471</div></div>
+      <div class="card kpi"><div class="v">1000</div><div class="l">动销商品数</div><div class="bn">08-01~12-27 累计</div></div>
+      <div class="card kpi"><div class="v"><span class="miss">⚠ 缺数据</span></div><div class="l">动销率（累计）</div><div class="bn">累计动销分母空</div></div>
+      <div class="card kpi"><div class="v">101</div><div class="l">上新数</div><div class="bn">累计新上架商品</div></div>
+      <div class="card kpi"><div class="v">169</div><div class="l">广告投放商品数</div><div class="bn">累计有广告成交</div></div>
+      <div class="card kpi"><div class="v">18.09<span style="font-size:14px">%</span></div><div class="l">投广商品率</div><div class="bn">169 / 934 在架商品</div></div>
     </div>
-    <div class="grid g23" style="margin-top:14px">
-      <div class="card"><h3>价格带成交占比</h3><div class="cap">≥¥1000 商品占 25.91% 却贡献 50.62% 成交</div><div id="ch_price"></div></div>
-      <div class="card"><h3>商品集中度（成交占比）</h3><div class="cap">集中度持续上升，单品依赖加重</div><div id="ch_conc"></div></div>
+
+    <h3 style="margin:16px 0 8px;font-size:15px;color:var(--navy2)">1️⃣ 分品类 GMV 与商品数（累计口径）</h3>
+    <div class="subconcl"><b>从大类看：</b>家居日用 <b>44.31%</b>（1,289.69 万）为第一大类，其下装饰摆件就占 40.76%（1,186.44 万）；珠宝首饰 <b>15.30%</b>（445.18 万）为第二大类，主力是镀金项链/吊坠；厨具 8.70%、文玩文创 5.85%。<b>结构高度偏重高客单家居摆件，退款风险与 GMV 同源</b>。</div>
+    <div class="grid g2">
+      <div class="card"><h3>一级大类目 · GMV 占比</h3><div class="cap">条形长度=占全店 GMV 比例（累计 2,910.52 万）</div><div id="ch_cat1"></div></div>
+      <div class="card" style="padding:0;overflow:hidden"><h3 style="padding:10px 12px 0">一级大类目 · 商品数 / GMV / 退款率</h3><table id="tbl_cat1"></table></div>
     </div>
-    <div class="grid g2" style="margin-top:14px">
-      <div class="card"><h3>类目成交占比 vs 退款率</h3><div class="cap">一级行业平均退款率 28%，本店 50.93%</div><div id="ch_catref"></div></div>
-      <div class="card"><h3>退款原因 TOP6（本期）</h3><div class="cap">「不想要了」占匹配售后 80.98%</div><div id="ch_refund"></div></div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><h3>家居日用 · 下属品类 GMV 分布</h3><div class="cap">占大类比例与全店总占比（累计）</div><div id="ch_sub_home"></div></div>
+      <div class="card" style="padding:0;overflow:hidden"><h3 style="padding:10px 12px 0">家居日用 · 品类商品数与效率（TOP6）</h3><table id="tbl_sub_home"></table></div>
     </div>
-    <div class="grid g2" style="margin-top:14px">
-      <div class="card"><h3>分流量版位投放成交</h3><div class="cap">万元（下单日口径，合计 276.01 万）</div><div id="ch_place"></div></div>
-      <div class="card"><h3>广告 vs 全域成交对比</h3><div class="cap">广告渗透与客单价差异</div><table id="tbl_adall"></table></div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><h3>珠宝首饰 · 下属品类 GMV 分布</h3><div class="cap">占大类比例与全店总占比（累计）</div><div id="ch_sub_jewel"></div></div>
+      <div class="card" style="padding:0;overflow:hidden"><h3 style="padding:10px 12px 0">珠宝首饰 · 品类商品数与效率（TOP8）</h3><table id="tbl_sub_jewel"></table></div>
     </div>
-    <div class="grid g2" style="margin-top:14px">
-      <div class="card"><h3>商品信息质量问题项</h3><div class="cap">中差商品审核原因汇总（截至 12-27）</div><table id="tbl_info"></table></div>
-      <div class="card"><h3>退货异常品与追投机会</h3><div class="cap">高退款治理 + 高全域低广告补投</div>
-        <ul style="font-size:13px;padding-left:18px;color:var(--sub)">
-          <li><b style="color:var(--bad)">退货异常品：</b>燃烧的向日葵 <b>77.24%</b>、朴曜壶单壶 <b>72.28%</b>、团花盛绽紫铜茶礼 <b>68.44%</b>，均高于整体 21–26pp，主因「不想要了」</li>
-          <li><b style="color:var(--ink)">追投 TOP5（广告成交近 0）：</b>朱炳仁【团花锦绣】茶道斑铜六君子、朱炳仁·铜[飞天莲华茶礼套装]新、朱炳仁【朴曜壶单壶】寸发标联名雅</li>
-          <li><b style="color:var(--ink)">高价率：</b>高价商品 23 / 934 = 2.46%，成交占比 2.74%；≥¥1000 价格带为成交主力，高客单预期管理优先</li>
-        </ul>
-        <div class="insight"><b>行动指向：</b>「不想要了」占 81% 说明不是质量问题而是<b>预期管理</b>——竖版主图、材质/尺寸可视化、礼盒场景与鉴定凭证须在首屏讲清。</div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><h3>商品集中度</h3><div class="cap">TOP5 / TOP10 / TOP20 商品 GMV 占比（本期 19.72% / 31.52% / 47.41%）</div><div id="ch_conc"></div></div>
+      <div class="card"><h3>一级类目退款率</h3><div class="cap">家居日用 50.53% / 珠宝首饰 48.83% / 厨具 40.84% / 文玩文创 55.65%</div><div id="ch_catref"></div></div>
+    </div>
+
+    <h3 style="margin:16px 0 8px;font-size:15px;color:var(--navy2)">2️⃣ 卖得好的商品（分月 × 节点打法）</h3>
+    <div class="subconcl">
+      <p style="margin:0 0 5px"><b>全年·大场高价摆件/茶礼线（8–11 月大场 + 全年商务赠礼，¥1,580–29,800）：</b>TOP1–3 由「飞天莲华茶礼套装 ¥4,980 / ¥2,980」「福生万物 ¥29,800」撑起，标题主打「新中式家居装饰摆件 / 客厅玄关艺术品 / 高端商务赠礼」，靠直播间大场 IP 与高客单集中成交；但退款 55.9%–56.6%，TOP18「燃烧的向日葵 20 周年纪念」¥29,800 退款 <b>77.24%</b> —— <b>卖得好但沉淀差，须前置材质、尺寸与退换规则</b>。</p>
+      <p style="margin:0 0 5px"><b>常青·日销中价茶器线（¥528–780，确定性材质用途打法）：</b>TOP4「团花锦绣斑铜六君子 ¥528」99.96 万 / 2,260 单、退款 <b>35.29%</b>，TOP6「福运八寸茶洗 ¥780」72.73 万 / 1,408 单、退款 <b>36.91%</b>；标题带「茶道斑铜 / 中式茶具 / 加厚」等确定性材质与用途词，<b>是低退款、可放量的主力承接</b>。</p>
+      <p style="margin:0 0 5px"><b>12 月·圣诞节点 + 9–10 月·秋季低价首饰线（¥198–397，节点词 + 同款多链接铺货）：</b>TOP7/14/17「喜乐果项链」三条 ¥198 链接（「红色苹果造型送女友创意 祝你平安」「圣诞节送礼」）合计 <b>158.64 万 / 7,731 单</b>；TOP12/13「向阳花开 ¥328/¥397」用「秋季轻奢毛衣链 / 女士精致吊坠」打季节场景。</p>
+      <p style="margin:0"><b>机会点（短视频缺口）：</b>TOP20 中 <b>18/20 短视频成交占比为 0%</b>（仅 2 品 ≤0.08%），好标题只在直播间被念出来，没有转成货找人的短视频素材；应优先把 12 月圣诞节点标题模板与低退款中价茶器（六君子 ¥528、茶洗 ¥780）剪成短视频挂车，承接公域推荐流量。</p>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden"><h3 style="padding:10px 12px 0">TOP20 商品 · 商品图 / 标题 / 客单 / 成交 / 节点打法</h3><table id="tbl_topgoods"></table></div>
+    <h3 style="margin:16px 0 8px;font-size:15px;color:var(--navy2)">3️⃣ 商品质量（信息质量 / 高价率 / 退货原因）</h3>
+    <div class="grid g23">
+      <div>
+        <div class="card"><h3>高价率 · 价格带成交 vs 在架占比</h3><div class="cap">≥¥1000 占 25.91% 商品数、贡献 50.62% 成交；大盘价格带分布 <span class="miss">⚠ 缺数据</span></div><div id="ch_price"></div></div>
+        <div class="card" style="margin-top:12px"><h3>退货原因 TOP6</h3><div class="cap">「不想要了」占匹配售后 80.98%（18,646 单）</div><div id="ch_refund"></div></div>
       </div>
+      <div class="card" style="padding:0;overflow:hidden"><h3 style="padding:10px 12px 0">信息质量问题项 × 具体原因</h3><div class="cap" style="padding:0 12px">等级0 9品 / 1级 523品 / 2级 265品 / 3级 137品</div><table id="tbl_info"></table></div>
+    </div>
+    <h3 style="margin:16px 0 8px;font-size:15px;color:var(--navy2)">4️⃣ 商品投放（分版位 / 追投机会）</h3>
+    <div class="grid g2">
+      <div class="card"><h3>分流量版位成交（万元）</h3><div class="cap">广告成交合计 276.01 万（累计口径）；金额小于 1 万的版位显示为 0</div><div id="ch_place"></div></div>
+      <div class="card" style="padding:0;overflow:hidden"><h3 style="padding:10px 12px 0">追投机会 · 高全域低广告 TOP5</h3><div class="cap" style="padding:0 12px">全域有成交但广告投放几乎为 0，可优先开托管/追投</div><table id="tbl_chase"></table></div>
+    </div>
+    <h3 style="margin:16px 0 8px;font-size:15px;color:var(--navy2)">5️⃣ 机会商品 · 对齐爆品日历（建议月份 / 对标商品 / 客单）</h3>
+    <div class="subconcl"><b>从机会对齐看：</b>客户已靠 ¥198 喜乐果跑通圣诞节点，但把日历里的高机会窗口对照现有货盘，<b>1月 ¥100 档青铜文创、2月 ¥267–389 节点项链、4月 ¥500+ 首饰、6月 ¥298–498 中价礼盒、9–12月生肖流年款</b>全部空白；日历截图仅覆盖 1–4 月商品明细 + 全年四段节奏，5–12 月具体对标商品与客单 <span class="miss">⚠ 缺数据</span>，补齐完整 26 年爆品表后可逐月细化。</div>
+    <div class="card" style="padding:0;overflow:hidden"><table id="tbl_chance"></table></div>
+    <div class="card" style="margin-top:12px"><h3>参考：珠宝配饰行业分月爆品日历（基于 2026 实测周度趋势）</h3><div class="cap">点击图片放大；上半部分为 1–4 月爆品明细与全年四段作战节奏，5–12 月明细待补</div>
+      <img src="todo_imgs/sku_baokuan_calendar.jpg" alt="分月爆品日历" style="width:100%;height:auto;border-radius:6px;cursor:zoom-in" onclick="window.open(this.src,'_blank')"></div>
+  </section>
+
+  <!-- ⑦ 内容力与投放力 -->
+  <section id="content">
+    <div class="sec-h"><span class="no">⑦</span><h2>四力 · 内容力与投放力</h2><span class="desc">素材 / 原生 / 直播 × 三维评分 / 广告加热</span></div>
+    <div class="concl"><div class="ct">内容力与投放力结论速览</div><ul>
+      <li><b>③ 内容力（素材 × 原生 × 直播）：</b>标品投放诊断（2026-11-29 ~ 2026-12-05）素材力仅 <b>1/10（10%，环比 −60pp）</b>：CTR 1.95%（大盘 4.05%，0.48倍）、平均播放时长 5.26s（大盘 11.97s，0.44倍）、直播漏斗进播率 1.26%（大盘 2.80%，0.45倍）、<b>主页视频未投（0/2）</b>；素材 114 条 / 有效打标 69 / 消耗命中率 62.9%，TOP5 脚本中「提供优惠促销」开场占 69.3%，而大盘饰品 TOP10 以「问题解决 / 大众口碑 / 权威证言」为主，客户仅命中 3/10；原生直播链路「短直双开」2/2，650 场场均 4.24 万、加权 GPM 11,721，短视频 GMV 仅 0.01% → <b>动作：</b>补主页视频原生投放、改「问题解决 / 权威证言」开场、直播高转化切片挂车。</li>
+      <li><b>④ 投放力：</b>近 7 天日均消耗 <b>14,466 元</b>（上期 35,568，−59.3%）；综合投放 <b>15/32（47%，环比 −12pp）</b>，产品力 7/12（+25pp）、基建力 7/10（−10pp）、素材力 1/10（−60pp）；产品力缺口「单品 / 多品 4+M」均 0/2、一键起量占比 6.21 仅大盘 0.52 倍；基建力账户均广告数 11.68 仅大盘 0.26 倍；全域广告花费 144.36 万、ROI 3.10（12月 3.50）、加热 GMV 占比 1.56%（标杆 11%）→ <b>动作：</b>补齐 4+M、提高一键起量与广告数、开加热 + 新客出价 ¥93.6 + 老客唤醒。</li>
+    </ul></div>
+    <h3 style="margin:16px 0 8px;font-size:15px;color:var(--navy2)">③ 内容力 · 素材 / 原生 / 直播 <span class="miss">标品诊断窗口 2026-11-29 ~ 2026-12-05，非 12 月单月</span></h3>
+    <div class="grid g4">
+      <div class="card kpi"><div class="v">1<span style="font-size:14px">/10</span></div><div class="l">素材力评分</div><div class="c down">环比 −6（−60pp）</div><div class="bn">四项核心指标全部不足大盘一半</div></div>
+      <div class="card kpi"><div class="v">114</div><div class="l">素材总数 / 有效打标 69</div><div class="bn">TOP5 命中大盘 60.0% ｜ 消耗命中率 62.9%</div></div>
+      <div class="card kpi"><div class="v">0<span style="font-size:14px">/2</span></div><div class="l">原生 · 主页视频投放</div><div class="c down">环比 −2</div><div class="bn">原生直播链路「短直双开」2/2；原生细分指标 <span class="miss">⚠ 缺数据</span></div></div>
+      <div class="card kpi"><div class="v">1.26<span style="font-size:14px">%</span></div><div class="l">直播漏斗进播率</div><div class="c down">大盘 2.80%（0.45倍）</div><div class="bn">650 场 / 场均 4.24 万 / 加权 GPM 11,721</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>素材 × 直播核心指标占大盘比例</h3><div class="cap">CTR / 平均播放时长 / 直播漏斗进播率 / 主页视频，均远低于大盘</div><div id="ch_mat"></div></div>
+      <div class="card"><h3>三维评分 · 本期 vs 上期（%）</h3><div class="cap">产品力 7/12、基建力 7/10、素材力 1/10、综合 15/32</div><div id="ch_scorecmp"></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>客户 TOP5 脚本结构（开场|制作|结尾）</h3><div class="cap">「提供优惠促销」开场占 TOP5 的 <b>69.3%</b>，过度促销化</div><table id="tbl_ownscript"></table></div>
+      <div class="card"><h3>大盘【饰品】TOP10 脚本对齐参考</h3><div class="cap">品类有效素材 1,281 条；客户仅命中 3/10 大盘 TOP10 脚本</div><table id="tbl_benchscript"></table></div>
+    </div>
+    <h3 style="margin:16px 0 8px;font-size:15px;color:var(--navy2)">④ 投放力 · 产品力 / 基建力 / 广告加热</h3>
+    <div class="grid g4">
+      <div class="card kpi"><div class="v">14,466<span style="font-size:14px">元</span></div><div class="l">近 7 天日均消耗</div><div class="c down">环比 −59.3%（−21,102 元）</div><div class="bn">上期 35,568 元</div></div>
+      <div class="card kpi"><div class="v">15<span style="font-size:14px">/32</span></div><div class="l">综合投放评分（47%）</div><div class="c down">环比 −4（−12pp）</div><div class="bn">短板：素材</div></div>
+      <div class="card kpi"><div class="v">7<span style="font-size:14px">/12</span></div><div class="l">产品力（58%）</div><div class="c up">环比 +3（+25pp）</div><div class="bn">单品 / 多品 4+M 均 0/2</div></div>
+      <div class="card kpi"><div class="v">7<span style="font-size:14px">/10</span></div><div class="l">基建力（70%）</div><div class="c down">环比 −1（−10pp）</div><div class="bn">账户均广告数 11.68（大盘 0.26倍）</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>产品力明细（6 项）</h3><ul style="font-size:12.5px;padding-left:18px;color:var(--sub)">
+        <li>潜客优投 <b>2/2</b>（+2，小店潜客优投出价已开）｜全域通投放 <b>2/2</b>｜短直双开 <b>2/2</b></li>
+        <li>一键起量 <b>1/2</b>（+1）：占比 6.21，大盘 12.00，仅 <b>0.52 倍</b></li>
+        <li><b>单品 4+M 0/2</b>：直播 + 微信小店商品 = 否；<b>多品 4+M 0/2</b>：直播 + 商品聚合页 = 否</li>
+      </ul></div>
+      <div class="card"><h3>基建力明细（5 项）+ 全域广告</h3><ul style="font-size:12.5px;padding-left:18px;color:var(--sub)">
+        <li>投放账户数 <b>2/2</b>：2.74 vs 大盘 2.36（1.16倍）；日均新广告占比 <b>2/2</b>：38.71% vs 22.54%（1.72倍）；AIM <b>2/2</b></li>
+        <li>日均曝光创意 ID <b>1/2</b>：459 vs 597.48（0.77倍）；账户均广告数 <b>0/2</b>：11.68 vs 44.80（0.26倍）</li>
+        <li>全域：广告花费 <b>144.36 万</b>、ROI <b>3.10</b>（12月 3.50）、GPM 9,849（超标杆 9,600）、广告 GMV 占比 12.30%、加热 GMV 占比 1.56%（标杆 11%）</li>
+      </ul></div>
     </div>
   </section>
 
-  <section id="subsidy">
-    <div class="sec-h"><span class="no">⑨</span><h2>平台券补贴撬动分析</h2><span class="desc">优惠力度 · 撬动效率 · 趋势（本期 08-01~12-27）</span></div>
+  <!-- ⑧ 大场与券补贴 -->
+  <section id="bigsale">
+    <div class="sec-h"><span class="no">⑧</span><h2>支撑：活动大场对比与券补贴</h2><span class="desc">618 / 25双11 / 26双11</span></div>
+    <div class="concl"><div class="ct">大场结论速览</div><ul>
+      <li>26双11 成交 <b>805.4 万</b>（较 618 1087.0 万 −25.9%），直播 672.6 万（83.5%），退款率 48.75%。</li>
+      <li>补贴撬动比 618 <b>13.54 倍</b> → 26双11 <b>10.23 倍</b>（下降）；累计平台券优惠 99.07 万撬动 2,910.57 万（11.82 倍），活动订单占比 40.22%。</li>
+    </ul></div>
     <div class="grid g4">
-      <div class="card kpi"><div class="v">99.07<span style="font-size:14px">万</span></div><div class="l">平台券优惠金额</div><div class="c up">环比 +49.93%</div><div class="bn">用户实付 2811.49 万</div></div>
-      <div class="card kpi"><div class="v">1170.6<span style="font-size:14px">万</span></div><div class="l">活动订单成交金额</div><div class="c">约占 GMV 40.2%</div><div class="bn">活动订单占比环比 +11.87pp</div></div>
-      <div class="card kpi"><div class="v">0.00<span style="font-size:14px">倍</span></div><div class="l">平台补贴撬动成交比</div><div class="c down">环比 −16.23%</div><div class="bn">每 1 元券撬动约 0.0 元成交</div></div>
-      <div class="card kpi"><div class="v">40.22<span style="font-size:14px">%</span></div><div class="l">活动订单成交占比</div><div class="c up">环比 +11.87pp</div><div class="bn">券覆盖的成交盘子</div></div>
+      <div class="card kpi"><div class="v">805.4万</div><div class="l">26双11 成交</div><div class="c down">较618 −25.9%</div><div class="bn">618 基准 1087.0 万</div></div>
+      <div class="card kpi"><div class="v">15,871</div><div class="l">26双11 成交人数</div><div class="c down">较618 −12.9%</div></div>
+      <div class="card kpi"><div class="v">48.75%</div><div class="l">26双11 退款率</div><div class="bn">618 基准 48.70%</div></div>
+      <div class="card kpi"><div class="v">10.23倍</div><div class="l">补贴撬动比</div><div class="c down">618 为 13.54 倍</div></div>
     </div>
-    <div class="insight" style="margin-top:14px;font-size:13px"><b>口径说明：</b>「平台补贴撬动成交比」= 活动订单成交金额 ÷ 平台券优惠金额。本期 ≈ 2910.57 万 × 40.22% ÷ 99.07 万 ≈ <b>0.00 倍</b>，与原始表一致。</div>
     <div class="grid g23" style="margin-top:14px">
-      <div class="card"><h3>撬动效率：大场逐步走低</h3><div class="cap">平台补贴撬动成交比（倍）</div><div id="ch_subsidy"></div>
-        <div class="insight">618 基准 <b>13.54 倍</b> → 2026 双11 <b>10.23 倍</b> → 本期 <b>0.00 倍</b>，券的单元撬动效率较 618 下降，靠加大券投入换规模。</div></div>
-      <div class="card"><h3>券优惠金额 · 逐场对比</h3><div class="cap">平台券优惠金额（万元）</div><div id="ch_subsidy_amt"></div>
-        <div class="insight">本期券投入 <b>99.07 万</b>高于单场大场（618 为 57.39 万、26 双11 为 55.80 万），因本期为近 5 个月累计口径。</div></div>
+      <div class="card"><h3>三场大促场景结构</h3><div id="ch_bigsale"></div></div>
+      <div class="card"><h3>618 → 26双11 效率变化</h3><div id="ch_bigeff"></div></div>
     </div>
-    <div class="card" style="margin-top:14px"><h3>补贴优惠明细</h3><div class="cap">本期 vs 环比</div><table id="tbl_subsidy"></table></div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>26双11 自播与流量</h3><table id="tbl_bigsale"></table></div>
+      <div class="card"><h3>券补贴撬动效率</h3><div id="ch_subsidy"></div><table id="tbl_subsidy"></table></div>
+    </div>
+  </section>
+
+  <!-- ⑨ 数据缺口 -->
+  <section id="gaps">
+    <div class="sec-h"><span class="no">⑨</span><h2>数据缺口清单（按你要求逐项标记）</h2><span class="desc">以下均为本次数据未覆盖项，请补充后再细化</span></div>
+    <div class="card" style="padding:0;overflow:hidden"><table class="gap-tbl" id="tbl_gaps"></table></div>
+  </section>
+
+  <!-- ⑩ 发散问题分析与思路 -->
+  <section id="probe">
+    <div class="sec-h"><span class="no">⑩</span><h2>发散问题分析与思路（基于数据推演）</h2><span class="desc">事实 → 推断 → 动作 → 需验证；推断均需后续数据或客户确认</span></div>
+    <div class="concl"><div class="ct">分析方法</div><ul>
+      <li>不做单点描述，而是把<b>退款、场景、流量结构、场次效率、客群、货盘、资产授权</b>跨表交叉，找出互为因果的「问题链」，每条给出可执行动作与验证口径。</li>
+      <li>结论分三层：<b>【事实】</b>直接来自数据；<b>【推断】</b>基于交叉证据的假设；<b>【动作】</b>经营 × 推广双视角建议；<b>【需验证】</b>补数后可证伪。</li>
+    </ul></div>
+    <div class="probe-grid">
+      <div class="card"><h3>1. 高退款真因：不是质量，是「直播高客单冲动单」<span class="pty">P0</span></h3>
+        <p><span class="lab">【事实】</span>退款率 53.94%（12月），匹配售后中「不想要了」占 <b>80.98%</b>（18,646 单）；≥¥1000 商品仅 25.91% 供给却贡献 50.62% 成交；TOP1 ¥4,980 茶礼退款 56.59%、TOP3 ¥29,800 摆件直播 100% 且退款 56.64%、燃烧的向日葵退款 77.24%；而 ¥528 六君子 35.29%、¥780 茶洗 36.91%、厨具类 40.84% 明显更低。</p>
+        <p><span class="lab lab-infer">【推断】</span>退款高并非货损/质检，而是<b>高客单 + 直播限时逼单 + 信息展示不足</b>造成冲动下单后冷静期反悔；1:1 主图 132 品、标题材质未置首位 82 品放大了预期落差。</p>
+        <p><span class="lab lab-act">【动作】</span>① 高客单摆件改「预约/定金锁单 + 发货前二次确认」，减少直播间秒杀；② 直播话术前置材质、尺寸实物参照与退换规则；③ 把「下单+24h退款率」纳入投放优化目标，不只看 ROI；④ ¥500–1,000 茶器线承接主力成交，压降 ¥3,000+ 在公域直播的占比。</p>
+        <p><span class="lab lab-check">【需验证】</span>按客单价分档 × 分场景拆 12 月退款率；核对「不想要了」订单的下单→退款时长中位数。</p>
+      </div>
+      <div class="card"><h3>2. 流量单腿风险：87% 押直播，短视频/主页近乎空白<span class="pty">P0</span></h3>
+        <p><span class="lab">【事实】</span>直播间 87.25%（2,539.47 万）、公域直播推荐单渠道 80.04% GMV；短视频 <b>¥3,147（0.01%）</b>、店铺主页及达人橱窗 <b>0.96%</b>；TOP20 中 <b>18/20 短视频成交占比 0%</b>；商品详情收藏 0、订单详情 −2。</p>
+        <p><span class="lab lab-infer">【推断】</span>没有「货找人」的第二条腿，全部押注直播实时转化；一旦推荐算法、场次或主播状态波动，GMV 直接塌方——12 月日均 −35.4% 已暴露此脆弱性。</p>
+        <p><span class="lab lab-act">【动作】</span>① 从 71 场 ≥10 万高转化直播切片，每场切 3–5 条短视频挂车；② 先用退款低、客单适中的 4 个品测通（六君子 ¥528、茶洗 ¥780、喜乐果项链 ¥198、向阳花开 ¥328）；③ 商品详情/主页补材质工艺 + 尺寸参照 + 礼盒场景，把收藏入口从 0 拉起做低成本二次触达；④ 达播 0.01% 可试水文玩/茶器垂类达人分销做增量。</p>
+        <p><span class="lab lab-check">【需验证】</span>12 月单月分场景占比；短视频素材投放后的挂车 CTR 与成交占比。</p>
+      </div>
+      <div class="card"><h3>3. 场次效率：加时长不加产出，30% 长尾场次低效<span class="pty">P0</span></h3>
+        <p><span class="lab">【事实】</span>12 月日均场次 4.0 与 11 月持平、日均时长 24.6h vs 22.9h（+7.5%），但日均成交 <b>−22.6%</b>、场均 −23.2%、进房率 12.28% vs 15.43%、GPM 11,081 vs 12,438、新增关注 −24.9%；≥10 万场次 71 场（10.9%）贡献 45.5%，&lt;1 万含 0 元 197 场（30.3%）仅贡献 2.9%；「首饰官方店」187 场/1,351h 场均 2.82 万 vs「茶器号」116 场场均 8.06 万。</p>
+        <p><span class="lab lab-infer">【推断】</span>11 月大场抬高基线后，12 月仍用「拉长开播」补量，但推荐流量与单位时长产出同步下滑，边际时长 ROI 递减；长时段低产出场次稀释整体 GPM 与账号权重。</p>
+        <p><span class="lab lab-act">【动作】</span>① 设场次止损线：连续场次 GPM &lt;5,000 或场均 &lt;2 万的时段直接砍掉；② 把首饰官方店低效时长迁移到茶器号与高转化时段；③ 开播前用短视频 + 加热预热，先抬进房率再谈拉时长。</p>
+        <p><span class="lab lab-check">【需验证】</span>按「星期 × 时段 × 账号」拆场均 GPM，找出真正的高产时段矩阵。</p>
+      </div>
+      <div class="card"><h3>4. 加热瓶颈：不是买量，是进房率/GPM 双低卡住公域放大<span class="pty-m pty">P1</span></h3>
+        <p><span class="lab">【事实】</span>加热观看 4.28%、GMV 1.56%（标杆 11%）、进房率 4.28%（标杆 22%）、GPM 4,070（标杆 4,800）；12 月加热进房率升至 6.64%、GMV 占比 2.35%，但 GPM 反降至 3,624；广告 ROI 3.10→12 月 3.50、GPM 9,849 接近自然公域 11,538。</p>
+        <p><span class="lab lab-infer">【推断】</span>广告效率已跑通，加热才是公域放大的「流量钥匙」；但加热人群/素材精度不足，进房率与 GPM 双低，无法触发推荐池正循环，12 月一放量 GPM 就掉。</p>
+        <p><span class="lab lab-act">【动作】</span>① 只加热 ≥10 万场次及其预热短视频，把加热进房率从 6.64% 向 15% 拉；② 先在茶器号做加热 A/B（人群包 × 素材 × 出价），跑通再横向复制；③ 用私域高 GPM（32,477）老客进房做冷启动互动，带动公域推荐。</p>
+        <p><span class="lab lab-check">【需验证】</span>分月分流量层 GPM 与进房率；加热订单的次日退款率（避免加热带来更差人群）。</p>
+      </div>
+      <div class="card"><h3>5. 人群错配：新客低价冲动、老客高客单却几乎不投<span class="pty">P0</span></h3>
+        <p><span class="lab">【事实】</span>新客 66.4%、¥408.2、月复购 <b>6.3%</b>（行业 25.8%）；广告流新客首单 ¥325.0 vs 非广告 ¥496.6，次月复购 5.1% vs 7.4%；老客 2,460 人、¥1,274.7（新客 3.12 倍），广告渗透仅 <b>10.5%</b>；沉默池 94,457 人、回流率 2.5%，但「60–90 天」分层 ROI <b>8.81</b>。</p>
+        <p><span class="lab lab-infer">【推断】</span>广告拉来的是「低价礼赠冲动人群」，与 ≥¥1000 占半壁成交的货盘错配；同时放着 ROI 8.8 的高客单老客池不投，用最贵的新客成本换最低复购。</p>
+        <p><span class="lab lab-act">【动作】</span>① 新客出价上限下调至 ¥93.6 只是止血，素材须从「低价爆款」转向「非遗工艺/材质溯源」，筛出匹配高客单的人群；② 建「首单后 30–60 天」自动召回链路，只投 60–90 天与高金额分层，不撒网；③ 老客进直播间/私域做高客单复购与转介绍。</p>
+        <p><span class="lab lab-check">【需验证】</span>12 月新老客数据；新客按首单价格带拆 6 个月复购曲线与 LTV。</p>
+      </div>
+      <div class="card"><h3>6. 货盘哑铃错位：中低价供给不产粮，成交压在少数高价 SKU<span class="pty-m pty">P1</span></h3>
+        <p><span class="lab">【事实】</span>934 在架 / 1,471 SKU / 动销 1,000；TOP20 集中度 47.41%（上期 42.19%，+5.22pp）；¥200–500 占 <b>39.08% 在架</b>仅 20.75% 成交，≥¥1000 占 25.91% 在架却 50.62% 成交；广告仅覆盖 149 品（26.28%），存在「全域高成交、广告近 0」的追投商品。</p>
+        <p><span class="lab lab-infer">【推断】</span>货盘呈哑铃型错位：大量中低价 SKU 占库存与运营精力却不动销，GMV 高度依赖少数高客单爆品且集中度仍在上升，抗退款/抗波动能力弱；广告渗透不足 30%，增长杠杆未用满。</p>
+        <p><span class="lab lab-act">【动作】</span>① 对 ¥200–500 供给池做动销体检，合并/下架长尾不动销 SKU，集中打造 3–5 个低退款引流款；② 追投 TOP5「高全域低广告」商品先小预算测 ROI；③ ≥¥1000 高客单品单独做详情页、鉴定凭证与私域 1v1 承接，压降退款。</p>
+        <p><span class="lab lab-check">【需验证】</span>大盘（行业）价格带分布；每个价格带的动销率、退款率与广告 ROI。</p>
+      </div>
+      <div class="card"><h3>7. 资产未打通：一半视频号/小店未授权、企微 0，私域高 GPM 无载体<span class="pty-l pty">P2</span></h3>
+        <p><span class="lab">【事实】</span>经营户 95828277 已授权视频号 5 个（消耗 9 万）/ 未授权 3 个（0 万），已授权小店 3 个（近30天 GMV 644 万、消耗 8 万）/ 未授权 3 个（0 万），已授权企微 <b>0</b>、主播数字分身未开白；私域 GPM <b>32,477</b> 全场最高但 GMV 占比仅 2.38%。</p>
+        <p><span class="lab lab-infer">【推断】</span>经营资产与投放资产未完全打通，未授权部分既不能归因也不能放大；企微缺位导致高客单咨询、老客召回、私域复购没有载体，与「私域效率最高但规模极小」直接对应。</p>
+        <p><span class="lab lab-act">【动作】</span>① 补齐剩余 3 个视频号、3 个小店授权并开启，扩大可投可归因资产池；② 开企微承接高客单咨询与 60–90 天老客召回，把私域 GPM 优势转化为规模；③ 评估数字分身缓解 2,810h 长开播的人力与排班成本。</p>
+        <p><span class="lab lab-check">【需验证】</span>近30天授权店铺 GMV 644 万的分店明细；未授权账号/小店的 historical 成交与人群重合度。</p>
+      </div>
+    </div>
   </section>
 
 </div>
 <script>
 /* 佐证截图：点击放大 */
 function thumb(file,cap){return `<div class="shot${file.indexOf("zhubiren")===0?" shot-data":""}"><img src="prod_imgs/${file}" alt="${cap||""}" onclick="window.open(this.src,'_blank')"></div>`;}
-const D = {"monthly": [{"m": "08月", "gmv": 496.37, "refund": 44.66, "live": 89.09}, {"m": "09月", "gmv": 456.21, "refund": 50.46, "live": 91.18}, {"m": "10月", "gmv": 480.28, "refund": 49.13, "live": 87.79}, {"m": "11月", "gmv": 934.55, "refund": 53.68, "live": 87.61}, {"m": "12月", "gmv": 543.15, "refund": 53.94, "live": 81.18}], "scene": [["直播间", 2539.47, 87.25, 82.0], ["其他场景", 342.58, 11.77, 15.0], ["店铺主页及达人橱窗", 28.02, 0.96, 1.3], ["短视频", 0.31, 0.01, 1.3], ["公众号文章商品卡片", 0.15, 0.0, 0.01], ["商品分享", 0.03, 0.0, 0.0]], "category": [["家居日用", 128969.22, 44.31, "#1F4E79"], ["珠宝首饰", 44518.08, 15.3, "#2E75B6"], ["厨具", 25329.93, 8.7, "#8FAADC"], ["文玩文创", 17014.04, 5.85, "#C7D8EE"]], "shops": [["朱炳仁铜文运非遗", 1638.08, 56.28, 51.28], ["朱炳仁国非遗", 672.35, 23.1, 52.08], ["朱炳仁铜文创饰品", 600.13, 20.62, 48.69]], "liveStruct": [["08月", 442.2, 0.0], ["09月", 416.0, 0.0], ["10月", 421.6, 0.0], ["11月", 818.7, 0.0], ["12月", 440.6, 0.3]], "flow": [["直播加热", 1.56, 11.0], ["公域流量", 83.76, 72.0], ["广告投流", 12.3, 14.0], ["私域流量", 2.38, 2.9]], "chg": [["成交金额", -11.48], ["成交人数", -12.2], ["成交订单", -13.29], ["退款金额", -4.44], ["退款率(pp)", 3.75], ["直播GMV占比(pp)", -1.33]], "benchLabel": "二级标杆", "hasBench": true, "goals": [["成交金额(万)", 2910.57, 1200.0, "万", "high"], ["成交人数", 41177, 28000, "", "high"], ["成交订单", 53954, 36000, "", "high"], ["退款率", 50.93, 44.0, "%", "low"], ["直播GMV占比", 87.25, 82.0, "%", "high"], ["直播成交金额(万)", 2539.47, 984, "万", "high"], ["自播占比", 99.99, 98, "%", "high"], ["观看人数(万)", 234.99, 94, "万", "high"], ["平均观看时长(分)", 1.46, 4.2, "分", "high"], ["直播间进房率", 11.08, 22, "%", "high"], ["千人看播成交(元)", 11721.0, 2600, "元", "high"], ["加热GMV占比", 1.56, 11, "%", "high"], ["广告流量ROI", 3.1, 2.7, "", "high"], ["广告GMV占比", 12.3, 14, "%", "low"]], "actions": [["① 品牌力", "p3", "达播 0.01%、短视频 0.01%，新客触点单一", "补达播矩阵 + 铜文化种草 + 高客单茶礼私域沉淀", "新客定向 + 短视频切片分发；达播 0.01%→10%+"], ["② 商品力", "p1", "退款率 50.93% 远超行业 28%，TOP20 集中度升至 47.4%", "爆款日历 + 高退款 SKU 专项 + 信息质量治理（1:1主图132/标题109）", "退货 OG 过滤高退货人群 + 低退款品放量（茶洗 36.9%）"], ["③ 内容力", "p3", "观看时长 1.46 分偏短、短视频 GMV 0.01%", "头部茶器脚本翻拍 + 非遗/礼赠卖点前置 + 多规格填充", "大场切片二次分发 + 集中预算复制头部素材"], ["④ 投放力", "p1", "广告 ROI 3.10 健康、GMV 占比仅 12.3%，加热占比 1.56% 偏低", "券补贴精准化（撬动 11.82 倍）+ 大场预算预排", "启用直播加热（1.56%→11%标杆）+ 追投高全域低广告 TOP 品"]], "todo": [["② 商品力", "P0 立即", "<b>退款率 50.93%</b>（环比 +3.75pp，一级行业均值仅 <b>28%</b>）；「不想要了」占退款 <b>80.98%</b>，高价茶礼/摆件退款 55–77%", ["<b>爆款日历：</b>按节令礼赠/生肖流年提前排期新品，降低飞天莲华茶礼套装（TOP1 占 5.91%、退款 56.6%）单品依赖", "<b>高退款 SKU 专项：</b>燃烧的向日葵 <em>77.24%</em>、朴曜壶单壶 <em>72.28%</em>、团花盛绽紫铜茶礼 <em>68.44%</em> → 详情页补材质溯源、尺寸克重、礼盒/摆放场景", "<b>信息质量治理：</b>补 3:4 竖版主图（<em>131 品</em>）、标题格式前置材质（<em>82 品</em>）、参数（66 品）与详情图（62 品）"], ["<b>退货 OG 计划搭建：</b>以退货为优化目标，流量侧过滤高退货人群", "<b>追投高潜品：</b>团花锦绣六君子、飞天莲华茶礼、朴曜壶单壶等全域高成交但广告成交近 0 的 TOP 品优先补投", "<b>低退款品放量：</b>福运八寸茶洗退款 36.9%、团花锦绣 35.3%，开全店托管 + 单链路"], [["zhubiren_1.jpg", "TOP1 · 飞天莲华茶礼套装", "¥4,980 ｜ GMV 172.0 万 ｜ 退款 56.6%"], ["zhubiren_2.jpg", "TOP2 · 飞天莲华茶礼套装", "¥2,980 ｜ GMV 120.0 万 ｜ 退款 55.9%"]]], ["④ 投放力", "P0 横切", "广告流量 ROI <b>3.10</b> 健康、GPM 9,849 超标杆 9,600，但广告 GMV 占比仅 <b>12.30%</b>、加热仅 <b>1.56%</b>（标杆 11%）", ["<b>大场预算预排：</b>26 双11 成交 805.4 万（较 618 −25.9%）、平台补贴撬动比 10.23 倍低于 618 的 13.54 倍，聚焦高转化节令大场", "<b>组织对齐：</b>投手与 AMS 周度对齐四力评分，按大场节奏预排券与投放预算"], ["<b>启用直播加热：</b>加热进房率 4.28%（标杆 22%）、GMV 占比 1.56%（标杆 11%）、GPM 4,070（标杆 4,800），补齐加热缺口", "<b>如翼召回 + 追投：</b>广告客单价 ¥331.7 远低于全域 ¥706.8，用召回与追投把高客单茶礼/摆件纳入投放", "<b>分版位优化：</b>视频号成交 499.6 万 / 1,900 单为主阵地，搜一搜 CTR 7.67% 最高可扩量"], []], ["③ 内容力", "P1 建设", "平均观看时长 <b>1.46 分</b>、直播间进房率 11.08%，短视频 GMV 仅 <b>0.01%</b>（¥3,147）", ["<b>头部素材复制：</b>「提炼—翻拍—放量」，按铜器/茶礼 TOP 直播话术批量翻拍", "<b>非遗/礼赠视角：</b>突出「非遗铜工艺 + 送礼/收藏」卖点，实物演示与材质特写前置", "<b>多规格填充：</b>横版 + 九图宫格；观看时长 1.46→2.5 分"], ["<b>IP 人 + 视频号大场：</b>组织铜文化主题大场，沉淀直播切片分发 5 个自播号主页视频", "<b>短视频挂车：</b>现短视频几乎空白，补齐切片挂车承接多次转化"], []], ["① 品牌力", "P1 建设", "达播 <b>0.01%</b>（仅 ¥2,999）、自播 99.99%，新客触点高度依赖自播与自然流", ["<b>补达播矩阵：</b>现有 5 个自播账号、达播几乎为零，铺设非遗/茶器达人矩阵做拉新", "<b>品类教育：</b>围绕「铜文创 / 茶器 / 非遗」做种草，从直接卖货转「种草 + 直播收割」", "<b>私域沉淀：</b>大场新增收藏 14,352 人，用新客券/会员权益沉淀为复访资产"], ["<b>新客定向 + 低客单链接拉新：</b>排除老客 + 新客出价，投低门槛铜饰品/茶礼小件承接首单", "<b>达播合作：</b>达播 GMV 0.01%→10%+，扩大达人合作面"], []]], "scores": [["广告点击率", 2.55, "%"], ["平均观看时长", 1.46, "分"], ["直播间进房率", 11.08, "%"], ["广告GMV占比", 12.3, "%"], ["加热GMV占比", 1.56, "%"]], "skuFix": [[1, "朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件客厅玄关", "退款 56.6%", "bad", "¥4,980 ｜ GMV 17200.8万(5.91%)", "朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件客厅玄关艺术品高端商务赠礼", "按「品牌 + 非遗工艺 + 材质 + 礼赠/收藏场景」重写，前置材质与规格，剔除泛词堆砌", "补 3:4 竖版主图至 5 张以上：材质/工艺微距 + 实物尺寸参照 + 礼盒/摆放场景 + 鉴定证书角标；详情图补 ≥3 张非重复图"], [2, "朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件客厅玄关", "退款 55.9%", "bad", "¥2,980 ｜ GMV 11998.8万(4.12%)", "朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件客厅玄关艺术品高端商务赠礼", "按「品牌 + 非遗工艺 + 材质 + 礼赠/收藏场景」重写，前置材质与规格，剔除泛词堆砌", "补 3:4 竖版主图至 5 张以上：材质/工艺微距 + 实物尺寸参照 + 礼盒/摆放场景 + 鉴定证书角标；详情图补 ≥3 张非重复图"], [3, "朱炳仁铜【仁彩第四式-福生万物】装饰摆件", "退款 56.6%", "bad", "¥29,800 ｜ GMV 10414.0万(3.58%)", "朱炳仁铜【仁彩第四式-福生万物】装饰摆件", "按「品牌 + 非遗工艺 + 材质 + 礼赠/收藏场景」重写，前置材质与规格，剔除泛词堆砌", "补 3:4 竖版主图至 5 张以上：材质/工艺微距 + 实物尺寸参照 + 礼盒/摆放场景 + 鉴定证书角标；详情图补 ≥3 张非重复图"], [4, "朱炳仁【团花锦绣】茶道斑铜六君子套装中式茶具茶桌装饰茶道", "退款 35.3%", "mid", "¥528 ｜ GMV 9995.6万(3.43%)", "朱炳仁【团花锦绣】茶道斑铜六君子套装中式茶具茶桌装饰茶道配件", "按「品牌 + 非遗工艺 + 材质 + 礼赠/收藏场景」重写，前置材质与规格，剔除泛词堆砌", "补 3:4 竖版主图至 5 张以上：材质/工艺微距 + 实物尺寸参照 + 礼盒/摆放场景 + 鉴定证书角标；详情图补 ≥3 张非重复图"]], "bigsale": [["618基准", 900.4, 169.9, 82.8], ["25双11", 259.9, 7.1, 96.3], ["26双11", 672.6, 122.9, 83.5]], "bigEff": [["成交金额(万)", 1087.0, 805.4, "万", "high"], ["成交人数", 18217, 15871, "", "high"], ["退款率(%)", 48.7, 48.75, "%", "low"], ["直播GMV占比(%)", 82.8, 83.5, "%", "high"], ["活动订单占比(%)", 71.5, 70.9, "%", "high"], ["补贴撬动比(倍)", 13.54, 10.23, "", "high"]], "bigRows": [["直播成交金额", "672.6 万", "自播占比 100.00%"], ["观看人数", "64.21 万", "直播间进房率 14.38%"], ["平均观看时长", "1.50 分", "千人看播成交 10,570 元"], ["直播场次 / 时长", "149 场 / 692.7h", "最高在线 747"], ["商品曝光 / 点击", "41.4万 / 12.3万", "点击成交率 11.8%"], ["广告投流观看占比", "26.2%", "公域 70.1% / 加热 3.0%"], ["广告流量 ROI / 花费", "2.93 / 74.0万", "补贴撬动 10.23倍"]], "subsidyBoost": [["618基准", 13.54], ["26双11", 10.23], ["本期", 0.0]], "subsidyAmt": [["618基准", 57.39], ["26双11", 55.8], ["本期(累计)", 99.07]], "subsidyRows": [["成交金额", "2910.57 万", "-11.48%"], ["用户实付金额", "2811.49 万", "-12.74%"], ["平台券优惠金额", "99.07 万", "+49.93%"], ["达人优惠金额", "0.00", "—"], ["小店金币抵扣", "¥78.15", "—"], ["平台补贴撬动成交比", "0.00 倍", "-16.23%"], ["活动订单成交占比", "40.22%", "+11.87pp"]], "prod": {"supply": {"onSale": 934, "sku": 1471, "new": 101, "active": 1000, "activePrev": 915, "recent": [["12/05-11", 26.16], ["12/12-18", 29.44], ["12/19-25", 23.76]]}, "priceBands": [["¥0-50", 7, 0.75, 0.19, 12], ["¥50-100", 51, 5.46, 1.75, 88], ["¥100-200", 145, 15.52, 12.22, 181], ["¥200-500", 365, 39.08, 20.75, 452], ["¥500-1000", 124, 13.28, 14.46, 123], ["¥1000+", 242, 25.91, 50.62, 144]], "conc": [["TOP5", "本期", 19.72], ["TOP10", "本期", 31.52], ["TOP20", "本期", 47.41]], "grades": [[0, 9, 0.96], [1, 523, 56.0], [2, 265, 28.37], [3, 137, 14.67]], "issues": [["1:1主图", 132], ["商品标题", 109], ["商品参数", 66], ["商品详情图", 62], ["商品短标题", 48]], "refundReasons": [["不想要了", 120038.85, 80.98, 18646], ["买贵了", 7017.53, 4.73, 1146], ["发货太慢", 4841.95, 3.27, 522], ["未使用优惠", 4071.88, 2.75, 686], ["收货信息填错", 3248.39, 2.19, 498], ["地址填错/不方便收货", 1756.4, 1.18, 156], ["款式/尺寸/规格选错", 1300.01, 0.88, 92], ["双方协商一致退款", 1084.25, 0.73, 246]], "badSkus": [["朱炳仁【朴曜壶单壶】寸发标联名雅致中式家用文创茶", 47.24, 72.28, 21.35, "不想要了"], ["朱炳仁铜燃烧的向日葵-天葵纪念熔铜艺术20周年赠", 31.7, 77.24, 26.31, "不想要了"], ["朱炳仁【团花盛绽】紫铜茶礼套装中式家用创意摆件", 46.06, 68.44, 17.5, "不想要了"]], "adAll": {"adGoods": 149, "allGoods": 1000, "goodsPct": 26.28, "adGmv": 276.01, "allGmv": 2910.52, "gmvPct": 18.8, "adOrders": 9139, "allOrders": 53954, "orderPct": 30.74, "adBuyers": 8320, "allBuyers": 41177, "adAov": 331.74, "allAov": 706.83}, "placements": [["微信搜一搜", 64, 7.67, 0.85, 14], ["微信小程序", 130, 2.76, 8.54, 362], ["微信视频号", 156, 3.16, 49.96, 1900], ["微信朋友圈", 162, 2.52, 15.42, 508], ["微信公众号", 153, 1.6, 10.21, 378], ["其他", 70, 2.64, 191.02, 5977]], "chase": [["1", "朱炳仁【团花锦绣】茶道斑铜六君子套装中式茶具茶桌装饰", 99.96, 0.0], ["2", "朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件客厅", 119.99, 0.0], ["3", "朱炳仁【朴曜壶单壶】寸发标联名雅致中式家用文创茶具", 65.36, 0.0], ["4", "朱炳仁铜【团花盛绽茶礼】茶具茶礼套", 64.61, 0.0], ["5", "朱炳仁铜燃烧的向日葵-天葵纪念熔铜艺术20周年赠贵人", 41.04, 0.0]], "catRef": [["家居日用", 50.53], ["珠宝首饰", 48.83], ["厨具", 40.84], ["文玩文创", 55.65]], "highPrice": [23, 934, 2.46, 2.74], "adAllRows": [["成交商品数", "149 个", "1,000 个", "26.28%"], ["实收金额", "276.01 万", "2910.52 万", "18.8%"], ["成交订单", "9,139 单", "53,954 单", "30.74%"], ["成交买家", "8,320 人", "41,177 人", "20.21%"], ["客单价", "¥331.74", "¥706.83", "46.9%"]], "infoRows": [["1:1主图", "132"], ["商品标题", "109"], ["商品参数", "66"], ["商品详情图", "62"], ["商品短标题", "48"]]}};
+const D = {"monthly": [{"m": "08月", "gmv": 496.37, "refund": 44.66, "live": 89.09}, {"m": "09月", "gmv": 456.21, "refund": 50.46, "live": 91.18}, {"m": "10月", "gmv": 480.28, "refund": 49.13, "live": 87.79}, {"m": "11月", "gmv": 934.55, "refund": 53.68, "live": 87.61}, {"m": "12月", "gmv": 543.15, "refund": 53.94, "live": 81.18}], "scene": [["直播间", 2539.47, 87.25, 82.0], ["其他场景", 342.58, 11.77, 15.0], ["店铺主页及达人橱窗", 28.02, 0.96, 1.3], ["短视频", 0.31, 0.01, 1.3], ["公众号文章商品卡片", 0.15, 0.0, 0.01], ["商品分享", 0.03, 0.0, 0.0]], "channel": [["自营", 2910.27, 99.99, 44773, 54017, 50.94], ["合作", 0.3, 0.01, 1, 1, 0.0]], "liveSplit": {"dec": {"period": "2026-12", "gmv": 440.91, "buyers": 7926, "orders": 9114, "refund": 57.26, "selfGmv": 440.61, "selfPct": 99.93, "selfBuyers": 7925, "selfOrders": 9113, "selfRefund": 57.3, "talGmv": 0.3, "talPct": 0.07, "talBuyers": 1, "talOrders": 1, "talRefund": 0.0}, "nov": {"period": "2026-11", "gmv": 818.72, "buyers": 12497, "orders": 14921, "refund": 54.92, "selfGmv": 818.72, "selfPct": 100.0, "selfBuyers": 12497, "selfOrders": 14921, "selfRefund": 54.92, "talGmv": 0.0, "talPct": 0.0, "talBuyers": 0, "talOrders": 0, "talRefund": 0.0}, "all": {"period": "2026-08-01至2026-12-27", "gmv": 2539.47, "buyers": 34824, "orders": 44124, "refund": 52.68, "selfGmv": 2539.17, "selfPct": 99.99, "selfBuyers": 34823, "selfOrders": 44123, "selfRefund": 52.68, "talGmv": 0.3, "talPct": 0.01, "talBuyers": 1, "talOrders": 1, "talRefund": 0.0}}, "funnelAll": [["直播曝光人群", 21204196, 8500000], ["观看 / 进房人群", 2349929, 1200000], ["商品曝光人群", 1497359, 760000], ["商品点击人群", 411866, 200000], ["商品成交人群", 42817, 28000], ["成交订单数", 47539, 31000]], "funnelDec": [["直播曝光人群", 4181287, null], ["观看 / 进房人群", 513402, null], ["商品曝光人群", 323041, null], ["商品点击人群", 100383, null], ["商品成交人群", 9653, null], ["成交订单数", 10649, null]], "funnelRates": {"enter": 11.08, "enterBench": 14.0, "decEnter": 12.28, "expoCtr": 27.51, "expoCtrBench": 27.0, "clickCvr": 10.4, "clickCvrBench": 14.0, "decClickCvr": 9.62, "gpm": 11721.0, "gpmBench": 8400.0, "decGpm": 11081.0, "decAvg": 1.54, "roi": 3.1, "roiBench": 2.4, "decRoi": 3.5}, "benchCmp": [["进房率", 11.08, 14.0, "%"], ["商品曝光点击率", 27.51, 27.0, "%"], ["商品点击成交率", 10.4, 14.0, "%"], ["平均观看时长", 1.46, 1.6, "分"], ["千人看播成交", 11721.0, 8400.0, "元"], ["ROI", 3.1, 2.4, ""]], "decRoomStats": {"cnt": 108, "gmv": 568.88, "avg": 5.27, "ge10": 15, "ge10Pct": 13.9, "ge10GmvPct": 41.8, "ge5": 43, "ge5Pct": 39.8, "ge5GmvPct": 73.8}, "decAcc": [["朱炳仁铜茶器", 24, 214.16, 37.65], ["朱炳仁铜官方店", 23, 175.6, 30.87], ["朱炳仁铜首饰官方店", 29, 117.15, 20.59], ["朱炳仁铜一张茶桌官方号", 22, 46.72, 8.21], ["朱炳仁铜守艺臻选", 10, 15.25, 2.68]], "decTopRooms": [["12-12 19:50", "朱炳仁铜官方店", 41.1, 49263.0, 99226, 8344, 8.41, 5.54, 149], ["12-12 19:57", "朱炳仁铜茶器", 23.28, 31828.0, 113425, 7315, 6.45, 14.54, 195], ["12-22 19:43", "朱炳仁铜茶器", 20.71, 23469.0, 96953, 8825, 9.1, 15.18, 225], ["12-14 18:45", "朱炳仁铜官方店", 20.53, 7120.0, 416040, 28831, 6.93, 10.07, 681], ["12-05 20:42", "朱炳仁铜官方店", 20.27, 18598.0, 147260, 10897, 7.4, 8.68, 181], ["12-19 20:21", "朱炳仁铜官方店", 13.58, 18191.0, 54337, 7467, 13.74, 8.79, 87], ["12-13 19:35", "朱炳仁铜茶器", 12.55, 15992.0, 96897, 7848, 8.1, 19.07, 189], ["12-26 20:09", "朱炳仁铜茶器", 12.5, 23302.0, 48395, 5366, 11.09, 16.86, 92]], "flowFull": [{"name": "直播加热", "watch": 102225, "watchPct": 4.28, "expo": 589226, "click": 25319, "expoCtr": 4.3, "createOrders": 1011, "orderRate": 3.99, "orders": 902, "doneRate": 89.22, "gmv": 41.6, "gmvPct": 1.56, "gpm": 4070.0}, {"name": "公域流量", "watch": 1934350, "watchPct": 80.97, "expo": 16156675, "click": 748521, "expoCtr": 4.63, "createOrders": 37157, "orderRate": 4.96, "orders": 33483, "doneRate": 90.11, "gmv": 2231.85, "gmvPct": 83.76, "gpm": 11538.0}, {"name": "广告投流", "watch": 332867, "watchPct": 13.93, "expo": 4684460, "click": 290863, "expoCtr": 6.21, "createOrders": 13789, "orderRate": 4.74, "orders": 12180, "doneRate": 88.33, "gmv": 327.84, "gmvPct": 12.3, "gpm": 9849.0}, {"name": "私域流量", "watch": 19520, "watchPct": 0.82, "expo": 302623, "click": 14303, "expoCtr": 4.73, "createOrders": 737, "orderRate": 5.15, "orders": 671, "doneRate": 91.04, "gmv": 63.39, "gmvPct": 2.38, "gpm": 32477.0}], "category": [["家居日用", 128969.22, 44.31, 50.53], ["珠宝首饰", 44518.08, 15.3, 48.83], ["厨具", 25329.93, 8.7, 40.84], ["文玩文创", 17014.04, 5.85, 55.65]], "shops": [["朱炳仁铜文运非遗", 1638.08, 56.28, 51.28], ["朱炳仁国非遗", 672.35, 23.1, 52.08], ["朱炳仁铜文创饰品", 600.13, 20.62, 48.69]], "flow": [{"name": "直播加热", "watchPct": 4.28, "gmvPct": 1.56, "bench": 11.0, "gpm": 4070.0, "expo": 589226, "click": 25319, "ctr": 4.3, "orders": 902, "orderRate": 3.99}, {"name": "公域流量", "watchPct": 80.97, "gmvPct": 83.76, "bench": 72.0, "gpm": 11538.0, "expo": 16156675, "click": 748521, "ctr": 4.63, "orders": 33483, "orderRate": 4.96}, {"name": "广告投流", "watchPct": 13.93, "gmvPct": 12.3, "bench": 14.0, "gpm": 9849.0, "expo": 4684460, "click": 290863, "ctr": 6.21, "orders": 12180, "orderRate": 4.74}, {"name": "私域流量", "watchPct": 0.82, "gmvPct": 2.38, "bench": 2.9, "gpm": 32477.0, "expo": 302623, "click": 14303, "ctr": 4.73, "orders": 671, "orderRate": 5.15}], "accounts": [["朱炳仁铜茶器", 934.92, 33.94, 6262195, 580144], ["朱炳仁铜一张茶桌官方号", 660.5, 23.98, 4055153, 492456], ["朱炳仁铜官方店", 550.77, 20.0, 5942694, 478992], ["朱炳仁铜首饰官方店", 528.06, 19.17, 3929582, 732907], ["朱炳仁铜守艺臻选", 80.18, 2.91, 1014572, 65430]], "roomAcc": [["朱炳仁铜茶器", 116, 6262195, 580144, 934.92, 384.9], ["朱炳仁铜一张茶桌官方号", 140, 4055153, 492456, 660.5, 411.1], ["朱炳仁铜官方店", 155, 5942694, 478992, 550.77, 492.2], ["朱炳仁铜首饰官方店", 187, 3929582, 732907, 528.06, 1351.2], ["朱炳仁铜守艺臻选", 52, 1014572, 65430, 80.18, 171.4]], "topRooms": [["朱炳仁铜一张茶桌官方号", "2026-09-20 19:01", 55.42, 46867.0, 116750], ["朱炳仁铜官方店", "2026-11-22 09:20", 52.11, 38335.0, 170146], ["朱炳仁铜茶器", "2026-09-25 20:30", 45.83, 23965.0, 369134], ["钜惠双十二，朱大师空降直播间！！", "2026-12-12 19:50", 41.1, 49263.0, 99226], ["朱炳仁铜首饰官方店", "2026-11-22 08:31", 32.04, 11196.0, 92326], ["朱炳仁铜一张茶桌官方号", "2026-09-12 19:59", 32.04, 29840.0, 151126], ["朱炳仁铜茶器", "2026-11-04 11:15", 30.66, 21805.0, 199818], ["朱炳仁铜茶器", "2026-11-22 22:15", 30.48, 83279.0, 28619], ["朱炳仁铜一张茶桌官方号", "2026-10-09 19:15", 29.0, 56093.0, 48765], ["朱炳仁铜官方店", "2026-08-17 19:04", 26.15, 23195.0, 261637]], "roomMonthly": [["08月", 155, 464.3], ["09月", 125, 447.8], ["10月", 143, 456.8], ["11月", 119, 816.6], ["12月", 108, 568.9]], "roomMonDetail": [["08月", 155, 464.3, 3.0, 545.0, 8.51, 9970.0, 7019], ["09月", 125, 447.8, 3.58, 394.5, 8.23, 14585.0, 5316], ["10月", 143, 456.8, 3.19, 518.1, 11.42, 11217.0, 7831], ["11月", 119, 816.6, 6.86, 687.9, 15.43, 12438.0, 11677], ["12月", 108, 568.9, 5.27, 665.4, 12.28, 11081.0, 8769]], "roomBuckets": [["0 元", 14, 0.0], ["<1 万", 183, 81.2], ["1–5 万", 269, 654.8], ["5–10 万", 113, 765.6], ["≥10 万", 71, 1252.8]], "roomStats": {"cnt": 650, "gmv": 2754.4, "avg": 4.24, "hrs": 2810.9, "expo": 21204196, "enter": 2349929, "enterRate": 11.08, "gpm": 11721.0, "follow": 40612}, "fav": {"total": 29900, "totalChg": "+4.39%", "totalParts": [["店铺首页", 6325, "+16.79%"], ["商品详情", 0, "—"], ["订单详情", 1051, "+0.19%"], ["其他场景", 22500, "+3.15%"]], "new": 1247, "newChg": "+31.30%", "newParts": [["店铺首页", 562, "+41.51%"], ["商品详情", 0, "—"], ["订单详情", -2, "-184.75%"], ["其他场景", 687, "+45.27%"]]}, "cust": {"total": ["¥934.4 万", "+94.6%", "14,605", "+65.5%", "¥639.8"], "new": ["¥620.8 万", "+82.0%", "12,145", "+62.2%", "¥408.2"], "old": ["¥313.6 万", "+125.4%", "2,460", "+84.0%", "¥1274.7"], "adPenNew": 51.5, "adPenOld": 10.5, "repurchase": 6.3, "benchRepurchase": 25.8, "repurchaseAov": 672.6, "silentPool": 94457, "returnCnt": 2460, "returnRate": 2.5, "bidNow": 109.6, "bidSug": 93.6, "gmvGain": 179.9, "wake": [["分层", 0, "回流率", "回流客单价", "广告唤醒比例", "广告回流成交", "当前唤醒成本"], ["交易周期：60-90天", 4360, "5.7%", "¥2167.4", "0.8%", "¥0.2 万", "¥109.6"], ["交易金额：670元以上", 23229, "4.7%", "¥2093.6", "3.0%", "¥1.8 万", "¥109.6"], ["交易周期：90-180天", 26521, "2.2%", "¥1129.3", "10.2%", "¥3.0 万", "¥109.6"], ["交易金额：300-670元", 22949, "2.1%", "¥666.6", "13.1%", "¥3.1 万", "¥109.6"]], "silentCycle": [["合计", 94457, 2460, "2.5%", "10.5%", "¥1274.7"], ["交易周期：0-60天", 7930, 707, "8.2%", "23.5%", "¥1809.4"], ["交易周期：60-90天", 4110, 250, "5.7%", "0.8%", "¥2167.4"], ["交易周期：90-180天", 25933, 588, "2.2%", "10.2%", "¥1129.3"], ["交易周期：180天以上", 56484, 915, "1.6%", "3.3%", "¥711.0"]]}, "prod": {"grades": [[0, 9, 0.96], [1, 523, 56.0], [2, 265, 28.37], [3, 137, 14.67]], "issues": [["1:1主图", 132], ["商品标题", 109], ["商品参数", 66], ["商品详情图", 62], ["商品短标题", 48]], "infoDetail": [["1:1主图", "补充 3:4 竖版主图，商品在推荐场景可获得更多曝光", 131], ["1:1主图", "建议补充主图至5张以上", 65], ["1:1主图", "图片存在商品主体断裂、缺损等展示不全等问题", 4], ["1:1主图", "图片存在文字遮挡问题", 2], ["商品标题", "标题格式存在表述问题，如「材质」信息未置于首位等", 82], ["商品标题", "建议将标题字数优化至15-35个汉字；字符标准：中文、英文、数字可计入字符；符号、空格、表情不得计入字符", 23], ["商品标题", "建议避免关键词重复堆砌；字符标准：中文、英文、数字可计入字符；符号、空格、表情不得计入字符", 7], ["商品参数", "建议补充更多参数，有助于提高转化率", 66], ["商品详情图", "建议补充详情图至3张以上，且避免与主图重复", 62], ["商品短标题", "建议补充短标题；商品主体：即可明确定位商品品类，如“水杯、手机、长裤”等可明确所售卖的商品属性、形态以及本质属性等；而非“好物、百货”等无法明确具体商品的描述", 48]], "reasons": [["不想要了", 120038.85, 80.98, 18646], ["买贵了", 7017.53, 4.73, 1146], ["发货太慢", 4841.95, 3.27, 522], ["未使用优惠", 4071.88, 2.75, 686], ["收货信息填错", 3248.39, 2.19, 498], ["地址填错/不方便收货", 1756.4, 1.18, 156], ["款式/尺寸/规格选错", 1300.01, 0.88, 92], ["双方协商一致退款", 1084.25, 0.73, 246]], "topVideo": [[1, "朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件", 4980.0, 172.0, 0.0], [2, "朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件", 2980.0, 120.0, 0.0], [3, "朱炳仁铜【仁彩第四式-福生万物】装饰摆件", 29800.0, 104.1, 0.0], [4, "朱炳仁【团花锦绣】茶道斑铜六君子套装中式茶具茶桌", 528.0, 100.0, 0.0], [5, "朱炳仁铜[喜相逢·柿柿如意]新中式装饰套装手工茶", 2680.0, 77.8, 0.0], [6, "朱炳仁铜【福运八寸茶洗】加厚茶洗装饰摆件", 780.0, 72.7, 0.0], [7, "朱炳仁铜电镀K金铜合金喜乐果项链红色苹果造型送女", 198.0, 69.7, 0.0], [8, "朱炳仁铜【团花盛绽茶礼】", 1880.0, 68.5, 0.0], [9, "朱炳仁【团花盛绽】紫铜茶礼套装中式家用创意摆件", 4980.0, 67.3, 0.0], [10, "朱炳仁【朴曜壶单壶】寸发标联名雅致中式家用文创茶", 1580.0, 65.4, 0.0], [11, "朱炳仁铜【团花盛绽茶礼】茶具茶礼套", 1881.0, 64.6, 0.0], [12, "朱炳仁 铜项链 镀K金【向阳花开花丝版】中式轻奢", 328.0, 53.1, 0.06], [13, "朱炳仁 黄铜镀金吊坠 【向阳花开-花丝版吊坠】秋", 397.0, 50.0, 0.0], [14, "朱炳仁铜电镀K金喜乐果项链红色苹果圣诞节送礼铜合", 198.0, 47.5, 0.08], [15, "朱炳仁[华贵天成 缠枝梅瓶]装饰摆件", 2980.0, 43.2, 0.0], [16, "朱炳仁[富贵长春] 桌面摆件高档装饰摆件", 1780.0, 42.7, 0.0], [17, "朱炳仁铜电镀K金喜乐果项链红色苹果圣诞节送礼铜合", 198.0, 41.5, 0.0], [18, "朱炳仁铜燃烧的向日葵-天葵纪念熔铜艺术20周年赠", 29800.0, 41.0, 0.0], [19, "朱炳仁[福象升平]大象高档摆件家居客厅办公桌摆放", 1580.0, 40.3, 0.0], [20, "朱炳仁【朴曜壶套装】寸发标联名雅致中式家用手工高", 980.0, 38.5, 0.0]], "topVideoZero": 18, "badSkus": [["朱炳仁【朴曜壶单壶】寸发标联名雅致中式家用文创茶具", 47.24, 72.28, 21.35], ["朱炳仁铜燃烧的向日葵-天葵纪念熔铜艺术20周年赠贵人", 31.7, 77.24, 26.31], ["朱炳仁【团花盛绽】紫铜茶礼套装中式家用创意摆件", 46.06, 68.44, 17.5]], "priceBands": [["¥0-50", 7, 0.75, 0.19, 12], ["¥50-100", 51, 5.46, 1.75, 88], ["¥100-200", 145, 15.52, 12.22, 181], ["¥200-500", 365, 39.08, 20.75, 452], ["¥500-1000", 124, 13.28, 14.46, 123], ["¥1000+", 242, 25.91, 50.62, 144]], "conc": [["TOP5", 19.72], ["TOP10", 31.52], ["TOP20", 47.41]], "placements": [["微信搜一搜", 64, 7.67, 0.85, 14], ["微信小程序", 130, 2.76, 8.54, 362], ["微信视频号", 156, 3.16, 49.96, 1900], ["微信朋友圈", 162, 2.52, 15.42, 508], ["微信公众号", 153, 1.6, 10.21, 378], ["其他", 70, 2.64, 191.02, 5977]], "chase": [["朱炳仁【团花锦绣】茶道斑铜六君子套装中式茶具茶桌装饰", 99.96, 0.0], ["朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件客厅", 119.99, 0.0], ["朱炳仁【朴曜壶单壶】寸发标联名雅致中式家用文创茶具", 65.36, 0.0], ["朱炳仁铜【团花盛绽茶礼】茶具茶礼套", 64.61, 0.0], ["朱炳仁铜燃烧的向日葵-天葵纪念熔铜艺术20周年赠贵人", 41.04, 0.0]], "adAll": {"adGoods": 149, "allGoods": 1000, "goodsPct": 26.28, "adGmv": 276.01, "allGmv": 2910.52, "gmvPct": 18.8, "adOrders": 9139, "allOrders": 53954, "orderPct": 30.74, "adBuyers": 8320, "allBuyers": 41177, "adAov": 331.74, "allAov": 706.83, "compGmv": 1468.49, "compGoods": 567, "adDays": 56, "allDays": 149, "directPct": 9.48}, "supply": {"onShelf": 934, "sku": 1471, "newSku": 101, "active": 1000, "weekly": [["12-05", 236, 902, 26.16], ["12-12", 267, 907, 29.44], ["12-19", 225, 947, 23.76], ["12-26", 91, 934, 9.74]]}, "l3": [{"parent": "家居日用", "label": "家装软饰 / 装饰摆件", "path": "家居日用 / 家装软饰 / 装饰摆件", "onShelf": 493, "active": 328, "gmv": 1186.44, "pct": 40.76, "orders": 12339, "aov": 956.0, "refund": 51.46}, {"parent": "厨具", "label": "水具酒具 / 水具", "path": "厨具 / 水具酒具 / 水具", "onShelf": 46, "active": 49, "gmv": 231.67, "pct": 7.96, "orders": 4587, "aov": 504.0, "refund": 43.68}, {"parent": "珠宝首饰", "label": "其他镀金 / 项链", "path": "珠宝首饰 / 其他镀金 / 项链", "onShelf": 21, "active": 22, "gmv": 155.17, "pct": 5.33, "orders": 5213, "aov": 296.0, "refund": 48.33}, {"parent": "珠宝首饰", "label": "其他镀金 / 吊坠", "path": "珠宝首饰 / 其他镀金 / 吊坠", "onShelf": 28, "active": 27, "gmv": 104.17, "pct": 3.58, "orders": 2591, "aov": 401.0, "refund": 46.54}, {"parent": "文玩文创", "label": "文创用品 / 文化创意茶具", "path": "文玩文创 / 文创用品 / 文化创意茶具", "onShelf": 6, "active": 6, "gmv": 90.56, "pct": 3.11, "orders": 924, "aov": 980.0, "refund": 66.06}, {"parent": "珠宝首饰", "label": "时尚饰品 / 项链", "path": "珠宝首饰 / 时尚饰品 / 项链", "onShelf": 64, "active": 57, "gmv": 70.21, "pct": 2.41, "orders": 2514, "aov": 273.0, "refund": 46.6}, {"parent": "家居日用", "label": "家装软饰 / 创意家居", "path": "家居日用 / 家装软饰 / 创意家居", "onShelf": 53, "active": 59, "gmv": 63.08, "pct": 2.17, "orders": 4195, "aov": 149.0, "refund": 29.82}, {"parent": "家居日用", "label": "保暖 / 防护", "path": "家居日用 / 生活日用 / 保暖/防护", "onShelf": 1, "active": 2, "gmv": 39.13, "pct": 1.34, "orders": 1108, "aov": 353.0, "refund": 56.35}, {"parent": "珠宝首饰", "label": "时尚饰品 / 胸饰", "path": "珠宝首饰 / 时尚饰品 / 胸饰", "onShelf": 6, "active": 9, "gmv": 31.53, "pct": 1.08, "orders": 1496, "aov": 211.0, "refund": 50.24}, {"parent": "珠宝首饰", "label": "时尚饰品 / 吊坠", "path": "珠宝首饰 / 时尚饰品 / 吊坠", "onShelf": 25, "active": 21, "gmv": 29.89, "pct": 1.03, "orders": 808, "aov": 368.0, "refund": 54.29}, {"parent": "文玩文创", "label": "文化创意挂件 / 钥匙扣", "path": "文玩文创 / 文创用品 / 文化创意挂件/钥匙扣", "onShelf": 18, "active": 19, "gmv": 25.05, "pct": 0.86, "orders": 1259, "aov": 199.0, "refund": 37.05}, {"parent": "厨具", "label": "咖啡具 / 咖啡杯", "path": "厨具 / 咖啡具 / 咖啡杯", "onShelf": 9, "active": 8, "gmv": 21.51, "pct": 0.74, "orders": 709, "aov": 303.0, "refund": 10.43}, {"parent": "文玩文创", "label": "陶瓷 / 茶道器具", "path": "文玩文创 / 陶瓷 / 茶道器具", "onShelf": 9, "active": 7, "gmv": 20.07, "pct": 0.69, "orders": 394, "aov": 508.0, "refund": 40.87}, {"parent": "文玩文创", "label": "铜器 / 铜壶", "path": "文玩文创 / 铜器 / 铜壶", "onShelf": 9, "active": 5, "gmv": 17.49, "pct": 0.6, "orders": 139, "aov": 1258.0, "refund": 59.11}, {"parent": "珠宝首饰", "label": "其他镀金 / 耳饰", "path": "珠宝首饰 / 其他镀金 / 耳饰", "onShelf": 6, "active": 8, "gmv": 15.51, "pct": 0.53, "orders": 326, "aov": 419.0, "refund": 57.72}, {"parent": "珠宝首饰", "label": "手链 / 脚链", "path": "珠宝首饰 / 时尚饰品 / 手链/脚链", "onShelf": 66, "active": 58, "gmv": 14.41, "pct": 0.49, "orders": 410, "aov": 344.0, "refund": 49.89}, {"parent": "文玩文创", "label": "文创用品 / 文化创意摆件", "path": "文玩文创 / 文创用品 / 文化创意摆件", "onShelf": 8, "active": 5, "gmv": 14.04, "pct": 0.48, "orders": 558, "aov": 251.0, "refund": 43.57}, {"parent": "珠宝首饰", "label": "其他镀金 / 手镯", "path": "珠宝首饰 / 其他镀金 / 手镯", "onShelf": 4, "active": 6, "gmv": 8.92, "pct": 0.31, "orders": 126, "aov": 708.0, "refund": 62.21}, {"parent": "珠宝首饰", "label": "手链 / 脚链", "path": "珠宝首饰 / 其他镀金 / 手链/脚链", "onShelf": 8, "active": 14, "gmv": 7.63, "pct": 0.26, "orders": 189, "aov": 404.0, "refund": 53.7}, {"parent": "珠宝首饰", "label": "时尚饰品 / 耳饰", "path": "珠宝首饰 / 时尚饰品 / 耳饰", "onShelf": 23, "active": 25, "gmv": 4.5, "pct": 0.15, "orders": 143, "aov": 304.0, "refund": 48.84}, {"parent": "珠宝首饰", "label": "其他镀金 / 胸饰", "path": "珠宝首饰 / 其他镀金 / 胸饰", "onShelf": 2, "active": 3, "gmv": 2.56, "pct": 0.09, "orders": 124, "aov": 207.0, "refund": 31.99}, {"parent": "文玩文创", "label": "文创用品 / 文化创意胸针", "path": "文玩文创 / 文创用品 / 文化创意胸针", "onShelf": 2, "active": 2, "gmv": 2.21, "pct": 0.08, "orders": 119, "aov": 184.0, "refund": 28.93}, {"parent": "服饰内衣", "label": "服饰配件 / 钥匙扣", "path": "服饰内衣 / 服饰配件 / 钥匙扣", "onShelf": 3, "active": 3, "gmv": 1.06, "pct": 0.04, "orders": 120, "aov": 83.0, "refund": 31.07}, {"parent": "家居日用", "label": "生活日用 / 打火机及配件", "path": "家居日用 / 生活日用 / 打火机及配件", "onShelf": 2, "active": 2, "gmv": 0.64, "pct": 0.02, "orders": 16, "aov": 399.0, "refund": 37.5}, {"parent": "文玩文创", "label": "笔筒 / 笔具", "path": "文玩文创 / 文房用品 / 笔/笔筒/笔具", "onShelf": 2, "active": 3, "gmv": 0.39, "pct": 0.01, "orders": 4, "aov": 980.0, "refund": 40.28}, {"parent": "电脑、办公", "label": "文具 / 笔类", "path": "电脑、办公 / 文具 / 笔类", "onShelf": 1, "active": 4, "gmv": 0.37, "pct": 0.01, "orders": 18, "aov": 208.0, "refund": 20.89}, {"parent": "珠宝首饰", "label": "其他镀金 / 饰品配件", "path": "珠宝首饰 / 其他镀金 / 饰品配件", "onShelf": 1, "active": 1, "gmv": 0.28, "pct": 0.01, "orders": 7, "aov": 398.0, "refund": 42.86}, {"parent": "珠宝首饰", "label": "其他镀金 / 戒指", "path": "珠宝首饰 / 其他镀金 / 戒指", "onShelf": 1, "active": 1, "gmv": 0.25, "pct": 0.01, "orders": 11, "aov": 228.0, "refund": 45.45}, {"parent": "家居日用", "label": "家装软饰 / 印刷装饰字画", "path": "家居日用 / 家装软饰 / 印刷装饰字画", "onShelf": 4, "active": 2, "gmv": 0.21, "pct": 0.01, "orders": 3, "aov": 699.0, "refund": 0.0}, {"parent": "文玩文创", "label": "文玩杂项 / 漆器", "path": "文玩文创 / 文玩杂项 / 漆器", "onShelf": 2, "active": 2, "gmv": 0.21, "pct": 0.01, "orders": 6, "aov": 349.0, "refund": 14.29}, {"parent": "家居日用", "label": "收纳用品 / 收纳箱", "path": "家居日用 / 收纳用品 / 收纳箱", "onShelf": 1, "active": 1, "gmv": 0.2, "pct": 0.01, "orders": 2, "aov": 999.0, "refund": 0.0}, {"parent": "珠宝首饰", "label": "时尚饰品 / 戒指", "path": "珠宝首饰 / 时尚饰品 / 戒指", "onShelf": 2, "active": 2, "gmv": 0.17, "pct": 0.01, "orders": 6, "aov": 286.0, "refund": 69.38}, {"parent": "文玩文创", "label": "紫砂 / 紫砂壶", "path": "文玩文创 / 紫砂 / 紫砂壶", "onShelf": 1, "active": 1, "gmv": 0.07, "pct": 0.0, "orders": 1, "aov": 699.0, "refund": 100.0}, {"parent": "厨具", "label": "酒杯 / 酒具", "path": "厨具 / 水具酒具 / 酒杯/酒具", "onShelf": 0, "active": 1, "gmv": 0.06, "pct": 0.0, "orders": 2, "aov": 297.0, "refund": 33.33}, {"parent": "厨具", "label": "刀剪菜板 / 剪刀", "path": "厨具 / 刀剪菜板 / 剪刀", "onShelf": 2, "active": 1, "gmv": 0.06, "pct": 0.0, "orders": 11, "aov": 59.0, "refund": 0.0}, {"parent": "文玩文创", "label": "文创用品 / 文化创意毛绒玩偶", "path": "文玩文创 / 文创用品 / 文化创意毛绒玩偶", "onShelf": 1, "active": 2, "gmv": 0.05, "pct": 0.0, "orders": 4, "aov": 128.0, "refund": 46.2}, {"parent": "汽摩电动", "label": "汽车装饰 / 挂件", "path": "汽摩电动 / 汽车装饰 / 挂件", "onShelf": 1, "active": 1, "gmv": 0.03, "pct": 0.0, "orders": 2, "aov": 159.0, "refund": 0.0}, {"parent": "玩具乐器", "label": "毛绒 / 布艺", "path": "玩具乐器 / 毛绒布艺 / 毛绒/布艺", "onShelf": 0, "active": 1, "gmv": 0.01, "pct": 0.0, "orders": 1, "aov": 99.0, "refund": 0.0}, {"parent": "珠宝首饰", "label": "时尚饰品 / 饰品配件", "path": "珠宝首饰 / 时尚饰品 / 饰品配件", "onShelf": 1, "active": 0, "gmv": 0.0, "pct": 0.0, "orders": 0, "aov": 0.0, "refund": 0.0}, {"parent": "电脑、办公", "label": "本册 / 便签", "path": "电脑、办公 / 文具 / 本册/便签", "onShelf": 1, "active": 0, "gmv": 0.0, "pct": 0.0, "orders": 0, "aov": 0.0, "refund": 0.0}, {"parent": "汽摩电动", "label": "汽车装饰 / 香水", "path": "汽摩电动 / 汽车装饰 / 香水", "onShelf": 1, "active": 0, "gmv": 0.0, "pct": 0.0, "orders": 0, "aov": 0.0, "refund": 0.0}], "cat1": [["家居日用", 554, 394, 1289.69, 44.31, 50.53], ["珠宝首饰", 258, 254, 445.18, 15.3, 48.83], ["厨具", 57, 59, 253.3, 8.7, 40.84], ["文玩文创", 58, 52, 170.14, 5.85, 55.65], ["服饰内衣", 3, 3, 1.06, 0.04, 31.07], ["电脑、办公", 2, 4, 0.37, 0.01, 20.89], ["汽摩电动", 2, 1, 0.03, 0.0, 0.0], ["玩具乐器", 0, 1, 0.01, 0.0, 0.0]], "topGoods": [{"rank": 1, "title": "朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件客厅玄关艺术品高端商务赠礼", "price": 4980.0, "gmv": 172.0, "pct": 5.91, "orders": 812, "refund": 56.59, "livePct": 97.72, "videoPct": 0.0, "otherPct": 2.28, "tag": "收藏/商务礼", "month": "大场·茶礼", "img": "prod_imgs/zbr_top_01.jpg"}, {"rank": 2, "title": "朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件客厅玄关艺术品高端商务赠礼", "price": 2980.0, "gmv": 120.0, "pct": 4.12, "orders": 578, "refund": 55.94, "livePct": 90.59, "videoPct": 0.0, "otherPct": 9.41, "tag": "收藏/商务礼", "month": "大场·茶礼", "img": "prod_imgs/zbr_top_02.jpg"}, {"rank": 3, "title": "朱炳仁铜【仁彩第四式-福生万物】装饰摆件", "price": 29800.0, "gmv": 104.1, "pct": 3.58, "orders": 73, "refund": 56.64, "livePct": 100.0, "videoPct": 0.0, "otherPct": 0.0, "tag": "收藏/商务礼", "month": "全年·纪念/商务", "img": "prod_imgs/zbr_top_03.jpg"}, {"rank": 4, "title": "朱炳仁【团花锦绣】茶道斑铜六君子套装中式茶具茶桌装饰茶道配件", "price": 528.0, "gmv": 100.0, "pct": 3.43, "orders": 2260, "refund": 35.29, "livePct": 90.33, "videoPct": 0.0, "otherPct": 9.67, "tag": "茶器茶礼", "month": "大场·茶礼", "img": "prod_imgs/zbr_top_04.jpg"}, {"rank": 5, "title": "朱炳仁铜[喜相逢·柿柿如意]新中式装饰套装手工茶器摆件客厅茶室陈列", "price": 2680.0, "gmv": 77.8, "pct": 2.67, "orders": 276, "refund": 53.14, "livePct": 93.72, "videoPct": 0.0, "otherPct": 6.28, "tag": "家居摆件", "month": "常青·日销", "img": "prod_imgs/zbr_top_05.jpg"}, {"rank": 6, "title": "朱炳仁铜【福运八寸茶洗】加厚茶洗装饰摆件", "price": 780.0, "gmv": 72.7, "pct": 2.5, "orders": 1408, "refund": 36.91, "livePct": 94.1, "videoPct": 0.0, "otherPct": 5.9, "tag": "茶器茶礼", "month": "大场·茶礼", "img": "prod_imgs/zbr_top_06.jpg"}, {"rank": 7, "title": "朱炳仁铜电镀K金铜合金喜乐果项链红色苹果造型送女友创意 祝你平安", "price": 198.0, "gmv": 69.7, "pct": 2.39, "orders": 3408, "refund": 52.51, "livePct": 93.86, "videoPct": 0.0, "otherPct": 6.14, "tag": "节点礼赠", "month": "常青·日销", "img": "prod_imgs/zbr_top_07.jpg"}, {"rank": 8, "title": "朱炳仁铜【团花盛绽茶礼】", "price": 1880.0, "gmv": 68.5, "pct": 2.35, "orders": 346, "refund": 61.6, "livePct": 98.47, "videoPct": 0.0, "otherPct": 1.53, "tag": "茶器茶礼", "month": "大场·茶礼", "img": "prod_imgs/zbr_top_08.jpg"}, {"rank": 9, "title": "朱炳仁【团花盛绽】紫铜茶礼套装中式家用创意摆件", "price": 4980.0, "gmv": 67.3, "pct": 2.31, "orders": 354, "refund": 68.44, "livePct": 94.13, "videoPct": 0.0, "otherPct": 5.87, "tag": "茶器茶礼", "month": "大场·茶礼", "img": "prod_imgs/zbr_top_09.jpg"}, {"rank": 10, "title": "朱炳仁【朴曜壶单壶】寸发标联名雅致中式家用文创茶具", "price": 1580.0, "gmv": 65.4, "pct": 2.25, "orders": 639, "refund": 72.28, "livePct": 97.66, "videoPct": 0.0, "otherPct": 2.34, "tag": "茶器茶礼", "month": "常青·日销", "img": "prod_imgs/zbr_top_10.jpg"}, {"rank": 11, "title": "朱炳仁铜【团花盛绽茶礼】茶具茶礼套", "price": 1881.0, "gmv": 64.6, "pct": 2.22, "orders": 330, "refund": 59.26, "livePct": 93.6, "videoPct": 0.0, "otherPct": 6.4, "tag": "茶器茶礼", "month": "大场·茶礼", "img": "prod_imgs/zbr_top_11.jpg"}, {"rank": 12, "title": "朱炳仁 铜项链 镀K金【向阳花开花丝版】中式轻奢女士精致吊坠首饰", "price": 328.0, "gmv": 53.1, "pct": 1.83, "orders": 1511, "refund": 48.81, "livePct": 76.57, "videoPct": 0.06, "otherPct": 23.37, "tag": "常规款", "month": "常青·日销", "img": "prod_imgs/zbr_top_12.jpg"}, {"rank": 13, "title": "朱炳仁 黄铜镀金吊坠 【向阳花开-花丝版吊坠】秋季轻奢毛衣链精致项链", "price": 397.0, "gmv": 50.0, "pct": 1.72, "orders": 1210, "refund": 54.49, "livePct": 96.34, "videoPct": 0.0, "otherPct": 3.66, "tag": "季节场景", "month": "9–10月·秋季", "img": "prod_imgs/zbr_top_13.jpg"}, {"rank": 14, "title": "朱炳仁铜电镀K金喜乐果项链红色苹果圣诞节送礼铜合金造型送女友", "price": 198.0, "gmv": 47.5, "pct": 1.63, "orders": 2289, "refund": 42.69, "livePct": 92.87, "videoPct": 0.08, "otherPct": 7.05, "tag": "节点礼赠", "month": "12月·圣诞节点", "img": "prod_imgs/zbr_top_14.jpg"}, {"rank": 15, "title": "朱炳仁[华贵天成 缠枝梅瓶]装饰摆件", "price": 2980.0, "gmv": 43.2, "pct": 1.48, "orders": 138, "refund": 37.93, "livePct": 94.48, "videoPct": 0.0, "otherPct": 5.52, "tag": "家居摆件", "month": "常青·日销", "img": "prod_imgs/zbr_top_15.jpg"}, {"rank": 16, "title": "朱炳仁[富贵长春] 桌面摆件高档装饰摆件", "price": 1780.0, "gmv": 42.7, "pct": 1.47, "orders": 223, "refund": 53.33, "livePct": 98.33, "videoPct": 0.0, "otherPct": 1.67, "tag": "家居摆件", "month": "常青·日销", "img": "prod_imgs/zbr_top_16.jpg"}, {"rank": 17, "title": "朱炳仁铜电镀K金喜乐果项链红色苹果圣诞节送礼铜合金造型送女友创意", "price": 198.0, "gmv": 41.5, "pct": 1.43, "orders": 2034, "refund": 45.18, "livePct": 87.84, "videoPct": 0.0, "otherPct": 12.16, "tag": "节点礼赠", "month": "12月·圣诞节点", "img": "prod_imgs/zbr_top_17.jpg"}, {"rank": 18, "title": "朱炳仁铜燃烧的向日葵-天葵纪念熔铜艺术20周年赠贵人", "price": 29800.0, "gmv": 41.0, "pct": 1.41, "orders": 13, "refund": 77.24, "livePct": 100.0, "videoPct": 0.0, "otherPct": 0.0, "tag": "收藏/商务礼", "month": "全年·纪念/商务", "img": "prod_imgs/zbr_top_18.jpg"}, {"rank": 19, "title": "朱炳仁[福象升平]大象高档摆件家居客厅办公桌摆放玄关酒柜", "price": 1580.0, "gmv": 40.3, "pct": 1.38, "orders": 167, "refund": 55.29, "livePct": 96.86, "videoPct": 0.0, "otherPct": 3.14, "tag": "家居摆件", "month": "常青·日销", "img": "prod_imgs/zbr_top_19.jpg"}, {"rank": 20, "title": "朱炳仁【朴曜壶套装】寸发标联名雅致中式家用手工高档泡茶壶茶具", "price": 980.0, "gmv": 38.5, "pct": 1.32, "orders": 371, "refund": 60.05, "livePct": 99.75, "videoPct": 0.0, "otherPct": 0.25, "tag": "茶器茶礼", "month": "常青·日销", "img": "prod_imgs/zbr_top_20.jpg"}], "adInvest": 169, "adRate": 18.09}, "bigsale": [["618基准", 900.4, 169.9, 82.8], ["25双11", 259.9, 7.1, 96.3], ["26双11", 672.6, 122.9, 83.5]], "bigEff": [["成交金额(万)", 1087.0, 805.4, "万", "high"], ["成交人数", 18217, 15871, "", "high"], ["退款率(%)", 48.7, 48.75, "%", "low"], ["直播GMV占比(%)", 82.8, 83.5, "%", "high"], ["活动订单占比(%)", 71.5, 70.9, "%", "high"], ["补贴撬动比(倍)", 13.54, 10.23, "", "high"]], "bigRows": [["直播成交金额", "672.6 万", "自播占比 100.00%"], ["观看人数", "64.21 万", "进房率 14.38%"], ["平均观看时长", "1.50 分", "千人看播成交 10,570 元"], ["直播场次 / 时长", "149 场 / 692.7h", "最高在线 747"], ["广告流量 ROI / 花费", "2.93 / 74.0万", "补贴撬动 10.23倍"]], "subsidyBoost": [["618基准", 13.54], ["26双11", 10.23], ["本期", 11.82]], "subsidyAmt": [["618基准", 57.39], ["26双11", 55.8], ["本期(累计)", 99.07]], "subsidyRows": [["成交金额", "2910.57 万", "-11.48%"], ["用户实付金额", "2811.49 万", "-12.74%"], ["平台券优惠金额", "99.07 万", "+49.93%"], ["平台补贴撬动成交比", "11.82 倍", "-16.23%"], ["活动订单成交占比", "40.22%", "+11.87pp"]], "scores": [["广告点击率", 2.55, "%"], ["平均观看时长", 1.46, "分"], ["直播间进房率", 11.08, "%"], ["广告GMV占比", 12.3, "%"], ["加热GMV占比", 1.56, "%"]], "skuFix": [[1, "朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件客厅玄关", "退款 56.6%", "bad", "¥4,980 ｜ GMV 172.0万(5.91%)", "朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件客厅玄关艺术品高端商务赠礼", "按「品牌 + 非遗工艺 + 材质 + 礼赠/收藏场景」重写，前置材质与规格", "补 3:4 竖版主图 ≥5 张：材质/工艺微距 + 尺寸参照 + 礼盒/摆放场景 + 鉴定凭证；详情图 ≥3 张"], [2, "朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件客厅玄关", "退款 55.9%", "bad", "¥2,980 ｜ GMV 120.0万(4.12%)", "朱炳仁·铜[飞天莲华茶礼套装]新中式家居装饰摆件客厅玄关艺术品高端商务赠礼", "按「品牌 + 非遗工艺 + 材质 + 礼赠/收藏场景」重写，前置材质与规格", "补 3:4 竖版主图 ≥5 张：材质/工艺微距 + 尺寸参照 + 礼盒/摆放场景 + 鉴定凭证；详情图 ≥3 张"], [3, "朱炳仁铜【仁彩第四式-福生万物】装饰摆件", "退款 56.6%", "bad", "¥29,800 ｜ GMV 104.1万(3.58%)", "朱炳仁铜【仁彩第四式-福生万物】装饰摆件", "按「品牌 + 非遗工艺 + 材质 + 礼赠/收藏场景」重写，前置材质与规格", "补 3:4 竖版主图 ≥5 张：材质/工艺微距 + 尺寸参照 + 礼盒/摆放场景 + 鉴定凭证；详情图 ≥3 张"], [4, "朱炳仁【团花锦绣】茶道斑铜六君子套装中式茶具茶桌装饰茶道", "退款 35.3%", "mid", "¥528 ｜ GMV 100.0万(3.43%)", "朱炳仁【团花锦绣】茶道斑铜六君子套装中式茶具茶桌装饰茶道配件", "按「品牌 + 非遗工艺 + 材质 + 礼赠/收藏场景」重写，前置材质与规格", "补 3:4 竖版主图 ≥5 张：材质/工艺微距 + 尺寸参照 + 礼盒/摆放场景 + 鉴定凭证；详情图 ≥3 张"]], "bp": {"win": "2026-11-29 ~ 2026-12-05", "spend": 14466, "spendPrev": 35568, "spendChg": "-59.3%", "score": "15/32", "scorePct": 47, "scorePrev": 59, "scoreCmp": [["产品力", 58, 33], ["基建力", 70, 80], ["素材力", 10, 70], ["综合投放", 47, 59]], "matRatio": [["CTR 1.95% vs 4.05%", 48], ["播放时长 5.26s vs 11.97s", 44], ["直播进播率 1.26% vs 2.80%", 45], ["主页视频投放", 0]], "matTotal": 114, "matTagged": 69, "top5Hit": 60.0, "spendHit": 62.9, "ownScripts": [["1", "提供优惠促销 | 实物演示 | 行动号召", "28.7%", "14", "✓"], ["2", "提供优惠促销 | 实物演示 | 未标", "20.9%", "7", "✗"], ["3", "提供优惠促销 | 实物演示 | 提供优惠促销", "19.7%", "20", "✓"], ["4", "未标 | 实物演示 | 行动号召", "10.4%", "2", "✓"], ["5", "免费使用 | 实物演示 | 提供优惠促销", "5.8%", "2", "✗"]], "benchScripts": [["1", "问题解决 | 实物演示 | 行动号召", "12.7%", "131", "—"], ["2", "大众口碑 | 实物演示 | 行动号召", "9.3%", "70", "—"], ["3", "提供优惠促销 | 实物演示 | 行动号召", "9.0%", "74", "✓"], ["4", "未标 | 实物演示 | 行动号召", "8.5%", "119", "✓"], ["5", "问题解决 | 实物演示 | 提供优惠促销", "6.9%", "72", "—"], ["6", "未标 | 实物演示 | 提供优惠促销", "5.7%", "58", "—"], ["7", "提供优惠促销 | 实物演示 | 提供优惠促销", "5.6%", "70", "✓"], ["8", "权威证言 | 实物演示 | 未标", "4.1%", "17", "—"], ["9", "行动号召 | 实物演示 | 行动号召", "3.5%", "69", "—"], ["10", "问题解决 | 实物演示 | 问题解决", "3.2%", "75", "—"]]}, "todo": [["② 商品力", "P0 立即", "<b>一环底盘质量：</b>退款率 12月 <b>53.94%</b>（行业 28%）、「不想要了」占 80.98%；<b>二环转化：</b>12月点击成交率仅 <b>9.62%</b>，高客单直播冲动单叠加信息展示不足", ["<b>高退款 SKU 专项：</b>燃烧的向日葵 77.24%、朴曜壶单壶 72.28%、团花盛绽紫铜茶礼 68.44% → 详情页前置材质/尺寸参照/礼盒场景与鉴定凭证", "<b>信息质量治理：</b>补 3:4 竖版主图 131 品、标题前置材质 82 品、参数 66 品、详情图 62 品，压降预期落差", "<b>2027 爆款日历新品排期：</b>用低退款茶器线（六君子 ¥528、茶洗 ¥780）做小规格礼盒，降低 TOP1 ¥4,980 茶礼（退款 56.6%）单品依赖"], ["<b>退货 OG + 追投：</b>流量侧过滤高退货人群；追投「高全域低广告」品，低退款品（茶洗 36.9%、六君子 35.3%）开托管放量", "<b>短视频挂车补位：</b>TOP20 中 18 品短视频成交占比 0%，先选低退款中客单品跑通挂车"], []], ["④ 投放力", "P0 横切", "<b>三环效率错配：</b>公域产 83.76% GMV，广告 12.30%、加热仅 1.56%（千人看播成交 4,070、点击下单率 3.99% 双低）；12月投放 take rate 由 9.11% 降至 5.85%、ROI 升至 3.50", ["<b>大场预算预排：</b>12月 TOP8 场次中 5 场集中在双十二窗口，围绕节令大场提前排预算与货盘，避免日均投放大起大落", "<b>新客出价调整：</b>建议 ¥109.6 下调至 <b>¥93.6</b>（新客 12 个月 LTV ¥351.3），测算 12 个月 GMV +179.9 万"], ["<b>守 ROI 回补广告 + 加热提效：</b>在 ROI 3.50 基础上适度回补广告花费；加热只投 ≥10 万高转化场次与预热短视频，做人群×素材 A/B 后再放量", "<b>基建补齐 + 口径补数：</b>补单品/多品 4+M（0/2）、一键起量（0.52 倍大盘）、账户均广告数（0.26 倍）；补 ADQ 单独花费与 ROI 口径"], []], ["③ 内容力", "P0 建设", "<b>一环场景短板：</b>短视频 0.01%、店铺主页及达人橱窗 0.96%；<b>二环漏斗：</b>曝光→进房 12.28% 为最大漏口；<b>标品诊断：</b>主页视频投放 0/2、CTR 1.95% vs 大盘 4.05%", ["<b>主页视频挂车建设：</b>从 12月 TOP 场次与「网红爆款 新品发布」脚本切片，每场切 3–5 条短视频挂车，补货找人入口", "<b>大场脚本沉淀：</b>复制双十二「朱大师空降」IP + 茶器「新品发布」高点击成交率（14.54%–15.18%）脚本，开场改「问题解决/权威证言」"], ["<b>进房钩子 + 原生投放：</b>优化直播封面/开场前 3 分钟钩子抬进房率，补齐主页视频原生投放（0/2）与加热预热素材"], []], ["① 品牌力", "P1 建设", "<b>三环私域错配：</b>私域千人看播成交 32,477、点击下单率 5.15% 均最高，但观看仅 0.82%、企微授权 0；<b>一环收藏：</b>商品详情收藏 0；新客月复购 6.3% 仅行业 1/4", ["<b>收藏与粉丝资产：</b>商品详情补材质工艺+尺寸参照+礼盒场景把收藏入口从 0 拉起，店铺主页承接关注与粉丝积累", "<b>老客唤醒分层：</b>沉默老客池 94,457 人、回流 2.5%；优先 60–90 天分层（ROI <b>8.81</b>、回流客单 ¥2,167.4）"], ["<b>私域扩量 + 资产授权：</b>开企微承接高客单咨询与老客召回，把私域高 GPM 转化为规模；补齐 3 个未授权视频号与 3 个未授权小店"], []]], "funnelDecConv": [["曝光 → 进房", "进房率", 12.28, "直播曝光人群 → 观看 / 进房人群"], ["进房 → 商品曝光", "商品曝光率", 62.92164814317046, "观看人群 → 商品曝光人群"], ["商品曝光 → 商品点击", "曝光点击率", 31.07, "商品曝光人群 → 商品点击人群"], ["商品点击 → 商品成交", "点击成交率", 9.62, "商品点击人群 → 商品成交人群"], ["成交人群 → 成交订单", "人均订单数", 1.1031803584377913, "商品成交人群 → 成交订单数"]], "takeRate": {"dec": 5.85, "nov": 9.11, "all": 4.96, "delta": -3.26, "coupon": 3.4, "netDec": 250.2}, "ov12": {"gmv": 543.15, "gmvNov": 934.55, "gmvD": 20.12, "gmvNovD": 31.15, "mom": -35.4, "ref": 53.94, "refNov": 53.68, "refPP": 0.26, "live": 81.18, "liveNov": 87.61, "livePP": -6.43, "spend": 31.76, "spendNov": 85.14, "spendD": 1.18, "spendNovD": 2.84, "spendMom": -58.5, "roi": 3.5, "roiNov": 2.87, "roiAll": 3.1, "take": 5.85, "takeNov": 9.11, "takePP": -3.26, "takeAll": 4.96, "coupon": 3.4, "net": 250.2}};
 const C={ink:'#1B2A41',navy:'#16345C',navy2:'#1F4E79',blue:'#2E75B6',blueL:'#8FAADC',blueXL:'#D7E4F2',sub:'#6B7A90',line:'#E7ECF3',good:'#16A34A',warn:'#D97706',bad:'#DC2626'};
 const svg=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -570,7 +781,7 @@ function todoTable(){
   const rows=D.todo.map(t=>{
     const biz=t[3].map(x=>`<li>${x}</li>`).join('');
     const pro=t[4].map(x=>`<li>${x}</li>`).join('');
-    const shots=(t[5]&&t[5].length)?'<div class="shot-wrap">'+t[5].map(s=>thumb(s[0],s[1],s[2])).join('')+'</div>':'<span class="shot-none">—</span>';
+    const shots=(t[5]&&t[5].length)?'<div class="shot-wrap">'+t[5].map(s=>thumb(s[0],s[1],s[2])).join('')+'</div>':'';
     const pc=t[1].startsWith('P0')?'p1':(t[1].startsWith('P1')?'p3':'p4');
     return `<tr><td><span class="prio ${pc}">${t[1]}</span><div class="fn">${t[0]}</div></td>`+
       `<td class="todo-issue">${t[2]}</td>`+
@@ -610,51 +821,354 @@ function skuCards(){
 }
 
 
-/* ---- ⑧ 商品力专项图表 ---- */
-function prodBar(el,rows,unit,color){
-  const W=520,rowH=34,H=rows.length*rowH+8,L=118,R=76,iw=W-L-R;
-  const max=Math.max(...rows.map(r=>r[1]))*1.15||1;let g='';
-  rows.forEach((r,i)=>{const y=i*rowH+8,w=r[1]/max*iw;
-    g+=`<text x="${L-8}" y="${y+14}" text-anchor="end" font-size="10" fill="${C.ink}">${r[0]}</text>`;
-    g+=`<rect x="${L}" y="${y+2}" width="${iw}" height="16" rx="4" fill="#EEF3F9"/>`;
-    g+=`<rect x="${L}" y="${y+2}" width="${w}" height="16" rx="4" fill="${color||C.blue}"><title>${r[0]} ${r[1]}${unit}</title></rect>`;
-    g+=`<text x="${L+w+6}" y="${y+14}" font-size="10" fill="${C.navy2}" font-weight="700">${r[1]}${unit}</text>`;
+/* ---- 双轴：分月 GMV + 直播占比 ---- */
+function gmvLiveChart(el){
+  const rows=D.monthly,W=520,H=300,L=44,R=44,T=22,B=34,iw=W-L-R,ih=H-T-B;
+  const maxG=Math.max(...rows.map(r=>r.gmv))*1.15||1,maxP=100;
+  const gap=iw/rows.length,bw=gap*0.52;let g='';
+  for(let i=0;i<=4;i++){const y=T+ih-i*ih/4;g+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="${C.line}"/>`;
+    g+=`<text x="${L-5}" y="${y+4}" text-anchor="end" font-size="8.5" fill="${C.sub}">${Math.round(maxG/4*i)}</text>`;
+    g+=`<text x="${W-R+5}" y="${y+4}" font-size="8.5" fill="${C.warn}">${Math.round(maxP/4*i)}%</text>`;}
+  let pts='';
+  rows.forEach((r,i)=>{const cx=L+i*gap+gap/2,h=r.gmv/maxG*ih;
+    g+=`<rect x="${cx-bw/2}" y="${T+ih-h}" width="${bw}" height="${h}" rx="4" fill="${C.navy2}"><title>${r.m} GMV ${r.gmv}万</title></rect>`;
+    g+=`<text x="${cx}" y="${h>=26?T+ih-h+13:T+ih-h-4}" text-anchor="middle" font-size="9" fill="${h>=26?'#FFFFFF':C.navy2}" font-weight="700">${r.gmv}</text>`;
+    g+=`<text x="${cx}" y="${H-9}" text-anchor="middle" font-size="9.5" fill="${C.sub}">${r.m}</text>`;
+    pts+=`${cx},${T+ih-r.live/maxP*ih} `;
+  });
+  g+=`<polyline points="${pts.trim()}" fill="none" stroke="${C.warn}" stroke-width="2.5"/>`;
+  rows.forEach((r,i)=>{const cx=L+i*gap+gap/2,cy=T+ih-r.live/maxP*ih;
+    g+=`<circle cx="${cx}" cy="${cy}" r="3.5" fill="${C.warn}"><title>${r.m} 直播占比 ${r.live}%</title></circle>`;
+    g+=`<text x="${cx}" y="${cy-7}" text-anchor="middle" font-size="8.5" fill="${C.warn}">${r.live}%</text>`;});
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+/* ---- 横向分组条（场景占比 vs 标杆） ---- */
+function hBar(el,rows,la,lb,maxV,colA,colB){
+  const W=520,rowH=40,H=rows.length*rowH+8,L=140,R=60,iw=W-L-R;
+  const max=maxV||Math.max(...rows.map(r=>Math.max(r[1],r[2]||0)))*1.15||1;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+8,w1=r[1]/max*iw,w2=(r[2]||0)/max*iw;
+    g+=`<text x="${L-8}" y="${y+15}" text-anchor="end" font-size="10" fill="${C.ink}">${r[0]}</text>`;
+    g+=`<rect x="${L}" y="${y+1}" width="${w1}" height="13" rx="3" fill="${colA||C.navy2}"><title>${la} ${r[1]}%</title></rect>`;
+    g+=`<text x="${L+w1+5}" y="${y+11}" font-size="9" fill="${C.navy2}">${r[1]}%${r[3]!=null?' · '+r[3]:''}</text>`;
+    if(r[2]!=null){g+=`<rect x="${L}" y="${y+17}" width="${w2}" height="13" rx="3" fill="${colB||C.blueL}"><title>${lb} ${r[2]}%</title></rect>`;
+      g+=`<text x="${L+w2+5}" y="${y+27}" font-size="9" fill="${C.sub}">${r[2]}%</text>`;}
   });
   document.getElementById(el).innerHTML=svg(W,H,g);
 }
-function prodDualBar(el,rows,la,lb){
-  const W=520,rowH=40,H=rows.length*rowH+8,L=126,R=64,iw=W-L-R;
+/* ---- 三环：流量四象限对比 GPM + 占比 ---- */
+function flowCompare(el){
+  const rows=D.flow,W=520,rowH=52,H=rows.length*rowH+8,L=78,R=16,iw=W-L-R;
+  const maxG=Math.max(...rows.map(r=>r.gpm))*1.15||1;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+8,w=r.gpm/maxG*iw;
+    const col=i===0?C.warn:(i===1?C.navy2:(i===2?C.blue:C.blueL));
+    g+=`<text x="${L-8}" y="${y+16}" text-anchor="end" font-size="10.5" fill="${C.ink}" font-weight="700">${r.name}</text>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${iw}" height="17" rx="4" fill="#EEF3F9"/>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${w}" height="17" rx="4" fill="${col}"/>`;
+    g+=`<text x="${L+w+6}" y="${y+15}" font-size="10" fill="${col}" font-weight="700">GPM ${r.gpm.toLocaleString()}</text>`;
+    g+=`<text x="${L}" y="${y+36}" font-size="9.5" fill="${C.sub}">观看占比 ${r.watchPct}% ｜ GMV占比 ${r.gmvPct}%${r.bench!=null?' （标杆 '+r.bench+'%）':''} ｜ 点击率 ${r.ctr}% ｜ 点击下单率 ${r.orderRate}%</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+/* ---- 通用柱图 ---- */
+function barChart(el,rows,unit,color,maxV,compact,rh){
+  const W=compact?420:520,rowH=compact?42:(rh||30),H=compact?rows.length*rowH+46:rows.length*rowH+8,
+        L=compact?0:120,R=compact?0:72,iw=compact?W:W-L-R;
+  const max=maxV||Math.max(...rows.map(r=>r[1]))*1.15||1;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+8,w=r[1]/max*iw;
+    if(compact){
+      g+=`<text x="0" y="${y+12}" font-size="10.5" font-weight="700" fill="${C.ink}">${r[0]}</text>`;
+      g+=`<text x="${W}" y="${y+12}" text-anchor="end" font-size="11" font-weight="800" fill="${C.navy2}">${r[1]}${unit||''}${r[2]!=null?' · '+r[2]:''}</text>`;
+      g+=`<rect x="0" y="${y+18}" width="${W}" height="12" rx="3" fill="#EEF3F9"/>`;
+      g+=`<rect x="0" y="${y+18}" width="${w}" height="12" rx="3" fill="${color||C.blue}"/>`;
+    }else{
+      g+=`<text x="${L-8}" y="${y+14}" text-anchor="end" font-size="10" fill="${C.ink}">${r[0]}</text>`;
+      g+=`<rect x="${L}" y="${y+2}" width="${iw}" height="15" rx="4" fill="#EEF3F9"/>`;
+      g+=`<rect x="${L}" y="${y+2}" width="${w}" height="15" rx="4" fill="${color||C.blue}"/>`;
+      g+=`<text x="${L+w+6}" y="${y+14}" font-size="10" fill="${C.navy2}" font-weight="700">${r[1]}${unit||''}${r[2]!=null?' · '+r[2]:''}</text>`;
+    }
+  });
+  if(compact)g+=`<text x="0" y="${H-10}" font-size="9.5" fill="${C.sub}">累计口径 08-01~12-27 · 条末为直播成交与占自播总成交比重</text>`;
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+/* ---- 双色对比条 ---- */
+function dualBar(el,rows,la,lb){
+  const W=520,rowH=42,H=rows.length*rowH+8,L=128,R=60,iw=W-L-R;
   const max=Math.max(...rows.map(r=>Math.max(r[1],r[2])))*1.15||1;let g='';
   rows.forEach((r,i)=>{const y=i*rowH+8,w1=r[1]/max*iw,w2=r[2]/max*iw;
     g+=`<text x="${L-8}" y="${y+15}" text-anchor="end" font-size="10" fill="${C.ink}">${r[0]}</text>`;
-    g+=`<rect x="${L}" y="${y+1}" width="${w1}" height="13" rx="3" fill="${C.navy2}"><title>${la} ${r[1]}%</title></rect>`;
-    g+=`<rect x="${L}" y="${y+17}" width="${w2}" height="13" rx="3" fill="${C.bad}" opacity=".8"><title>${lb} ${r[2]}%</title></rect>`;
+    g+=`<rect x="${L}" y="${y+1}" width="${w1}" height="13" rx="3" fill="${C.navy2}"/>`;
+    g+=`<rect x="${L}" y="${y+17}" width="${w2}" height="13" rx="3" fill="${C.bad}" opacity=".8"/>`;
     g+=`<text x="${L+w1+5}" y="${y+11}" font-size="9" fill="${C.navy2}">${la} ${r[1]}%</text>`;
     g+=`<text x="${L+w2+5}" y="${y+27}" font-size="9" fill="${C.bad}">${lb} ${r[2]}%</text>`;
   });
   document.getElementById(el).innerHTML=svg(W,H,g);
 }
+/* ---- 收藏数据（累计新增 / 期间新增 分项） ---- */
+function favChart(el){
+  const f=D.fav,W=520,L=92,R=96,iw=W-L-R,rowH=26;
+  const groups=[['累计看收藏人数',f.total,f.totalChg,f.totalParts],['期间新增收藏人数',f.new,f.newChg,f.newParts]];
+  let g='',y=4;
+  groups.forEach(grp=>{
+    const max=Math.max(...grp[3].map(r=>Math.abs(r[1])))*1.15||1;
+    g+=`<text x="0" y="${y+12}" font-size="10.5" font-weight="700" fill="${C.navy}">${grp[0]} ${grp[1].toLocaleString()} 人</text>`;
+    g+=`<text x="${W}" y="${y+12}" text-anchor="end" font-size="9.5" fill="${C.sub}">环比 ${grp[2]}</text>`;
+    y+=20;
+    grp[3].forEach((p,pi)=>{const w=Math.max(0,p[1])/max*iw;
+      g+=`<text x="${L-8}" y="${y+12}" text-anchor="end" font-size="9.5" fill="${C.ink}">${p[0]}</text>`;
+      g+=`<rect x="${L}" y="${y+1}" width="${iw}" height="13" rx="3" fill="#EEF3F9"/>`;
+      g+=`<rect x="${L}" y="${y+1}" width="${w}" height="13" rx="3" fill="${pi===3?C.blueL:C.navy2}"/>`;
+      g+=`<text x="${L+w+5}" y="${y+12}" font-size="9.5" fill="${C.navy2}" font-weight="700">${p[1].toLocaleString()} (${p[2]})</text>`;
+      y+=rowH;
+    });
+    y+=8;
+  });
+  document.getElementById(el).innerHTML=svg(W,y,g);
+}
+/* ---- 直播间场次效率分布 ---- */
+function roomBucketChart(el){
+  const rows=D.roomBuckets,W=420,rowH=48,H=rows.length*rowH+46;
+  const tot=rows.reduce((s,r)=>s+r[1],0),gmv=rows.reduce((s,r)=>s+r[2],0);
+  const max=Math.max(...rows.map(r=>r[1]))*1.15||1;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+6,w=r[1]/max*412;
+    g+=`<text x="0" y="${y+12}" font-size="10.5" font-weight="700" fill="${C.ink}">${r[0]}</text>`;
+    g+=`<text x="412" y="${y+12}" text-anchor="end" font-size="10.5" font-weight="800" fill="${C.navy2}">${r[1]} 场 (${(r[1]/tot*100).toFixed(1)}%)</text>`;
+    g+=`<rect x="0" y="${y+18}" width="412" height="11" rx="3" fill="#EEF3F9"/>`;
+    g+=`<rect x="0" y="${y+18}" width="${w}" height="11" rx="3" fill="${i>=3?C.navy2:C.blueL}"/>`;
+    g+=`<text x="412" y="${y+41}" text-anchor="end" font-size="9.5" fill="${C.sub}">成交 ${r[2]} 万 (${(r[2]/gmv*100).toFixed(1)}%)</text>`;
+  });
+  const hi=rows[rows.length-1];
+  g+=`<text x="0" y="${H-10}" font-size="9.5" fill="${C.sub}">≥10万场次 ${hi[1]} 场（${(hi[1]/tot*100).toFixed(1)}%）贡献 ${(hi[2]/gmv*100).toFixed(1)}% 成交；累计 ${tot} 场 / ${gmv.toFixed(1)} 万</text>`;
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+/* ---- 素材力指标达成率（vs 大盘） ---- */
+function matChart(el){
+  const rows=D.bp.matRatio,W=520,rowH=34,H=rows.length*rowH+8,L=175,R=56,iw=W-L-R;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+8,w=r[1]/100*iw;
+    g+=`<text x="${L-8}" y="${y+14}" text-anchor="end" font-size="9.5" fill="${C.ink}">${r[0]}</text>`;
+    g+=`<rect x="${L}" y="${y+1}" width="${iw}" height="15" rx="3" fill="#EEF3F9"/>`;
+    g+=`<rect x="${L}" y="${y+1}" width="${w}" height="15" rx="3" fill="${r[1]<50?C.bad:C.blue}"/>`;
+    g+=`<text x="${L+w+5}" y="${y+14}" font-size="10" fill="${r[1]<50?C.bad:C.navy2}" font-weight="700">${r[1]}%</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+/* ---- 一环构成图卡：占比条（两行布局，字更大） ---- */
+function compactBars(el,rows,colorFn){
+  const W=420,rowH=36,H=rows.length*rowH+8,L=112,R=140,iw=W-L-R;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+6,w=Math.max(2,r[1]/100*iw),col=colorFn?colorFn(r,i):(r[1]<2?C.warn:C.navy2);
+    g+=`<text x="${L-8}" y="${y+16}" text-anchor="end" font-size="11" fill="${C.ink}">${r[0]}</text>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${iw}" height="17" rx="4" fill="#EEF3F9"/>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${w}" height="17" rx="4" fill="${col}"/>`;
+    g+=`<text x="${W-2}" y="${y+16}" text-anchor="end" font-size="10.5" fill="${col}" font-weight="700">${r[2]} · ${r[1]}%</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+/* ---- 一环构成图卡：补贴优惠占比图（GMV → 活动订单GMV → 平台券优惠 → 撬动比） ---- */
+function subsidyStrip(el){
+  const W=420,H=176,L=88,R=126,iw=W-L-R;
+  const gmv=2910.57,pctAct=40.22,actGmv=gmv*pctAct/100,coupon=99.07;
+  const rows=[['总 GMV',gmv,'100%',C.navy2],['活动订单 GMV',actGmv,pctAct+'%',C.blue],
+              ['平台券优惠',coupon,(coupon/gmv*100).toFixed(2)+'%',C.warn]];
+  let g='<text x="0" y="13" font-size="11" font-weight="800" fill="${C.navy2}">累计补贴结构（08-01~12-27）</text>'.replace('${C.navy2}',C.navy2);
+  rows.forEach((r,i)=>{const y=26+i*34,w=Math.max(6,r[1]/gmv*iw);
+    g+=`<text x="${L-8}" y="${y+14}" text-anchor="end" font-size="10.5" fill="${C.ink}">${r[0]}</text>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${iw}" height="16" rx="4" fill="#EEF3F9"/>`;
+    g+=`<rect x="${L}" y="${y+2}" width="${w}" height="16" rx="4" fill="${r[3]}"/>`;
+    g+=`<text x="${W-2}" y="${y+15}" text-anchor="end" font-size="10.5" font-weight="700" fill="${r[3]}">${r[1].toFixed(1)}万 · ${r[2]}</text>`;
+  });
+  g+=`<line x1="0" y1="132" x2="${W}" y2="132" stroke="${C.line}"/>`;
+  g+=`<text x="0" y="154" font-size="10.5" fill="${C.sub}">补贴撬动成交比</text>`;
+  g+=`<text x="${L}" y="158" font-size="22" font-weight="800" fill="${C.warn}">11.82 倍</text>`;
+  g+=`<text x="${W-2}" y="154" text-anchor="end" font-size="10" fill="${C.sub}">环比 −16.23%</text>`;
+  g+=`<text x="${W-2}" y="170" text-anchor="end" font-size="10" fill="${C.sub}">活动订单占比环比 +11.87pp</text>`;
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+/* ---- 一环构成图卡：收藏 ---- */
+function favStrip(el){
+  const f=D.fav,W=420,rowH=26;let g='',y=4;
+  const grps=[['累计看收藏',f.total,f.totalChg,f.totalParts],['期间新增收藏',f.new,f.newChg,f.newParts]];
+  grps.forEach(grp=>{
+    g+=`<text x="0" y="${y+12}" font-size="11.5" font-weight="800" fill="${C.navy}">${grp[0]} ${grp[1].toLocaleString()} 人 <tspan font-size="10" font-weight="400" fill="${C.sub}">环比 ${grp[2]}</tspan></text>`;
+    y+=20;
+    const show=grp[3].filter(p=>Math.abs(p[1])>0).slice(0,3);
+    const max=Math.max(...show.map(p=>Math.abs(p[1])))*1.15||1;
+    show.forEach(p=>{const w=Math.abs(p[1])/max*155;
+      g+=`<text x="0" y="${y+12}" font-size="10.5" fill="${C.sub}">${p[0]}</text>`;
+      g+=`<rect x="88" y="${y+1}" width="155" height="14" rx="3" fill="#EEF3F9"/>`;
+      g+=`<rect x="88" y="${y+1}" width="${w}" height="14" rx="3" fill="${C.navy2}"/>`;
+      g+=`<text x="${W-2}" y="${y+13}" text-anchor="end" font-size="10.5" fill="${C.navy2}" font-weight="700">${p[1].toLocaleString()} (${p[2]})</text>`;
+      y+=rowH;
+    });
+    y+=6;
+  });
+  document.getElementById(el).innerHTML=svg(W,y,g);
+}
+/* ---- 二环：12月自播 / 达播 GMV 占比 + 退款率（单图，不重复） ---- */
+function liveSplitChart(el){
+  const s=D.liveSplit.dec,W=1120,H=160;let g='';
+  const bw=580,sw=Math.max(6,s.selfPct/100*bw);
+  g+=`<text x="0" y="18" font-size="13" font-weight="800" fill="${C.navy}">12月直播成交 ${s.gmv} 万 · 自播 / 达播构成</text>`;
+  g+=`<text x="${bw}" y="26" text-anchor="end" font-size="11" font-weight="800" fill="${C.warn}">达播 ${s.talPct}%</text>`;
+  g+=`<rect x="0" y="36" width="${bw}" height="46" rx="6" fill="#EEF3F9"/>`;
+  g+=`<rect x="0" y="36" width="${sw}" height="46" rx="6" fill="${C.navy2}"><title>自播 ${s.selfGmv}万 · ${s.selfPct}%</title></rect>`;
+  g+=`<rect x="${sw}" y="36" width="${Math.max(6,bw-sw)}" height="46" rx="3" fill="${C.warn}"><title>达播 ${s.talGmv}万 · ${s.talPct}%</title></rect>`;
+  g+=`<text x="14" y="65" font-size="13" font-weight="800" fill="#FFFFFF">自播 ${s.selfPct}%</text>`;
+  g+=`<text x="0" y="114" font-size="11.5" font-weight="700" fill="${C.bad}">自播退款率 ${s.selfRefund}%（高于整体 ${s.refund}%）</text>`;
+  g+=`<text x="0" y="140" font-size="11" fill="${C.sub}">达播仅 ${s.talOrders} 单未形成渠道 —— 先治理自播退款，再以垂类达人试水增量</text>`;
+  const cards=[
+    [620,C.navy2,'#F2F6FC','#D7E4F2','自播',s.selfGmv,s.selfPct,s.selfRefund,s.selfBuyers,s.selfOrders,C.bad],
+    [874,C.warn,'#FFF8ED','#FDE3BF','达播',s.talGmv,s.talPct,s.talRefund,s.talBuyers,s.talOrders,C.good]
+  ];
+  cards.forEach(c=>{
+    g+=`<rect x="${c[0]}" y="22" width="232" height="118" rx="8" fill="${c[2]}" stroke="${c[3]}"/>`;
+    g+=`<text x="${c[0]+14}" y="44" font-size="11.5" font-weight="800" fill="${c[1]}">${c[4]} · 占比 ${c[6]}%</text>`;
+    g+=`<text x="${c[0]+14}" y="80" font-size="22" font-weight="800" fill="${C.navy}">${c[5]} 万</text>`;
+    g+=`<text x="${c[0]+218}" y="80" text-anchor="end" font-size="11.5" font-weight="700" fill="${c[10]}">退款率 ${c[7]}%</text>`;
+    g+=`<text x="${c[0]+14}" y="118" font-size="10.5" fill="${C.sub}">成交 ${c[8].toLocaleString()} 人 / ${c[9].toLocaleString()} 单</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+/* ---- 二环：12月自播漏斗（真漏斗形 + 相邻转化率） ---- */
+function decFunnelChart(el){
+  const rows=D.funnelDec,conv=D.funnelDecConv;
+  const vmax=rows[0][1];
+  const w=v=>52+48*Math.sqrt(v/vmax);
+  const cols=[C.navy,C.navy2,C.blue,'#3B82C4',C.warn,'#EA8C1E'];
+  let h='<div class="funnel-wrap">';
+  rows.forEach((r,i)=>{
+    const wt=w(r[1]),wb=i+1<rows.length?w(rows[i+1][1]):wt*0.88;
+    h+=`<div class="funnel-stage" style="width:100%;background:${cols[i]};clip-path:polygon(${(100-wt)/2}% 0,${(100+wt)/2}% 0,${(100+wb)/2}% 100%,${(100-wb)/2}% 100%)">${r[0]}　${r[1].toLocaleString()}</div>`;
+    if(i<conv.length){
+      h+=`<div class="funnel-arrow">↓ ${conv[i][1]} ${conv[i][2].toFixed(2)}${conv[i][1]==='人均订单数'?' 单/人':'%'}</div>`;
+    }
+  });
+  h+=`<div style="font-size:10.5px;color:var(--sub);margin-top:8px;text-align:center">漏斗宽度按平方根压缩示意，人数与转化率以标注为准 ｜ 12月单月大盘对标 <span class="miss">⚠ 缺数据</span></div></div>`;
+  document.getElementById(el).innerHTML=h;
+}
+/* ---- 二环：自播效率 vs 大盘对标（累计口径，与12月漏斗互补） ---- */
+function benchCompareChart(el){
+  const rows=D.benchCmp,W=520,rowH=46,H=rows.length*rowH+26,L=112,iw=W-L-80;
+  let g='';
+  const fmt=(v,u)=>u==='元'?v.toLocaleString():v;
+  rows.forEach((r,i)=>{const y=i*rowH+6;
+    const max=Math.max(r[1],r[2])*1.15||1,w1=r[1]/max*iw,w2=r[2]/max*iw;
+    g+=`<text x="0" y="${y+13}" font-size="11" font-weight="700" fill="${C.ink}">${r[0]}</text>`;
+    g+=`<rect x="${L}" y="${y+1}" width="${w1}" height="13" rx="3" fill="${C.navy2}"><title>我方累计 ${r[1]}${r[3]}</title></rect>`;
+    g+=`<text x="${L+w1+5}" y="${y+12}" font-size="9.5" font-weight="700" fill="${C.navy2}">我方 ${fmt(r[1],r[3])}${r[3]}</text>`;
+    g+=`<rect x="${L}" y="${y+18}" width="${w2}" height="13" rx="3" fill="${C.blueL}"><title>大盘对标 ${r[2]}${r[3]}</title></rect>`;
+    g+=`<text x="${L+w2+5}" y="${y+29}" font-size="9.5" fill="${C.sub}">大盘 ${fmt(r[2],r[3])}${r[3]}</text>`;
+  });
+  g+=`<text x="0" y="${H-4}" font-size="9.5" fill="${C.sub}">深蓝=我方累计（08-01~12-27）｜浅蓝=二级大盘累计对标｜12月单月大盘对标 ⚠ 缺数据</text>`;
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+/* ---- 二环：12月 TOP 场次成交 + GPM ---- */
+function decRoomsChart(el){
+  const rows=D.decTopRooms,W=420,rowH=42,H=rows.length*rowH+10;
+  const max=Math.max(...rows.map(r=>r[2]))*1.15||1;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+4,w=r[2]/max*412;
+    g+=`<text x="0" y="${y+12}" font-size="10.5" font-weight="700" fill="${C.ink}">${r[0]} ${r[1].replace('朱炳仁铜','')}</text>`;
+    g+=`<text x="412" y="${y+12}" text-anchor="end" font-size="11" font-weight="800" fill="${i===0?C.warn:C.navy2}">${r[2]} 万</text>`;
+    g+=`<rect x="0" y="${y+18}" width="412" height="11" rx="3" fill="#EEF3F9"/>`;
+    g+=`<rect x="0" y="${y+18}" width="${w}" height="11" rx="3" fill="${i===0?C.warn:C.navy2}"/>`;
+    g+=`<text x="412" y="${y+39}" text-anchor="end" font-size="9.5" fill="${C.sub}">GPM ${r[3].toLocaleString()} ｜ 进房率 ${r[6]}%</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+/* ---- 三环：渠道 GMV 产出与效率对比（清晰版，不画重复漏斗） ---- */
+function flowEffChart(el){
+  const rows=[...D.flowFull].sort((a,b)=>b.gmv-a.gmv);
+  const max=Math.max(...rows.map(r=>r.gmv))*1.1||1;
+  const gpmMax=Math.max(...rows.map(r=>r.gpm));
+  let h=`<div style="font-size:11px;color:var(--sub);margin-bottom:8px">按 GMV 产出排序 · 条形=GMV（万元）｜右侧为千人看播成交与点击下单率｜无标杆对比</div>`;
+  rows.forEach(r=>{
+    const tagStyle='display:inline-block;white-space:nowrap;padding:1px 5px;border-radius:4px;font-size:9.5px;margin-left:4px';
+    const tag=r.name==='私域流量'?`<span style="${tagStyle};background:#DCFCE7;color:#166534">效率最高</span>`:
+        (r.name==='直播加热'?`<span style="${tagStyle};background:#FEE2E2;color:#991B1B">效率洼地</span>`:'');
+    const col=r.name==='直播加热'?C.warn:(r.name==='私域流量'?C.good:(r.name==='广告投流'?C.blue:C.navy2));
+    h+=`<div class="eff-row"><div style="width:88px;font-size:12px;font-weight:800;color:${col}">${r.name}${tag}</div>`+
+      `<div style="flex:1"><div style="height:18px;background:#EEF3F9;border-radius:4px;overflow:hidden"><div style="width:${r.gmv/max*100}%;height:18px;border-radius:4px;background:${col}"></div></div>`+
+      `<div style="font-size:10px;color:var(--sub);margin-top:3px">观看 ${r.watch.toLocaleString()} 人（${r.watchPct}%）｜ GMV占比 ${r.gmvPct}%</div></div>`+
+      `<div style="width:196px;text-align:right"><div style="font-size:15px;font-weight:800;color:${col}">${r.gmv} 万</div>`+
+      `<div style="font-size:10.5px;color:var(--sub)">千人看播成交 <b>${r.gpm.toLocaleString()}</b> ｜ 点击下单率 <b>${r.orderRate}%</b></div></div></div>`;
+  });
+  h+=`<div style="margin-top:10px;padding:8px 12px;background:#F2F6FC;border-radius:6px;font-size:11.5px;color:var(--sub)">效率排序（千人看播成交）：私域 ${gpmMax.toLocaleString()} ＞ 公域 11,538 ＞ 广告 9,849 ＞ 加热 4,070；全字段明细见下表。</div>`;
+  document.getElementById(el).innerHTML=h;
+}
+/* ---- 商品力：大类目 / 二级细拆（全部左对齐） ---- */
+function cat1Chart(el,rows){
+  const W=520,rowH=40,H=rows.length*rowH+10,L=0,R=0;
+  const tot=rows.reduce((s,r)=>s+r[3],0)||1,max=Math.max(...rows.map(r=>r[3]))*1.12||1;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+6,w=r[3]/max*(W-140);
+    g+=`<text x="${L}" y="${y+12}" font-size="11" font-weight="700" fill="${C.ink}">${r[0]}</text>`;
+    g+=`<text x="${L+120}" y="${y+12}" font-size="10" fill="${C.sub}">在架${r[1]} / 动销${r[2]}</text>`;
+    g+=`<rect x="${L}" y="${y+18}" width="${W}" height="13" rx="3" fill="#EEF3F9"/>`;
+    g+=`<rect x="${L}" y="${y+18}" width="${Math.max(3,r[3]/tot*W)}" height="13" rx="3" fill="${i===0?C.navy:C.navy2}"/>`;
+    g+=`<text x="${L}" y="${y+38}" font-size="10" font-weight="800" fill="${C.navy2}">${r[3]} 万 · 占比 ${r[4]}% · 退款 ${r[5]}%</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
+function subCatChart(el,rows,parentGmv){
+  const W=520,rowH=44,H=rows.length*rowH+10;
+  const max=Math.max(...rows.map(r=>r.gmv))*1.15||1;let g='';
+  rows.forEach((r,i)=>{const y=i*rowH+6,w=r.gmv/max*(W-140);
+    g+=`<text x="0" y="${y+12}" font-size="11" font-weight="700" fill="${C.ink}">${r.label}</text>`;
+    g+=`<rect x="0" y="${y+18}" width="${W}" height="12" rx="3" fill="#EEF3F9"/>`;
+    g+=`<rect x="0" y="${y+18}" width="${Math.max(2,r.gmv/max*W)}" height="12" rx="3" fill="${i===0?C.navy:C.navy2}"/>`;
+    g+=`<text x="0" y="${y+38}" font-size="10" fill="${C.navy2}">${r.gmv} 万 · 占大类 ${(r.gmv/parentGmv*100).toFixed(1)}% · 总占比 ${r.pct}% · 在架${r.onShelf} / 动销${r.active}</text>`;
+  });
+  document.getElementById(el).innerHTML=svg(W,H,g);
+}
 
 /* ---- init ---- */
-lineChart('ch_month',D.monthly);
-sceneChart('ch_scene');catChart('ch_cat');shopChart('ch_shop');
-h1Chart('ch_h1');h2Chart('ch_h2');h3Chart('ch_h3');
-goalTable();actTable();
+gmvLiveChart('ch_ring1');
+table('tbl_overview12',['指标','12月(27天)','11月(30天)','变化'],[
+  ['GMV',D.ov12.gmv,D.ov12.gmvNov,'日均 '+D.ov12.mom+'%'],
+  ['退款率',D.ov12.ref+'%',D.ov12.refNov+'%',D.ov12.refPP+'pp'],
+  ['直播占比',D.ov12.live+'%',D.ov12.liveNov+'%',D.ov12.livePP+'pp'],
+  ['广告消耗',D.ov12.spend+' 万',D.ov12.spendNov+' 万','日均 '+D.ov12.spendMom+'%'],
+  ['广告 ROI',D.ov12.roi,D.ov12.roiNov,'+'+(D.ov12.roi-D.ov12.roiNov).toFixed(2)],
+  ['投放 take rate',D.ov12.take+'%',D.ov12.takeNov+'%',D.ov12.takePP+'pp'],
+  ['平台券优惠金额(累计)','99.07 万','—','环比 +49.93%'],
+  ['平台补贴撬动成交比(累计)','11.82 倍','—','环比 −16.23%'],
+  ['活动订单成交占比(累计)','40.22%','—','环比 +11.87pp']
+]);
+compactBars('ch_scene_s',D.scene.map(r=>[r[0]==='店铺主页及达人橱窗'?'主页橱窗':r[0],r[2],r[1]+'万']));
+compactBars('ch_channel_s',D.channel.map(r=>[r[0],r[2],r[1]+'万']));
+subsidyStrip('ch_subsidy_s');
+compactBars('ch_shops_s',D.shops.map(r=>[r[0].replace('朱炳仁铜','').replace('朱炳仁国',''),r[2],r[1]+'万']));
+favStrip('ch_fav_s');
+liveSplitChart('ch_livesplit');
+decFunnelChart('ch_funnel');
+benchCompareChart('ch_fundec');
+decRoomsChart('ch_decrooms');
+barChart('ch_accounts',D.accounts.map(r=>[r[0],r[1],r[2]+'%']),'万',C.navy2,null,true);
+roomBucketChart('ch_roombucket');
+flowEffChart('ch_traffic');
+barChart('ch_cust',[['新客成交',620.8],['老客成交',313.6]],'万',C.navy2);
+dualBar('ch_catref',D.category.map(r=>[r[0].split(' / ').pop(),r[2],r[3]]),'成交占比','退款率');
+barChart('ch_price',D.prod.priceBands.map(r=>[r[0],r[3],'供给 '+r[2]+'%']),'%',C.blue);
+barChart('ch_conc',D.prod.conc.map(r=>[r[0],r[1]]),'%',C.navy2);
+barChart('ch_refund',D.prod.reasons.slice(0,6).map(r=>[r[0],r[2]]),'%',C.bad,null,null,46);
+barChart('ch_place',D.prod.placements.map(r=>[r[0],r[3]]),'万',C.blue);
+cat1Chart('ch_cat1',D.prod.cat1);
+subCatChart('ch_sub_home',D.prod.l3.filter(r=>r.parent==='家居日用').slice(0,6),D.prod.cat1[0][3]);
+subCatChart('ch_sub_jewel',D.prod.l3.filter(r=>r.parent==='珠宝首饰').slice(0,8),D.prod.cat1[1][3]);
 bigsaleChart('ch_bigsale');bigEffChart('ch_bigeff');
-table('tbl_bigsale',['指标','数值','备注'],D.bigRows);
 subsidyChart('ch_subsidy',D.subsidyBoost,'倍',i=>[C.blue,C.warn,C.blue][i]);
-subsidyChart('ch_subsidy_amt',D.subsidyAmt,'万',i=>[C.blueL,C.blueL,C.navy2][i]);
+table('tbl_ring3',['流量类型','渠道观看人数','观看占比','商品曝光次数','商品点击次数','商品曝光点击率','创建订单次数','点击下单率','成交订单次数','下单成交率','GMV(万)','GMV占比','千人看播成交'],D.flowFull.map(r=>[r.name,r.watch.toLocaleString(),r.watchPct+'%',r.expo.toLocaleString(),r.click.toLocaleString(),r.expoCtr+'%',r.createOrders.toLocaleString(),r.orderRate+'%',r.orders.toLocaleString(),r.doneRate+'%',r.gmv,r.gmvPct+'%',r.gpm.toLocaleString()]));
+table('tbl_cust',['客群','成交金额','环比','人数','人数环比','客单价'],[['合计'].concat(D.cust.total),['新客（66.4%）'].concat(D.cust.new),['老客（33.6%）'].concat(D.cust.old)]);
+table('tbl_wake',['召回分层','人数','回流率','回流客单价','广告唤醒比例','广告回流成交','当前唤醒成本','当期ROI'],D.cust.wake);
+table('tbl_info',['问题项','具体原因','涉及商品数'],D.prod.infoDetail);
+table('tbl_chase',['追投机会商品','GMV(万)','广告成交(万)'],D.prod.chase);
+table('tbl_bigsale',['指标','数值','备注'],D.bigRows);
 table('tbl_subsidy',['指标','本期数值','环比变化'],D.subsidyRows);
-todoTable();scoreChart('ch_scores');skuCards();
-prodBar('ch_price',D.prod.priceBands.map(r=>[r[0],r[3]]),'%',C.blue);
-prodBar('ch_conc',D.prod.conc.map(r=>[r[0],r[2]]),'%',C.navy2);
-prodDualBar('ch_catref',D.prod.catRef.map((r,i)=>[r[0].split(' / ').pop(),D.category[i]?D.category[i][2]:0,r[1]]),'成交占比','退款率');
-prodBar('ch_refund',D.prod.refundReasons.slice(0,6).map(r=>[r[0],r[2]]),'%',C.bad);
-prodBar('ch_place',D.prod.placements.map(r=>[r[0],r[3]]),'万',C.blue);
-table('tbl_adall',['指标','广告','全域','广告占比'],D.prod.adAllRows);
-table('tbl_info',['商品信息质量问题项','涉及商品数'],D.prod.infoRows);
+matChart('ch_mat');
+dualBar('ch_scorecmp',D.bp.scoreCmp,'本期','上期');
+table('tbl_ownscript',['#','客户 TOP5 脚本(开场|制作|结尾)','占比','素材数','命中大盘TOP10'],D.bp.ownScripts);
+table('tbl_benchscript',['#','大盘【饰品】TOP10 脚本','占比','素材数','客户已投'],D.bp.benchScripts);
+skuCards();
+todoTable();
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});}));
-
+table('tbl_gaps',['模块','缺失指标','现有口径说明','建议补充'],[["一环", "12月当月分场景成交占比", "现有 1.2 表仅 08-01~12-27 累计", "导出 12月单月分场景成交表"], ["一环", "12月当月分销售渠道成交", "现有 1.3 表仅累计口径", "导出 12月单月分销售渠道表"], ["一环", "12月平台补贴优惠金额 / 撬动比 / 活动订单占比", "现有 1.4 表仅累计与环比", "导出 12月单月补贴优惠表"], ["一环", "12月分小店成交 / 退款率", "现有 1.6 表仅累计", "导出 12月单月分小店成交表"], ["一环", "12月单月收藏信息（新增收藏/收藏人数/收藏转化）", "已补齐 1.7 收藏数据 08-01~12-27 累计（累计 2.99 万、期间新增 1,247）；12月单月缺数据", "导出 12月单月收藏/粉丝资产数据"], ["一环", "近30天授权店铺GMV对应的分店明细", "经营户仅汇总 644 万（3 家授权小店）", "经营户小店列表逐店导出"], ["二环", "自播漏斗 · 12月单月大盘对标值", "2.2 自播数据仅本期汇总行有二级标杆，月度趋势行标杆为空；现用累计对标", "导出 12月单月大盘对标值"], ["二环", "分账户直播数据（当月）", "2.2 自播账号为累计口径", "导出 12月分账号直播表"], ["二环", "分直播间明细（当月单场）", "2.2 直播间含 650 场全周期，已筛出 12月 108 场并取 TOP8", "如需 12月逐场明细可再导出"], ["三环", "ADQ 单独花费与 ROI", "全域洞察 3.1 仅提供「广告流量花费/ROI」合并口径，未拆 ADQ / 全域通", "导出 ADQ 分产品花费与 ROI"], ["三环", "自然流量 / 广告 / 加热 分月分流量层效率", "2.2 流量结构为累计；3.1 有月度汇总但不是分流量层", "导出分月分流量层明细"], ["内容力", "原生（主页视频）细分消耗 / 播放 / 转化指标、12月同口径素材力评分", "标品诊断仅 11-29~12-05 窗口且仅给主页视频投放 0/2 评分", "导出 12月同窗口素材与原生素材明细"], ["商品力", "大盘（行业）价格带分布", "商品力报表仅本店在架商品数占比/成交占比，无行业价格带基准", "导出珠宝配饰行业价格带分布表"], ["商品力", "2027 朱炳仁实际新品排期 / SKU / 售价 / 备货", "仅有行业 2027 爆款日历，新品推荐为建议", "客户提供 2027 新品排期表"], ["品牌力", "12月新老客数据", "营销决策建议仅 2026-11 口径", "导出 12月营销决策建议表"], ["品牌力", "12月经营户授权与消耗变化", "经营户近30天为滚动汇总", "导出 12月经营户快照"]]);table('tbl_cat1',['一级大类目','在架商品数','动销商品数','GMV(万)','成交占比','退款率'],D.prod.cat1.map(r=>[r[0],r[1],r[2],r[3],r[4]+'%',r[5]+'%']));const subT=(rows)=>rows.map(r=>[r.label,r.onShelf,r.active,r.gmv,r.pct+'%',r.orders,'¥'+Math.round(r.aov),r.refund?r.refund+'%':'—']);table('tbl_sub_home',['家居日用下属品类','在架','动销','GMV(万)','总占比','订单数','件单价','退款率'],subT(D.prod.l3.filter(r=>r.parent==='家居日用').slice(0,6)));table('tbl_sub_jewel',['珠宝首饰下属品类','在架','动销','GMV(万)','总占比','订单数','件单价','退款率'],subT(D.prod.l3.filter(r=>r.parent==='珠宝首饰').slice(0,8)));table('tbl_topgoods',['#','商品图','商品标题','月份/节点','客单价','GMV(万)','占比','订单数','退款率','短视频占比','标题打法'],D.prod.topGoods.map(r=>[r.rank,'<img src="'+r.img+'" style="width:50px;height:50px;object-fit:cover;border-radius:4px;cursor:zoom-in" onclick="window.open(this.src,&#39;_blank&#39;)">',r.title,r.month,'¥'+Math.round(r.price),r.gmv,r.pct+'%',r.orders,r.refund+'%',r.videoPct+'%',r.tag]));table('tbl_chance',['建议月份','参考图','机会方向（客户缺口）','爆品日历对标商品','对标客单','客户现状','动作'],[["1 月", "<img src=\"todo_imgs/cal_jan.png\" style=\"width:62px;height:62px;object-fit:cover;border-radius:5px;cursor:zoom-in\" onclick=\"window.open(this.src,'_blank')\">", "¥100–110 青铜文创引流礼盒（流年 / 香炉）", "马到成功檀老师喜古法青铜文创摆件礼盒 ｜ 心香一瓣香线香炉", "¥103 / ¥110", "¥0–50 仅 7 品占 0.19% 成交，缺 ¥100 档青铜文创引流款", "年货节前 2 周上架，直播间做低价引流 + 关注承接"], ["2 月", "<img src=\"todo_imgs/cal_feb.png\" style=\"width:62px;height:62px;object-fit:cover;border-radius:5px;cursor:zoom-in\" onclick=\"window.open(this.src,'_blank')\">", "¥267–389 铜合金项链 / 吊坠礼盒（214 / 38 节）", "VANA S925 银镀金「爱的记忆」投影项链 ｜ 天使恋之恋足银镶嵌氧化锆石吊坠", "¥389 / ¥267", "已有 ¥198 喜乐果、¥328/397 向阳花开，但无 214/38 节专属标题与投影定制款", "2/02 前换节点标题与主图，主推 ¥267–389 礼盒"], ["4 月", "<img src=\"todo_imgs/cal_apr.png\" style=\"width:62px;height:62px;object-fit:cover;border-radius:5px;cursor:zoom-in\" onclick=\"window.open(this.src,'_blank')\">", "¥494–1,895 中高客单铜镶玉 / 平安扣吊坠", "左旋宝石和白玉平安扣时尚吊坠轻奢 ｜ 白岚白玉耳饰小众 925 银耳吊", "¥1,895 / ¥494", "首饰线最高仅 ¥397，¥500 以上首饰品类空白", "4 月先测 ¥494–899，¥1,895 仅做定制 / 礼盒承接"], ["6 月", "<img src=\"prod_imgs/zbr_top_04.jpg\" style=\"width:62px;height:62px;object-fit:cover;border-radius:5px;cursor:zoom-in\" onclick=\"window.open(this.src,'_blank')\">", "¥298–498 茶礼 / 项链小规格礼盒（618 + 礼赠双峰）", "<span class=\"miss\">⚠ 缺数据</span>", "<span class=\"miss\">⚠ 缺数据</span>", "现主力茶礼 ¥1,880–4,980 退款 55–68%，缺中低价礼盒", "618 前 45 天排产，按日历「6 月礼赠双峰」承接（图为现有低退款茶器参考）"], ["9–12 月", "<img src=\"prod_imgs/zbr_top_07.jpg\" style=\"width:62px;height:62px;object-fit:cover;border-radius:5px;cursor:zoom-in\" onclick=\"window.open(this.src,'_blank')\">", "生肖流年铜挂件 / 红绳（跨年生肖坡道）", "<span class=\"miss\">⚠ 缺数据</span>", "<span class=\"miss\">⚠ 缺数据</span>", "生肖 12 月占比 23.3% 为全年最高，客户未布局流年款", "10 月提前 2 个月上架次年生肖款，双 11 后承接本命年到春节（图为现有低价首饰参考）"], ["12 月（已跑通）", "<img src=\"prod_imgs/zbr_top_14.jpg\" style=\"width:62px;height:62px;object-fit:cover;border-radius:5px;cursor:zoom-in\" onclick=\"window.open(this.src,'_blank')\">", "¥198 喜乐果圣诞节点标题款（可对标复用）", "客户自跑：喜乐果 3 条链接（合计 158.64 万 / 7,731 单）", "¥198（自品）", "节点打法有效，但短视频成交占比≈0%，只在直播间被读出", "把圣诞节点模板复制到 2 月 / 6 月，并补短视频挂车"]]);
 </script>
 </body>
 </html>
